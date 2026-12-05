@@ -65,9 +65,6 @@ const Hero = () => (
               </p>
               <p className="mt-1 text-3xl font-extrabold">03</p>
             </div>
-            <div className="grid h-12 w-12 place-items-center rounded-full bg-white/15">
-              <Sparkles size={21} />
-            </div>
           </div>
 
           <div className="mt-5 space-y-3">
@@ -111,7 +108,6 @@ const Hero = () => (
           </div>
         </div>
         <div className="absolute -bottom-14 -left-0 hidden items-center gap-2 rounded-xl border border-slate-100 bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-lg sm:flex">
-          <Sparkles className="text-indigo-600" size={16} />
           Less noise, more signal
         </div>
       </div>
