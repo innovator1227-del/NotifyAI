@@ -8,7 +8,6 @@ import {
   LoaderCircle,
   RotateCcw,
   Search,
-  Sparkles,
   Star,
 } from "lucide-react";
 import StatCard from "../components/StatCard";
@@ -19,6 +18,7 @@ import IntegrationsPage from "./IntegrationsPage";
 import SettingsPage from "./SettingsPage";
 import HelpPage from "./HelpPage";
 import NotificationItem from "../components/NotificationItem";
+import QuickAdd from "../components/QuickAdd";
 
 const Main = ({
   activePage,
@@ -52,6 +52,9 @@ const Main = ({
   pages = [],
   setNotice,
   onUserUpdated,
+  showQuickAdd,
+  setShowQuickAdd,
+  onNotificationCreated,
 }) => {
   return (
     <div>
@@ -306,6 +309,14 @@ const Main = ({
               time on what matters.
             </span>
           </div>
+        )}
+
+        {showQuickAdd && (
+          <QuickAdd
+            onClose={() => setShowQuickAdd(false)}
+            onCreated={onNotificationCreated}
+            onNotice={showNotice}
+          />
         )}
       </section>
     </div>

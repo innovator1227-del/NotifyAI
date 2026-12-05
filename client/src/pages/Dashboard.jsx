@@ -11,7 +11,7 @@ import {
   Stars,
 } from "lucide-react";
 import NotificationDetail from "../components/NotificationDetail.jsx";
-import QuickAdd from "../components/QuickAdd.jsx";
+
 import api from "../services/api.js";
 import Main from "./Main.jsx";
 import Sidebar from "../components/sidebar/Sidebar.jsx";
@@ -276,8 +276,8 @@ const Dashboard = ({ user, onLogout, onUserUpdated }) => {
         className={`min-h-screen transition-all duration-300 ${sidebarOpen ? "md:ml-60" : "md:ml-20"} `}
       >
         <AiHeader
-          aiConfigured={aiConfigured}
           setShowQuickAdd={setShowQuickAdd}
+          aiConfigured={aiConfigured}
           signOut={signOut}
           pages={pages}
           activePage={activePage}
@@ -339,17 +339,13 @@ const Dashboard = ({ user, onLogout, onUserUpdated }) => {
           classifyNotifications={classifyNotifications}
           pages={pages}
           onUserUpdated={onUserUpdated}
+          showQuickAdd={showQuickAdd}
+          setShowQuickAdd={setShowQuickAdd}
+          onNotificationCreated={(notification) => {
+            setItems((current) => [notification, ...current]);
+          }}
         />
 
-        {showQuickAdd && (
-          <QuickAdd
-            onClose={() => setShowQuickAdd(false)}
-            onCreated={(notification) =>
-              setItems((current) => [notification, ...current])
-            }
-            onNotice={showNotice}
-          />
-        )}
         {detailItem && (
           <NotificationDetail
             item={detailItem}

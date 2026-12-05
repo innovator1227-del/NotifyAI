@@ -4,6 +4,7 @@ import PubLayout from "./layout/PubLayout.jsx";
 import Hero from "../components/aihero/Hero.jsx";
 import AuthPage from "../pages/AuthPage.jsx";
 import Dashboard from "../pages/Dashboard.jsx";
+//import QuickAdd from "../components/QuickAdd.jsx";
 
 const AppRouter = ({ user, onAuthenticated, onLogout, onUserUpdated }) => (
   <Routes>

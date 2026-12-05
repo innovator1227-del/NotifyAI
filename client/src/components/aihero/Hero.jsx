@@ -107,9 +107,6 @@ const Hero = () => (
             Everything important, all in one place
           </div>
         </div>
-        <div className="absolute -bottom-14 -left-0 hidden items-center gap-2 rounded-xl border border-slate-100 bg-white px-4 py-3 text-xs font-bold text-slate-700 shadow-lg sm:flex">
-          Less noise, more signal
-        </div>
       </div>
     </section>
   </main>

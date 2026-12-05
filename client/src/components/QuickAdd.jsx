@@ -1,30 +1,51 @@
 import { useState } from "react";
-import { LoaderCircle, X } from "lucide-react";
+import { Bell, LoaderCircle, Save, X } from "lucide-react";
 import api from "../services/api.js";
 
-const QuickAdd = ({ onClose, onCreated, onNotice }) => {
+const platforms = [
+  "Other",
+  "Facebook",
+  "Instagram",
+  "X",
+  "LinkedIn",
+  "YouTube",
+  "Telegram",
+];
+
+const QuickAdd = ({ onCreated, onNotice, onClose }) => {
   const [form, setForm] = useState({
     platform: "Other",
     senderName: "",
     senderUsername: "",
     message: "",
   });
+
   const [busy, setBusy] = useState(false);
 
   function update(key, value) {
-    setForm((current) => ({ ...current, [key]: value }));
+    setForm((current) => ({
+      ...current,
+      [key]: value,
+    }));
   }
 
   async function submit(event) {
     event.preventDefault();
+
+    if (busy) return;
+
     setBusy(true);
+
     try {
       const { data } = await api.post("/notifications", form);
-      onCreated(data.notification);
-      onNotice(data.analysisError || "Notification added.");
-      onClose();
+
+      onCreated?.(data.notification);
+      onNotice?.(data.analysisError || "Notification added successfully.");
+      onClose?.();
     } catch (error) {
-      onNotice(error.response?.data?.message || "Could not add notification.");
+      onNotice?.(
+        error.response?.data?.message || "Could not add notification.",
+      );
     } finally {
       setBusy(false);
     }
@@ -32,111 +53,154 @@ const QuickAdd = ({ onClose, onCreated, onNotice }) => {
 
   return (
     <div
-      className="fixed inset-0 z-30 grid place-items-center bg-slate-900/40 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget && !busy) {
+          onClose?.();
+        }
       }}
     >
-      <section
-        aria-labelledby="quick-add-title"
-        aria-modal="true"
-        className="w-full max-w-lg rounded-2xl bg-white p-5 shadow-xl"
-        role="dialog"
-      >
-        <div className="mb-5 flex items-center justify-between">
-          <div>
-            <h2
-              className="font-display text-lg font-bold text-slate-900"
-              id="quick-add-title"
-            >
-              Add a notification
-            </h2>
-            <p className="mt-1 text-xs text-slate-500">
-              Save a notification to your workspace.
-            </p>
+      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white shadow-2xl">
+        {/* Header */}
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-100 bg-white px-6 py-5">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-600">
+              <Bell size={22} />
+            </div>
+
+            <div>
+              <h2 className="text-lg font-bold text-slate-900">
+                Add Notification
+              </h2>
+              <p className="text-xs text-slate-500">
+                Add a notification to your NotifyAI inbox.
+              </p>
+            </div>
           </div>
+
           <button
-            aria-label="Close"
-            className="rounded-md p-2 text-slate-400 hover:bg-slate-100"
-            onClick={onClose}
             type="button"
+            onClick={onClose}
+            disabled={busy}
+            className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:opacity-50"
+            aria-label="Close modal"
           >
-            <X size={17} />
+            <X size={20} />
           </button>
         </div>
-        <form className="space-y-4" onSubmit={submit}>
-          <label className="block text-xs font-semibold text-slate-700">
-            Platform
+
+        {/* Form */}
+        <form onSubmit={submit} className="space-y-5 p-6">
+          <div>
+            <label className="mb-2 block text-sm font-semibold text-slate-700">
+              Platform
+            </label>
+
             <select
-              className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal"
-              onChange={(event) => update("platform", event.target.value)}
+              className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               value={form.platform}
+              onChange={(event) => update("platform", event.target.value)}
             >
-              {[
-                "Other",
-                "Facebook",
-                "Instagram",
-                "X",
-                "LinkedIn",
-                "YouTube",
-                "Telegram",
-              ].map((item) => (
-                <option key={item}>{item}</option>
+              {platforms.map((platform) => (
+                <option key={platform} value={platform}>
+                  {platform}
+                </option>
               ))}
             </select>
-          </label>
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block text-xs font-semibold text-slate-700">
-              Sender
+          </div>
+
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Sender name
+              </label>
+
               <input
-                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal"
+                type="text"
+                placeholder="e.g. John Doe"
                 maxLength={120}
-                onChange={(event) => update("senderName", event.target.value)}
                 required
                 value={form.senderName}
+                onChange={(event) => update("senderName", event.target.value)}
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
-            </label>
-            <label className="block text-xs font-semibold text-slate-700">
-              Username (optional)
+            </div>
+
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Username (Optional)
+              </label>
+
               <input
-                className="mt-1.5 w-full rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal"
+                type="text"
+                placeholder="e.g. @johndoe"
                 maxLength={120}
+                value={form.senderUsername}
                 onChange={(event) =>
                   update("senderUsername", event.target.value)
                 }
-                value={form.senderUsername}
+                className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
               />
-            </label>
+            </div>
           </div>
-          <label className="block text-xs font-semibold text-slate-700">
-            Message
+
+          <div>
+            <div className="mb-2 flex items-center justify-between">
+              <label className="text-sm font-semibold text-slate-700">
+                Notification message
+              </label>
+
+              <span className="text-xs text-slate-400">
+                {form.message.length}/4000
+              </span>
+            </div>
+
             <textarea
-              className="mt-1.5 min-h-28 w-full resize-y rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-normal"
+              placeholder="Write or paste the notification message here..."
               maxLength={4000}
-              onChange={(event) => update("message", event.target.value)}
               required
+              rows={6}
               value={form.message}
+              onChange={(event) => update("message", event.target.value)}
+              className="w-full resize-y rounded-xl border border-slate-200 px-4 py-3 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
-          </label>
-          <div className="flex justify-end gap-2">
+          </div>
+
+          <div className="rounded-xl border border-indigo-100 bg-indigo-50 p-4">
+            <p className="text-sm font-semibold text-indigo-900">
+              AI-powered analysis
+            </p>
+            <p className="mt-1 text-xs leading-5 text-indigo-700">
+              NotifyAI can automatically analyze this notification when
+              automatic analysis is enabled in your settings.
+            </p>
+          </div>
+
+          <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
             <button
-              className="rounded-lg border border-slate-200 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50"
-              onClick={onClose}
               type="button"
+              onClick={onClose}
+              disabled={busy}
+              className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 hover:bg-slate-50"
             >
               Cancel
             </button>
+
             <button
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
-              disabled={busy}
               type="submit"
+              disabled={busy}
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {busy && <LoaderCircle className="animate-spin" size={14} />}
-              Add notification
+              {busy ? (
+                <LoaderCircle className="animate-spin" size={17} />
+              ) : (
+                <Save size={17} />
+              )}
+              {busy ? "Saving..." : "Save Notification"}
             </button>
           </div>
         </form>
-      </section>
+      </div>
     </div>
   );
 };
