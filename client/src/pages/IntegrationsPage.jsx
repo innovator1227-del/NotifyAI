@@ -16,6 +16,7 @@ const providerDescriptions = {
   YouTube: "New videos and channel updates",
   // Telegram: "Messages and group alerts",
   Demo: "Sample notifications for exploring the inbox",
+  Whatsapp: "Work and network notifications",
 };
 
 const IntegrationsPage = ({ onNotice, onSynced }) => {

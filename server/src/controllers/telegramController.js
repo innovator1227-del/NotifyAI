@@ -1,5 +1,5 @@
 import crypto from "crypto";
-import TelegramConnection from "../models/TelegramConnection.js";
+import TelegramConnection from "../models/Telegram.js";
 import Notification from "../models/Notification.js";
 import { sendTelegramMessage } from "../services/telegramService.js";
 

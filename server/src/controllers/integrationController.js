@@ -70,6 +70,16 @@ const demoMessages = {
       priority: "medium",
     },
   ],
+
+  WhatsApp: [
+    {
+      senderName: "NotifyAI Demo",
+      senderUsername: "demo",
+      message: "Welcome. Your demo notifications are ready to explore.",
+      category: "Other",
+      priority: "medium",
+    },
+  ],
 };
 
 const allowedProviders = Object.keys(demoMessages);

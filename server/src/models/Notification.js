@@ -17,6 +17,8 @@ const notificationSchema = new mongoose.Schema(
         "LinkedIn",
         "YouTube",
         "Telegram",
+        "WhatsApp",
+        "TikTok",
         "Other",
       ],
       default: "Other",
