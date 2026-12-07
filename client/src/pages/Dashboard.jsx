@@ -30,13 +30,9 @@ const Dashboard = ({ user, onUserUpdated }) => {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
-
   const [detailItem, setDetailItem] = useState(null);
-
   const [selectedIds, setSelectedIds] = useState([]);
-
   const [smartBusy, setSmartBusy] = useState(false);
-
   const loadNotifications = useCallback(async () => {
     setLoading(true);
     try {

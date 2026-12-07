@@ -16,24 +16,29 @@ import { Link } from "react-router-dom";
 const metaProviders = [
   {
     name: "Facebook",
-    description: "Facebook Page activity and interactions",
+    description: "Page notifications, comments and interactions",
     path: "facebook",
     Icon: Facebook,
+    iconColor: "text-blue-600",
+    iconBg: "bg-blue-50",
   },
   {
     name: "Instagram",
-    description: "Professional account comments and mentions",
+    description: "Comments, mentions and account interactions",
     path: "instagram",
     Icon: Instagram,
+    iconColor: "text-pink-600",
+    iconBg: "bg-pink-50",
   },
   {
     name: "WhatsApp",
-    description: "WhatsApp Business messages",
+    description: "WhatsApp Business messages and alerts",
     path: "whatsapp",
     Icon: MessageCircle,
+    iconColor: "text-green-600",
+    iconBg: "bg-green-50",
   },
 ];
-
 const providerDescriptions = {
   X: "Updates and mentions",
   LinkedIn: "Work and network notifications",
@@ -100,33 +105,64 @@ const IntegrationsPage = ({ onNotice, onSynced }) => {
 
       <div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {metaProviders.map(({ name, description, path, Icon }) => (
-            <article
-              key={name}
-              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <Icon size={22} className="text-green-500" />
-                </div>
-                <CircleDashed size={18} className="text-slate-300" />
-              </div>
-
-              <h3 className="mt-4 text-sm font-bold text-slate-900">{name}</h3>
-
-              <p className="mt-1 text-xs leading-5 text-slate-500">
-                {description}
-              </p>
-
-              <Link
-                to={`/app/integrations/${path}`}
-                className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-xs font-semibold text-white hover:bg-blue-700"
+          {metaProviders.map(
+            ({ name, description, path, Icon, iconColor, iconBg }) => (
+              <article
+                key={name}
+                className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition hover:shadow-md"
               >
-                Manage {name}
-                <ArrowUpRight size={14} />
-              </Link>
-            </article>
-          ))}
+                {/* Header */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${iconBg}`}
+                    >
+                      <Icon size={21} className={iconColor} />
+                    </div>
+
+                    <div>
+                      <h2 className="font-display text-sm font-bold text-slate-900">
+                        {name}
+                      </h2>
+                      <p className="mt-1 text-xs text-slate-500">
+                        {description}
+                      </p>
+                    </div>
+                  </div>
+
+                  <CircleDashed size={19} className="text-slate-300" />
+                </div>
+
+                {/* Connection information */}
+                <div className="mt-5">
+                  <p className="text-xs leading-5 text-slate-500">
+                    Connect your {name} account to receive notifications
+                    directly in your NotifyAI inbox.
+                  </p>
+                </div>
+
+                {/* Actions */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Link
+                    to={`/app/integrations/${path}`}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-semibold bg-sky-600 text-white"
+                  >
+                    Manage {name}
+                    <ArrowUpRight size={14} />
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => window.location.reload()}
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-200 px-3 text-xs font-semibold text-slate-600 hover:bg-slate-50"
+                  >
+                    <RefreshCw size={14} />
+                    Refresh
+                  </button>
+                </div>
+              </article>
+            ),
+          )}
         </div>
       </div>
 

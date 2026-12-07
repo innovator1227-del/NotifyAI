@@ -27,7 +27,7 @@ const MetaIntegrationPage = ({
     <div className="mx-auto max-w-5xl space-y-6">
       <button
         onClick={() => navigate("/app")}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 hover:text-blue-600"
+        className="inline-flex items-center mt-6 gap-4 text-sm font-semibold text-slate-500 hover:text-blue-600"
       >
         <ArrowLeft size={16} />
         Back to integrations
@@ -127,17 +127,19 @@ const MetaIntegrationPage = ({
           </div>
 
           <aside className="space-y-5">
-            <div className="rounded-xl border border-slate-200 p-5">
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={19} className="text-blue-600" />
-                <h2 className="text-sm font-bold text-slate-900">
-                  Account connection
-                </h2>
-              </div>
-
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               {connected ? (
-                <div className="mt-5">
-                  <p className="text-xs text-slate-500">Connected account</p>
+                <>
+                  <div className="flex items-center gap-2 text-emerald-600">
+                    <CircleCheck size={18} />
+                    <span className="text-sm font-semibold">
+                      Connected successfully
+                    </span>
+                  </div>
+
+                  <p className="mt-3 text-xs text-slate-500">
+                    Connected account
+                  </p>
 
                   <p className="mt-1 break-all text-sm font-semibold text-slate-800">
                     {accountName || "Connected account"}
@@ -150,13 +152,19 @@ const MetaIntegrationPage = ({
                     <Unplug size={15} />
                     Disconnect account
                   </button>
-                </div>
+                </>
               ) : (
                 <>
+                  <div className="flex items-center gap-2">
+                    <CircleDashed size={18} className="text-slate-400" />
+                    <span className="text-sm font-semibold text-slate-800">
+                      Not connected
+                    </span>
+                  </div>
+
                   <p className="mt-3 text-xs leading-5 text-slate-500">
-                    Connect your account securely through Meta authorization.
-                    NotifyAI will only request the permissions needed for the
-                    supported features.
+                    Connect your {name} account through Meta authorization to
+                    receive supported notifications in NotifyAI.
                   </p>
 
                   <button
@@ -169,7 +177,7 @@ const MetaIntegrationPage = ({
 
                   {!onConnect && (
                     <p className="mt-2 text-center text-[10px] text-slate-400">
-                      OAuth connection will be enabled in the next backend step.
+                      Backend OAuth integration is not configured yet.
                     </p>
                   )}
                 </>

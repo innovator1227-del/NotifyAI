@@ -7,32 +7,6 @@ import {
 } from "../services/aiService.js";
 
 const demoMessages = {
-  Facebook: [
-    {
-      senderName: "Facebook Security",
-      senderUsername: "security",
-      message:
-        "A new sign-in was detected for your account. Review it if it wasn't you.",
-      category: "Security",
-      priority: "critical",
-    },
-  ],
-  Instagram: [
-    {
-      senderName: "Mekdes Alemu",
-      senderUsername: "mekdesalemu",
-      message: "Mentioned you in a comment: Love the latest project update!",
-      category: "Personal",
-      priority: "medium",
-    },
-    {
-      senderName: "Studio North",
-      senderUsername: "studionorth",
-      message: "Your work application has been viewed by the hiring team.",
-      category: "Work",
-      priority: "high",
-    },
-  ],
   X: [
     {
       senderName: "NotifyAI Updates",
