@@ -1,15 +1,21 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+
 import AiLayout from "./layout/AiLayout.jsx";
 import PubLayout from "./layout/PubLayout.jsx";
+
 import Hero from "../components/aihero/Hero.jsx";
 import AuthPage from "../pages/AuthPage.jsx";
 import Dashboard from "../pages/Dashboard.jsx";
-//import QuickAdd from "../components/QuickAdd.jsx";
+import FacebookIntegration from "../pages/accounts/FacebookIntegartion.jsx";
+import InstagramIntegration from "../pages/accounts/InstagramIntegration.jsx";
+import WhatsAppIntegration from "../pages/accounts/WhatsappIntegration.jsx";
 
 const AppRouter = ({ user, onAuthenticated, onLogout, onUserUpdated }) => (
   <Routes>
+    {/* Public routes */}
     <Route element={<PubLayout />}>
       <Route index element={<Hero />} />
+
       <Route
         path="/auth"
         element={
@@ -22,9 +28,16 @@ const AppRouter = ({ user, onAuthenticated, onLogout, onUserUpdated }) => (
       />
     </Route>
 
+    {/* Protected application routes */}
     <Route
       path="/app"
-      element={user ? <AiLayout /> : <Navigate replace to="/auth" />}
+      element={
+        user ? (
+          <AiLayout user={user} onLogout={onLogout} />
+        ) : (
+          <Navigate replace to="/auth" />
+        )
+      }
     >
       <Route
         index
@@ -36,7 +49,16 @@ const AppRouter = ({ user, onAuthenticated, onLogout, onUserUpdated }) => (
           />
         }
       />
+
+      {/* Meta integration pages */}
+      <Route path="integrations/facebook" element={<FacebookIntegration />} />
+
+      <Route path="integrations/instagram" element={<InstagramIntegration />} />
+
+      <Route path="integrations/whatsapp" element={<WhatsAppIntegration />} />
     </Route>
+
+    {/* Fallback */}
     <Route path="*" element={<Navigate replace to="/" />} />
   </Routes>
 );

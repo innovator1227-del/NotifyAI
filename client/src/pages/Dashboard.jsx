@@ -1,21 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  Activity,
-  BarChart3,
-  Bell,
-  Cable,
-  CircleHelp,
-  Settings,
-  Inbox,
-  Star,
-  Stars,
-} from "lucide-react";
 import NotificationDetail from "../components/NotificationDetail.jsx";
-
 import api from "../services/api.js";
 import Main from "./Main.jsx";
-import Sidebar from "../components/sidebar/Sidebar.jsx";
-import AiHeader from "../components/header/AiHeader.jsx";
+import { useOutletContext } from "react-router-dom";
 
 const filters = [
   { key: "all", label: "All" },
@@ -24,34 +11,31 @@ const filters = [
   { key: "archived", label: "Archived" },
 ];
 
-const pages = [
-  { key: "overview", label: "Overview", icon: Inbox },
-  { key: "inbox", label: "All notifications", icon: Bell },
-  { key: "priority", label: "Priority inbox", icon: Star },
-  { key: "analytics", label: "Analytics", icon: BarChart3 },
-  { key: "rules", label: "Rules", icon: Activity },
-  { key: "summaries", label: "AI summaries", icon: Stars },
-  { key: "integrations", label: "Integrations", icon: Cable },
-  { key: "settings", label: "Settings", icon: Settings },
-  { key: "help", label: "Help", icon: CircleHelp },
-];
-
-const Dashboard = ({ user, onLogout, onUserUpdated }) => {
+const Dashboard = ({ user, onUserUpdated }) => {
+  const {
+    pages,
+    activePage,
+    query,
+    setQuery,
+    smartResults,
+    setSmartResults,
+    smartExplanation,
+    setSmartExplanation,
+    showQuickAdd,
+    setShowQuickAdd,
+  } = useOutletContext();
   const [items, setItems] = useState([]);
-  const [query, setQuery] = useState("");
+
   const [status, setStatus] = useState("all");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [activePage, setActivePage] = useState("overview");
-  const [showQuickAdd, setShowQuickAdd] = useState(false);
+
   const [detailItem, setDetailItem] = useState(null);
-  const [aiConfigured, setAiConfigured] = useState(false);
+
   const [selectedIds, setSelectedIds] = useState([]);
-  const [smartResults, setSmartResults] = useState(null);
-  const [smartExplanation, setSmartExplanation] = useState("");
+
   const [smartBusy, setSmartBusy] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
 
   const loadNotifications = useCallback(async () => {
     setLoading(true);
@@ -77,13 +61,6 @@ const Dashboard = ({ user, onLogout, onUserUpdated }) => {
   useEffect(() => {
     void loadNotifications();
   }, [loadNotifications]);
-
-  useEffect(() => {
-    api
-      .get("/ai/status")
-      .then(({ data }) => setAiConfigured(data.configured && data.enabled))
-      .catch(() => setAiConfigured(false));
-  }, []);
 
   const visibleItems = useMemo(
     () =>
@@ -244,119 +221,83 @@ const Dashboard = ({ user, onLogout, onUserUpdated }) => {
     }
   }
 
-  function selectPage(page) {
-    setActivePage(page);
-    setQuery("");
-    setSmartResults(null);
-    setSmartExplanation("");
-    setSelectedIds([]);
-    if (page === "inbox") setStatus("all");
-    if (page === "priority") setStatus("all");
-    if (page === "overview") setStatus("all");
-  }
-
-  function signOut() {
-    localStorage.removeItem("notifyai_token");
-    onLogout();
-  }
+  useEffect(() => {
+    if (["inbox", "priority", "overview"].includes(activePage)) {
+      setStatus("all");
+    }
+  }, [activePage]);
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-serif">
-      <Sidebar
-        pages={pages}
-        activePage={activePage}
-        selectPage={selectPage}
-        activeItems={activeItems}
-        user={user}
-        signOut={signOut}
-        sidebarOpen={sidebarOpen}
-        setSidebarOpen={setSidebarOpen}
-      />
-      <main
-        className={`min-h-screen transition-all duration-300 ${sidebarOpen ? "md:ml-60" : "md:ml-20"} `}
+      {/* Mobile navigation */}
+      <nav
+        aria-label="Workspace pages"
+        className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 py-2 md:hidden"
       >
-        <AiHeader
-          setShowQuickAdd={setShowQuickAdd}
-          aiConfigured={aiConfigured}
-          signOut={signOut}
-          pages={pages}
-          activePage={activePage}
-          setQuery={setQuery}
-          setSmartResults={setSmartResults}
-          setSmartExplanation={setSmartExplanation}
-          query={query}
-          onToggleSidebar={() => setSidebarOpen((prev) => !prev)}
+        {pages.map(({ key, label }) => (
+          <button
+            key={key}
+            onClick={() => selectPage(key)}
+            className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-semibold ${
+              activePage === key
+                ? "bg-indigo-50 text-indigo-700"
+                : "text-slate-500"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <Main
+        activePage={activePage}
+        user={user}
+        busy={busy}
+        loading={loading}
+        activeItems={activeItems}
+        unread={unread}
+        important={important}
+        critical={critical}
+        notice={notice}
+        showNotice={showNotice}
+        setNotice={setNotice}
+        loadNotifications={loadNotifications}
+        visibleItems={visibleItems}
+        filters={filters}
+        status={status}
+        setStatus={setStatus}
+        query={query}
+        setQuery={setQuery}
+        selectedIds={selectedIds}
+        setSelectedIds={setSelectedIds}
+        smartBusy={smartBusy}
+        smartExplanation={smartExplanation}
+        setSmartResults={setSmartResults}
+        setSmartExplanation={setSmartExplanation}
+        updateSelected={updateSelected}
+        updateItem={updateItem}
+        setDetailItem={setDetailItem}
+        runSmartSearch={runSmartSearch}
+        classifyNotifications={classifyNotifications}
+        pages={pages}
+        onUserUpdated={onUserUpdated}
+        showQuickAdd={showQuickAdd}
+        setShowQuickAdd={setShowQuickAdd}
+        onNotificationCreated={(notification) => {
+          setItems((current) => [notification, ...current]);
+        }}
+      />
+
+      {detailItem && (
+        <NotificationDetail
+          item={detailItem}
+          onAnalyze={analyzeItem}
+          onClose={() => setDetailItem(null)}
+          onDelete={deleteItem}
+          onNotice={showNotice}
+          onUpdate={updateItem}
         />
-
-        <nav
-          aria-label="Workspace pages"
-          className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 py-2 md:hidden"
-        >
-          {pages.map(({ key, label }) => (
-            <button
-              className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-semibold ${
-                activePage === key
-                  ? "bg-indigo-50 text-indigo-700"
-                  : "text-slate-500"
-              }`}
-              key={key}
-              onClick={() => selectPage(key)}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        <Main
-          activePage={activePage}
-          user={user}
-          busy={busy}
-          loading={loading}
-          activeItems={activeItems}
-          unread={unread}
-          important={important}
-          critical={critical}
-          notice={notice}
-          showNotice={showNotice}
-          setNotice={setNotice}
-          loadNotifications={loadNotifications}
-          visibleItems={visibleItems}
-          filters={filters}
-          status={status}
-          setStatus={setStatus}
-          query={query}
-          setQuery={setQuery}
-          selectedIds={selectedIds}
-          setSelectedIds={setSelectedIds}
-          smartBusy={smartBusy}
-          smartExplanation={smartExplanation}
-          setSmartResults={setSmartResults}
-          setSmartExplanation={setSmartExplanation}
-          updateSelected={updateSelected}
-          updateItem={updateItem}
-          setDetailItem={setDetailItem}
-          runSmartSearch={runSmartSearch}
-          classifyNotifications={classifyNotifications}
-          pages={pages}
-          onUserUpdated={onUserUpdated}
-          showQuickAdd={showQuickAdd}
-          setShowQuickAdd={setShowQuickAdd}
-          onNotificationCreated={(notification) => {
-            setItems((current) => [notification, ...current]);
-          }}
-        />
-
-        {detailItem && (
-          <NotificationDetail
-            item={detailItem}
-            onAnalyze={analyzeItem}
-            onClose={() => setDetailItem(null)}
-            onDelete={deleteItem}
-            onNotice={showNotice}
-            onUpdate={updateItem}
-          />
-        )}
-      </main>
+      )}
     </div>
   );
 };

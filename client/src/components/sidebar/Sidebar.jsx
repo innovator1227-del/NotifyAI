@@ -16,7 +16,10 @@ const Sidebar = ({
     <>
       {/* Mobile overlay */}
       {sidebarOpen && (
-        <div className="fixed inset-0 z-[60] bg-black/40 md:hidden" />
+        <div
+          onClick={closeSidebar}
+          className="fixed inset-0 z-[60] bg-black/40 md:hidden"
+        />
       )}
 
       <aside
@@ -46,9 +49,7 @@ const Sidebar = ({
           {/* Mobile close */}
           <button
             className="md:hidden"
-            onClick={() => {
-              closeSidebar;
-            }}
+            onClick={closeSidebar}
             aria-label="Close sidebar"
           >
             <X size={20} />

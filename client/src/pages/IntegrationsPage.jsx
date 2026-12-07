@@ -1,22 +1,44 @@
 import { useEffect, useState } from "react";
 import {
+  ArrowUpRight,
   CircleCheck,
   CircleDashed,
+  Facebook,
+  Instagram,
   LoaderCircle,
+  MessageCircle,
   RefreshCw,
 } from "lucide-react";
 import api from "../services/api.js";
-import TelegramIntegration from "./TelegramIntegration.jsx";
+import TelegramIntegration from "./accounts/TelegramIntegration.jsx";
+import { Link } from "react-router-dom";
+
+const metaProviders = [
+  {
+    name: "Facebook",
+    description: "Facebook Page activity and interactions",
+    path: "facebook",
+    Icon: Facebook,
+  },
+  {
+    name: "Instagram",
+    description: "Professional account comments and mentions",
+    path: "instagram",
+    Icon: Instagram,
+  },
+  {
+    name: "WhatsApp",
+    description: "WhatsApp Business messages",
+    path: "whatsapp",
+    Icon: MessageCircle,
+  },
+];
 
 const providerDescriptions = {
-  Facebook: "Security and social notifications",
-  Instagram: "Comments and mentions",
   X: "Updates and mentions",
   LinkedIn: "Work and network notifications",
   YouTube: "New videos and channel updates",
-  // Telegram: "Messages and group alerts",
   Demo: "Sample notifications for exploring the inbox",
-  Whatsapp: "Work and network notifications",
 };
 
 const IntegrationsPage = ({ onNotice, onSynced }) => {
@@ -33,7 +55,12 @@ const IntegrationsPage = ({ onNotice, onSynced }) => {
       const { data } = await api.get("/integrations");
       setIntegrations(data.integrations);
       setProviders(
-        data.providers.filter((provider) => provider !== "Telegram"),
+        data.providers.filter(
+          (provider) =>
+            !["Telegram", "Facebook", "Instagram", "WhatsApp"].includes(
+              provider,
+            ),
+        ),
       );
     } catch (error) {
       onNotice(error.response?.data?.message || "Could not load integrations.");
@@ -70,6 +97,39 @@ const IntegrationsPage = ({ onNotice, onSynced }) => {
         social-platform connections require each provider&apos;s approved OAuth
         access and credentials; no live account is connected here.
       </div>
+
+      <div>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {metaProviders.map(({ name, description, path, Icon }) => (
+            <article
+              key={name}
+              className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <Icon size={22} className="text-green-500" />
+                </div>
+                <CircleDashed size={18} className="text-slate-300" />
+              </div>
+
+              <h3 className="mt-4 text-sm font-bold text-slate-900">{name}</h3>
+
+              <p className="mt-1 text-xs leading-5 text-slate-500">
+                {description}
+              </p>
+
+              <Link
+                to={`/app/integrations/${path}`}
+                className="mt-5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-xs font-semibold text-white hover:bg-blue-700"
+              >
+                Manage {name}
+                <ArrowUpRight size={14} />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </div>
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <TelegramIntegration onNotice={onNotice} onSynced={onSynced} />
         {providers.map((provider) => {

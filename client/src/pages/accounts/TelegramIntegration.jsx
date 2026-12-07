@@ -8,7 +8,7 @@ import {
   Unplug,
   ExternalLink,
 } from "lucide-react";
-import api from "../services/api.js";
+import api from "../../services/api.js";
 
 const TelegramIntegration = ({ onNotice, onSynced }) => {
   const [connected, setConnected] = useState(false);

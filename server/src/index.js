@@ -9,6 +9,7 @@ import ruleRoutes from "./routes/ruleRoutes.js";
 import integrationRoutes from "./routes/integrationRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import telegramRoutes from "./routes/telegramRoute.js";
+import metaRoutes from "./routes/metaRoutes.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
@@ -17,13 +18,20 @@ app.use(express.json({ limit: "1mb" }));
 app.get("/api/health", (_req, res) =>
   res.json({ success: true, message: "NotifyAI API is running" }),
 );
+
+//authentication
 app.use("/api/auth", authRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/rules", ruleRoutes);
 app.use("/api/integrations", integrationRoutes);
 app.use("/api/settings", settingsRoutes);
+
+//telegram
 app.use("/api/telegram", telegramRoutes);
+
+//meta route
+app.use("/api/meta", metaRoutes);
 
 app.use((error, _req, res, _next) => {
   console.error(error);
