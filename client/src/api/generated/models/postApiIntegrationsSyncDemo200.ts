@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { Integration } from './integration';
+import type { Integration } from "./integration";
 
 export type PostApiIntegrationsSyncDemo200 = {
   imported?: number;

@@ -6,13 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type GetApiIntegrations200ProvidersItem = typeof GetApiIntegrations200ProvidersItem[keyof typeof GetApiIntegrations200ProvidersItem];
-
+export type GetApiIntegrations200ProvidersItem =
+  (typeof GetApiIntegrations200ProvidersItem)[keyof typeof GetApiIntegrations200ProvidersItem];
 
 export const GetApiIntegrations200ProvidersItem = {
-  X: 'X',
-  LinkedIn: 'LinkedIn',
-  YouTube: 'YouTube',
-  TikTok: 'TikTok',
-  WhatsApp: 'WhatsApp',
+  X: "X",
+  LinkedIn: "LinkedIn",
+  YouTube: "YouTube",
+  TikTok: "TikTok",
+  WhatsApp: "WhatsApp",
 } as const;

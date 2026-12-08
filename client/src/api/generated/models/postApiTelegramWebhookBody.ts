@@ -5,8 +5,8 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { PostApiTelegramWebhookBodyEditedMessage } from './postApiTelegramWebhookBodyEditedMessage';
-import type { PostApiTelegramWebhookBodyMessage } from './postApiTelegramWebhookBodyMessage';
+import type { PostApiTelegramWebhookBodyEditedMessage } from "./postApiTelegramWebhookBodyEditedMessage";
+import type { PostApiTelegramWebhookBodyMessage } from "./postApiTelegramWebhookBodyMessage";
 
 export type PostApiTelegramWebhookBody = {
   update_id: number;

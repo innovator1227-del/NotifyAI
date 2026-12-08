@@ -7,94 +7,107 @@
  */
 import type {
   GetApiMetaOauthFacebookCallbackParams,
-  GetApiMetaWebhookParams
-} from '../../models';
+  GetApiMetaWebhookParams,
+} from "../../models";
 
-import { customInstance } from '../../../../services/axiosInstance.js';
+import { customInstance } from "../../../../services/axiosInstance.js";
 
-
-
-  export const getMeta = () => {
-/**
- * @summary Verify Meta webhook
- */
-const getApiMetaWebhook = (
-    params?: GetApiMetaWebhookParams,
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/webhook`, method: 'GET',
-        params
-    },
-      );
-    }
+export const getMeta = () => {
   /**
- * @summary Receive Meta webhook events
- */
-const postApiMetaWebhook = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/webhook`, method: 'POST'
-    },
-      );
-    }
+   * @summary Verify Meta webhook
+   */
+  const getApiMetaWebhook = (params?: GetApiMetaWebhookParams) => {
+    return customInstance<void>({
+      url: `/api/meta/webhook`,
+      method: "GET",
+      params,
+    });
+  };
   /**
- * Starts the Facebook authorization flow for the authenticated user.
- * @summary Start Facebook Login OAuth
- */
-const getApiMetaOauthFacebook = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/oauth/facebook`, method: 'GET'
-    },
-      );
-    }
+   * @summary Receive Meta webhook events
+   */
+  const postApiMetaWebhook = () => {
+    return customInstance<void>({ url: `/api/meta/webhook`, method: "POST" });
+  };
   /**
- * Handles the callback after Facebook authorization.
- * @summary Complete Facebook Login OAuth
- */
-const getApiMetaOauthFacebookCallback = (
+   * Starts the Facebook authorization flow for the authenticated user.
+   * @summary Start Facebook Login OAuth
+   */
+  const getApiMetaOauthFacebook = () => {
+    return customInstance<void>({
+      url: `/api/meta/oauth/facebook`,
+      method: "GET",
+    });
+  };
+  /**
+   * Handles the callback after Facebook authorization.
+   * @summary Complete Facebook Login OAuth
+   */
+  const getApiMetaOauthFacebookCallback = (
     params?: GetApiMetaOauthFacebookCallbackParams,
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/oauth/facebook/callback`, method: 'GET',
-        params
-    },
-      );
-    }
+  ) => {
+    return customInstance<void>({
+      url: `/api/meta/oauth/facebook/callback`,
+      method: "GET",
+      params,
+    });
+  };
   /**
- * @summary List connected Meta accounts
- */
-const getApiMetaConnections = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/connections`, method: 'GET'
-    },
-      );
-    }
+   * @summary List connected Meta accounts
+   */
+  const getApiMetaConnections = () => {
+    return customInstance<void>({
+      url: `/api/meta/connections`,
+      method: "GET",
+    });
+  };
   /**
- * @summary Disconnect a Meta account
- */
-const deleteApiMetaConnectionsPlatformAccountId = (
-    platform: 'Facebook' | 'Instagram' | 'WhatsApp',
+   * @summary Disconnect a Meta account
+   */
+  const deleteApiMetaConnectionsPlatformAccountId = (
+    platform: "Facebook" | "Instagram" | "WhatsApp",
     accountId: string,
- ) => {
-      return customInstance<void>(
-      {url: `/api/meta/connections/${platform}/${accountId}`, method: 'DELETE'
-    },
-      );
-    }
-  return {getApiMetaWebhook,postApiMetaWebhook,getApiMetaOauthFacebook,getApiMetaOauthFacebookCallback,getApiMetaConnections,deleteApiMetaConnectionsPlatformAccountId}};
+  ) => {
+    return customInstance<void>({
+      url: `/api/meta/connections/${platform}/${accountId}`,
+      method: "DELETE",
+    });
+  };
+  return {
+    getApiMetaWebhook,
+    postApiMetaWebhook,
+    getApiMetaOauthFacebook,
+    getApiMetaOauthFacebookCallback,
+    getApiMetaConnections,
+    deleteApiMetaConnectionsPlatformAccountId,
+  };
+};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type GetApiMetaWebhookResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['getApiMetaWebhook']>>>
-export type PostApiMetaWebhookResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['postApiMetaWebhook']>>>
-export type GetApiMetaOauthFacebookResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['getApiMetaOauthFacebook']>>>
-export type GetApiMetaOauthFacebookCallbackResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['getApiMetaOauthFacebookCallback']>>>
-export type GetApiMetaConnectionsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['getApiMetaConnections']>>>
-export type DeleteApiMetaConnectionsPlatformAccountIdResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getMeta>['deleteApiMetaConnectionsPlatformAccountId']>>>
+export type GetApiMetaWebhookResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getMeta>["getApiMetaWebhook"]>>
+>;
+export type PostApiMetaWebhookResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getMeta>["postApiMetaWebhook"]>>
+>;
+export type GetApiMetaOauthFacebookResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getMeta>["getApiMetaOauthFacebook"]>>
+>;
+export type GetApiMetaOauthFacebookCallbackResult = NonNullable<
+  Awaited<
+    ReturnType<ReturnType<typeof getMeta>["getApiMetaOauthFacebookCallback"]>
+  >
+>;
+export type GetApiMetaConnectionsResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getMeta>["getApiMetaConnections"]>>
+>;
+export type DeleteApiMetaConnectionsPlatformAccountIdResult = NonNullable<
+  Awaited<
+    ReturnType<
+      ReturnType<typeof getMeta>["deleteApiMetaConnectionsPlatformAccountId"]
+    >
+  >
+>;

@@ -5,8 +5,8 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { IntegrationProvider } from './integrationProvider';
-import type { IntegrationStatus } from './integrationStatus';
+import type { IntegrationProvider } from "./integrationProvider";
+import type { IntegrationStatus } from "./integrationStatus";
 
 export interface Integration {
   _id?: string;

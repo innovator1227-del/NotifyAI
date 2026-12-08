@@ -6,13 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type GetApiNotificationsStatus = typeof GetApiNotificationsStatus[keyof typeof GetApiNotificationsStatus];
-
+export type GetApiNotificationsStatus =
+  (typeof GetApiNotificationsStatus)[keyof typeof GetApiNotificationsStatus];
 
 export const GetApiNotificationsStatus = {
-  all: 'all',
-  unread: 'unread',
-  read: 'read',
-  important: 'important',
-  archived: 'archived',
+  all: "all",
+  unread: "unread",
+  read: "read",
+  important: "important",
+  archived: "archived",
 } as const;

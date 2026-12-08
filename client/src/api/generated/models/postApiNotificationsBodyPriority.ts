@@ -6,12 +6,12 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type PostApiNotificationsBodyPriority = typeof PostApiNotificationsBodyPriority[keyof typeof PostApiNotificationsBodyPriority];
-
+export type PostApiNotificationsBodyPriority =
+  (typeof PostApiNotificationsBodyPriority)[keyof typeof PostApiNotificationsBodyPriority];
 
 export const PostApiNotificationsBodyPriority = {
-  critical: 'critical',
-  high: 'high',
-  medium: 'medium',
-  low: 'low',
+  critical: "critical",
+  high: "high",
+  medium: "medium",
+  low: "low",
 } as const;

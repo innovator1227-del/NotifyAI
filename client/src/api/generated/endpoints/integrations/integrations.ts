@@ -8,43 +8,48 @@
 import type {
   GetApiIntegrations200,
   PostApiIntegrationsSyncDemo200,
-  PostApiIntegrationsSyncDemoBody
-} from '../../models';
+  PostApiIntegrationsSyncDemoBody,
+} from "../../models";
 
-import { customInstance } from '../../../../services/axiosInstance.js';
+import { customInstance } from "../../../../services/axiosInstance.js";
 
-
-
-  export const getIntegrations = () => {
-/**
- * @summary Get connected integrations
- */
-const getApiIntegrations = (
-
- ) => {
-      return customInstance<GetApiIntegrations200>(
-      {url: `/api/integrations`, method: 'GET'
-    },
-      );
-    }
+export const getIntegrations = () => {
   /**
- * @summary Import demo notifications from a provider
- */
-const postApiIntegrationsSyncDemo = (
+   * @summary Get connected integrations
+   */
+  const getApiIntegrations = () => {
+    return customInstance<GetApiIntegrations200>({
+      url: `/api/integrations`,
+      method: "GET",
+    });
+  };
+  /**
+   * @summary Import demo notifications from a provider
+   */
+  const postApiIntegrationsSyncDemo = (
     postApiIntegrationsSyncDemoBody: PostApiIntegrationsSyncDemoBody,
- ) => {
-      return customInstance<PostApiIntegrationsSyncDemo200>(
-      {url: `/api/integrations/sync-demo`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiIntegrationsSyncDemoBody
-    },
-      );
-    }
-  return {getApiIntegrations,postApiIntegrationsSyncDemo}};
+  ) => {
+    return customInstance<PostApiIntegrationsSyncDemo200>({
+      url: `/api/integrations/sync-demo`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiIntegrationsSyncDemoBody,
+    });
+  };
+  return { getApiIntegrations, postApiIntegrationsSyncDemo };
+};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type GetApiIntegrationsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getIntegrations>['getApiIntegrations']>>>
-export type PostApiIntegrationsSyncDemoResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getIntegrations>['postApiIntegrationsSyncDemo']>>>
+export type GetApiIntegrationsResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getIntegrations>["getApiIntegrations"]>>
+>;
+export type PostApiIntegrationsSyncDemoResult = NonNullable<
+  Awaited<
+    ReturnType<
+      ReturnType<typeof getIntegrations>["postApiIntegrationsSyncDemo"]
+    >
+  >
+>;

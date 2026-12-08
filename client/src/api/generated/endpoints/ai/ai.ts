@@ -8,96 +8,93 @@
 import type {
   PostApiAiClassifyBody,
   PostApiAiDigestsBody,
-  PostApiAiSearchBody
-} from '../../models';
+  PostApiAiSearchBody,
+} from "../../models";
 
-import { customInstance } from '../../../../services/axiosInstance.js';
+import { customInstance } from "../../../../services/axiosInstance.js";
 
-
-
-  export const getAi = () => {
-/**
- * @summary Get AI service status
- */
-const getApiAiStatus = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/status`, method: 'GET'
-    },
-      );
-    }
+export const getAi = () => {
   /**
- * @summary Classify a notification
- */
-const postApiAiClassify = (
-    postApiAiClassifyBody: PostApiAiClassifyBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/classify`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiAiClassifyBody
-    },
-      );
-    }
+   * @summary Get AI service status
+   */
+  const getApiAiStatus = () => {
+    return customInstance<void>({ url: `/api/ai/status`, method: "GET" });
+  };
   /**
- * Analyzes and prioritizes notifications in the user's inbox.
- * @summary Triage notification inbox
- */
-const postApiAiTriage = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/triage`, method: 'POST'
-    },
-      );
-    }
+   * @summary Classify a notification
+   */
+  const postApiAiClassify = (postApiAiClassifyBody: PostApiAiClassifyBody) => {
+    return customInstance<void>({
+      url: `/api/ai/classify`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiAiClassifyBody,
+    });
+  };
   /**
- * @summary Perform AI-powered notification search
- */
-const postApiAiSearch = (
-    postApiAiSearchBody: PostApiAiSearchBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/search`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiAiSearchBody
-    },
-      );
-    }
+   * Analyzes and prioritizes notifications in the user's inbox.
+   * @summary Triage notification inbox
+   */
+  const postApiAiTriage = () => {
+    return customInstance<void>({ url: `/api/ai/triage`, method: "POST" });
+  };
   /**
- * @summary Get saved AI notification digests
- */
-const getApiAiDigests = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/digests`, method: 'GET'
-    },
-      );
-    }
+   * @summary Perform AI-powered notification search
+   */
+  const postApiAiSearch = (postApiAiSearchBody: PostApiAiSearchBody) => {
+    return customInstance<void>({
+      url: `/api/ai/search`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiAiSearchBody,
+    });
+  };
   /**
- * @summary Create an AI notification digest
- */
-const postApiAiDigests = (
-    postApiAiDigestsBody: PostApiAiDigestsBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/ai/digests`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiAiDigestsBody
-    },
-      );
-    }
-  return {getApiAiStatus,postApiAiClassify,postApiAiTriage,postApiAiSearch,getApiAiDigests,postApiAiDigests}};
+   * @summary Get saved AI notification digests
+   */
+  const getApiAiDigests = () => {
+    return customInstance<void>({ url: `/api/ai/digests`, method: "GET" });
+  };
+  /**
+   * @summary Create an AI notification digest
+   */
+  const postApiAiDigests = (postApiAiDigestsBody: PostApiAiDigestsBody) => {
+    return customInstance<void>({
+      url: `/api/ai/digests`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiAiDigestsBody,
+    });
+  };
+  return {
+    getApiAiStatus,
+    postApiAiClassify,
+    postApiAiTriage,
+    postApiAiSearch,
+    getApiAiDigests,
+    postApiAiDigests,
+  };
+};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type GetApiAiStatusResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['getApiAiStatus']>>>
-export type PostApiAiClassifyResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['postApiAiClassify']>>>
-export type PostApiAiTriageResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['postApiAiTriage']>>>
-export type PostApiAiSearchResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['postApiAiSearch']>>>
-export type GetApiAiDigestsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['getApiAiDigests']>>>
-export type PostApiAiDigestsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAi>['postApiAiDigests']>>>
+export type GetApiAiStatusResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["getApiAiStatus"]>>
+>;
+export type PostApiAiClassifyResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["postApiAiClassify"]>>
+>;
+export type PostApiAiTriageResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["postApiAiTriage"]>>
+>;
+export type PostApiAiSearchResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["postApiAiSearch"]>>
+>;
+export type GetApiAiDigestsResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["getApiAiDigests"]>>
+>;
+export type PostApiAiDigestsResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAi>["postApiAiDigests"]>>
+>;

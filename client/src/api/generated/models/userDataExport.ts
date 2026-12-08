@@ -5,12 +5,12 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { Integration } from './integration';
-import type { UserDataExportDigestsItem } from './userDataExportDigestsItem';
-import type { UserDataExportNotificationsItem } from './userDataExportNotificationsItem';
-import type { UserDataExportProfile } from './userDataExportProfile';
-import type { UserDataExportRulesItem } from './userDataExportRulesItem';
-import type { UserPreferences } from './userPreferences';
+import type { Integration } from "./integration";
+import type { UserDataExportDigestsItem } from "./userDataExportDigestsItem";
+import type { UserDataExportNotificationsItem } from "./userDataExportNotificationsItem";
+import type { UserDataExportProfile } from "./userDataExportProfile";
+import type { UserDataExportRulesItem } from "./userDataExportRulesItem";
+import type { UserPreferences } from "./userPreferences";
 
 export interface UserDataExport {
   exportedAt?: string;

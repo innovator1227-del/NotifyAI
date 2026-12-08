@@ -9,67 +9,75 @@ import type {
   PostApiTelegramWebhookBody,
   TelegramConnectionLink,
   TelegramDisconnect,
-  TelegramStatus
-} from '../../models';
+  TelegramStatus,
+} from "../../models";
 
-import { customInstance } from '../../../../services/axiosInstance.js';
+import { customInstance } from "../../../../services/axiosInstance.js";
 
-
-
-  export const getTelegram = () => {
-/**
- * @summary Receive Telegram webhook updates
- */
-const postApiTelegramWebhook = (
+export const getTelegram = () => {
+  /**
+   * @summary Receive Telegram webhook updates
+   */
+  const postApiTelegramWebhook = (
     postApiTelegramWebhookBody: PostApiTelegramWebhookBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/telegram/webhook`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiTelegramWebhookBody
-    },
-      );
-    }
+  ) => {
+    return customInstance<void>({
+      url: `/api/telegram/webhook`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiTelegramWebhookBody,
+    });
+  };
   /**
- * @summary Generate Telegram connection link
- */
-const postApiTelegramConnect = (
-
- ) => {
-      return customInstance<TelegramConnectionLink>(
-      {url: `/api/telegram/connect`, method: 'POST'
-    },
-      );
-    }
+   * @summary Generate Telegram connection link
+   */
+  const postApiTelegramConnect = () => {
+    return customInstance<TelegramConnectionLink>({
+      url: `/api/telegram/connect`,
+      method: "POST",
+    });
+  };
   /**
- * @summary Get Telegram connection status
- */
-const getApiTelegramStatus = (
-
- ) => {
-      return customInstance<TelegramStatus>(
-      {url: `/api/telegram/status`, method: 'GET'
-    },
-      );
-    }
+   * @summary Get Telegram connection status
+   */
+  const getApiTelegramStatus = () => {
+    return customInstance<TelegramStatus>({
+      url: `/api/telegram/status`,
+      method: "GET",
+    });
+  };
   /**
- * @summary Disconnect Telegram account
- */
-const deleteApiTelegramDisconnect = (
-
- ) => {
-      return customInstance<TelegramDisconnect>(
-      {url: `/api/telegram/disconnect`, method: 'DELETE'
-    },
-      );
-    }
-  return {postApiTelegramWebhook,postApiTelegramConnect,getApiTelegramStatus,deleteApiTelegramDisconnect}};
+   * @summary Disconnect Telegram account
+   */
+  const deleteApiTelegramDisconnect = () => {
+    return customInstance<TelegramDisconnect>({
+      url: `/api/telegram/disconnect`,
+      method: "DELETE",
+    });
+  };
+  return {
+    postApiTelegramWebhook,
+    postApiTelegramConnect,
+    getApiTelegramStatus,
+    deleteApiTelegramDisconnect,
+  };
+};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type PostApiTelegramWebhookResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getTelegram>['postApiTelegramWebhook']>>>
-export type PostApiTelegramConnectResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getTelegram>['postApiTelegramConnect']>>>
-export type GetApiTelegramStatusResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getTelegram>['getApiTelegramStatus']>>>
-export type DeleteApiTelegramDisconnectResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getTelegram>['deleteApiTelegramDisconnect']>>>
+export type PostApiTelegramWebhookResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getTelegram>["postApiTelegramWebhook"]>>
+>;
+export type PostApiTelegramConnectResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getTelegram>["postApiTelegramConnect"]>>
+>;
+export type GetApiTelegramStatusResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getTelegram>["getApiTelegramStatus"]>>
+>;
+export type DeleteApiTelegramDisconnectResult = NonNullable<
+  Awaited<
+    ReturnType<ReturnType<typeof getTelegram>["deleteApiTelegramDisconnect"]>
+  >
+>;

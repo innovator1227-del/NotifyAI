@@ -8,71 +8,76 @@
 import type {
   PatchApiAuthMeBody,
   PostApiAuthLoginBody,
-  PostApiAuthRegisterBody
-} from '../../models';
+  PostApiAuthRegisterBody,
+} from "../../models";
 
-import { customInstance } from '../../../../services/axiosInstance.js';
+import { customInstance } from "../../../../services/axiosInstance.js";
 
-
-
-  export const getAuthentication = () => {
-/**
- * @summary Register a new user
- */
-const postApiAuthRegister = (
+export const getAuthentication = () => {
+  /**
+   * @summary Register a new user
+   */
+  const postApiAuthRegister = (
     postApiAuthRegisterBody: PostApiAuthRegisterBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/auth/register`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiAuthRegisterBody
-    },
-      );
-    }
+  ) => {
+    return customInstance<void>({
+      url: `/api/auth/register`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiAuthRegisterBody,
+    });
+  };
   /**
- * @summary Login user
- */
-const postApiAuthLogin = (
-    postApiAuthLoginBody: PostApiAuthLoginBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/auth/login`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiAuthLoginBody
-    },
-      );
-    }
+   * @summary Login user
+   */
+  const postApiAuthLogin = (postApiAuthLoginBody: PostApiAuthLoginBody) => {
+    return customInstance<void>({
+      url: `/api/auth/login`,
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      data: postApiAuthLoginBody,
+    });
+  };
   /**
- * @summary Get current authenticated user
- */
-const getApiAuthMe = (
-
- ) => {
-      return customInstance<void>(
-      {url: `/api/auth/me`, method: 'GET'
-    },
-      );
-    }
+   * @summary Get current authenticated user
+   */
+  const getApiAuthMe = () => {
+    return customInstance<void>({ url: `/api/auth/me`, method: "GET" });
+  };
   /**
- * @summary Update current user profile
- */
-const patchApiAuthMe = (
-    patchApiAuthMeBody: PatchApiAuthMeBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/auth/me`, method: 'PATCH',
-      headers: {'Content-Type': 'application/json', },
-      data: patchApiAuthMeBody
-    },
-      );
-    }
-  return {postApiAuthRegister,postApiAuthLogin,getApiAuthMe,patchApiAuthMe}};
+   * @summary Update current user profile
+   */
+  const patchApiAuthMe = (patchApiAuthMeBody: PatchApiAuthMeBody) => {
+    return customInstance<void>({
+      url: `/api/auth/me`,
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      data: patchApiAuthMeBody,
+    });
+  };
+  return {
+    postApiAuthRegister,
+    postApiAuthLogin,
+    getApiAuthMe,
+    patchApiAuthMe,
+  };
+};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type PostApiAuthRegisterResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthRegister']>>>
-export type PostApiAuthLoginResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthLogin']>>>
-export type GetApiAuthMeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['getApiAuthMe']>>>
-export type PatchApiAuthMeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['patchApiAuthMe']>>>
+export type PostApiAuthRegisterResult = NonNullable<
+  Awaited<
+    ReturnType<ReturnType<typeof getAuthentication>["postApiAuthRegister"]>
+  >
+>;
+export type PostApiAuthLoginResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAuthentication>["postApiAuthLogin"]>>
+>;
+export type GetApiAuthMeResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAuthentication>["getApiAuthMe"]>>
+>;
+export type PatchApiAuthMeResult = NonNullable<
+  Awaited<ReturnType<ReturnType<typeof getAuthentication>["patchApiAuthMe"]>>
+>;

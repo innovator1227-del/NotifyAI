@@ -8,8 +8,8 @@
 
 export type PostApiAiDigestsBody = {
   /**
-     * @minimum 1
-     * @maximum 744
-     */
+   * @minimum 1
+   * @maximum 744
+   */
   hours?: number;
 };

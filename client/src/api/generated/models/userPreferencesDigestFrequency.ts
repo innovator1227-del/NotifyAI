@@ -6,11 +6,11 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type UserPreferencesDigestFrequency = typeof UserPreferencesDigestFrequency[keyof typeof UserPreferencesDigestFrequency];
-
+export type UserPreferencesDigestFrequency =
+  (typeof UserPreferencesDigestFrequency)[keyof typeof UserPreferencesDigestFrequency];
 
 export const UserPreferencesDigestFrequency = {
-  never: 'never',
-  daily: 'daily',
-  weekly: 'weekly',
+  never: "never",
+  daily: "daily",
+  weekly: "weekly",
 } as const;

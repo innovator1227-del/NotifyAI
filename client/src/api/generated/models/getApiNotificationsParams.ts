@@ -5,8 +5,8 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { GetApiNotificationsPriority } from './getApiNotificationsPriority';
-import type { GetApiNotificationsStatus } from './getApiNotificationsStatus';
+import type { GetApiNotificationsPriority } from "./getApiNotificationsPriority";
+import type { GetApiNotificationsStatus } from "./getApiNotificationsStatus";
 
 export type GetApiNotificationsParams = {
   /** Filter notifications by status */

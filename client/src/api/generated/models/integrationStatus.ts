@@ -6,11 +6,11 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type IntegrationStatus = typeof IntegrationStatus[keyof typeof IntegrationStatus];
-
+export type IntegrationStatus =
+  (typeof IntegrationStatus)[keyof typeof IntegrationStatus];
 
 export const IntegrationStatus = {
-  connected: 'connected',
-  disconnected: 'disconnected',
-  error: 'error',
+  connected: "connected",
+  disconnected: "disconnected",
+  error: "error",
 } as const;

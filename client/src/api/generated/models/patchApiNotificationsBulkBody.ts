@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { PatchApiNotificationsBulkBodyUpdates } from './patchApiNotificationsBulkBodyUpdates';
+import type { PatchApiNotificationsBulkBodyUpdates } from "./patchApiNotificationsBulkBodyUpdates";
 
 export type PatchApiNotificationsBulkBody = {
   ids?: string[];

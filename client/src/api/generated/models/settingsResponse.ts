@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { UserPreferences } from './userPreferences';
+import type { UserPreferences } from "./userPreferences";
 
 export interface SettingsResponse {
   preferences?: UserPreferences;

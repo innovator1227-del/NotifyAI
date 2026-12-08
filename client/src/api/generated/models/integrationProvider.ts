@@ -6,15 +6,15 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type IntegrationProvider = typeof IntegrationProvider[keyof typeof IntegrationProvider];
-
+export type IntegrationProvider =
+  (typeof IntegrationProvider)[keyof typeof IntegrationProvider];
 
 export const IntegrationProvider = {
-  Facebook: 'Facebook',
-  Instagram: 'Instagram',
-  X: 'X',
-  LinkedIn: 'LinkedIn',
-  YouTube: 'YouTube',
-  Telegram: 'Telegram',
-  Demo: 'Demo',
+  Facebook: "Facebook",
+  Instagram: "Instagram",
+  X: "X",
+  LinkedIn: "LinkedIn",
+  YouTube: "YouTube",
+  Telegram: "Telegram",
+  Demo: "Demo",
 } as const;

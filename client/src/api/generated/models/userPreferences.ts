@@ -5,20 +5,20 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { UserPreferencesDigestFrequency } from './userPreferencesDigestFrequency';
-import type { UserPreferencesImportantCategoriesItem } from './userPreferencesImportantCategoriesItem';
+import type { UserPreferencesDigestFrequency } from "./userPreferencesDigestFrequency";
+import type { UserPreferencesImportantCategoriesItem } from "./userPreferencesImportantCategoriesItem";
 
 export interface UserPreferences {
   importantCategories?: UserPreferencesImportantCategoriesItem[];
   /**
-     * @maxItems 100
-     * @items.maxLength 100
-     */
+   * @maxItems 100
+   * @items.maxLength 100
+   */
   importantContacts?: string[];
   /**
-     * @minimum 0
-     * @maximum 100
-     */
+   * @minimum 0
+   * @maximum 100
+   */
   priorityThreshold?: number;
   aiEnabled?: boolean;
   autoAnalyze?: boolean;

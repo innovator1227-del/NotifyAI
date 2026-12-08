@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { PostApiNotificationsBodyPriority } from './postApiNotificationsBodyPriority';
+import type { PostApiNotificationsBodyPriority } from "./postApiNotificationsBodyPriority";
 
 export type PostApiNotificationsBody = {
   platform?: string;

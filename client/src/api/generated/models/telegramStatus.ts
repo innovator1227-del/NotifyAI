@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { TelegramStatusConnection } from './telegramStatusConnection';
+import type { TelegramStatusConnection } from "./telegramStatusConnection";
 
 export interface TelegramStatus {
   success?: boolean;

@@ -5,7 +5,7 @@
  * API documentation for the NotifyAI notification management platform.
  * OpenAPI spec version: 1.0.0
  */
-import type { PostApiIntegrationsSyncDemoBodyProvider } from './postApiIntegrationsSyncDemoBodyProvider';
+import type { PostApiIntegrationsSyncDemoBodyProvider } from "./postApiIntegrationsSyncDemoBodyProvider";
 
 export type PostApiIntegrationsSyncDemoBody = {
   provider: PostApiIntegrationsSyncDemoBodyProvider;

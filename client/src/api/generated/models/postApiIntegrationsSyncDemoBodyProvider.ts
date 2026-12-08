@@ -6,13 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type PostApiIntegrationsSyncDemoBodyProvider = typeof PostApiIntegrationsSyncDemoBodyProvider[keyof typeof PostApiIntegrationsSyncDemoBodyProvider];
-
+export type PostApiIntegrationsSyncDemoBodyProvider =
+  (typeof PostApiIntegrationsSyncDemoBodyProvider)[keyof typeof PostApiIntegrationsSyncDemoBodyProvider];
 
 export const PostApiIntegrationsSyncDemoBodyProvider = {
-  X: 'X',
-  LinkedIn: 'LinkedIn',
-  YouTube: 'YouTube',
-  TikTok: 'TikTok',
-  WhatsApp: 'WhatsApp',
+  X: "X",
+  LinkedIn: "LinkedIn",
+  YouTube: "YouTube",
+  TikTok: "TikTok",
+  WhatsApp: "WhatsApp",
 } as const;
