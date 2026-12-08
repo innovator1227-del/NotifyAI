@@ -6,13 +6,13 @@
  * OpenAPI spec version: 1.0.0
  */
 
-export type UserPreferencesImportantCategoriesItem = typeof UserPreferencesImportantCategoriesItem[keyof typeof UserPreferencesImportantCategoriesItem];
-
+export type UserPreferencesImportantCategoriesItem =
+  (typeof UserPreferencesImportantCategoriesItem)[keyof typeof UserPreferencesImportantCategoriesItem];
 
 export const UserPreferencesImportantCategoriesItem = {
-  Work: 'Work',
-  Personal: 'Personal',
-  Security: 'Security',
-  Promotion: 'Promotion',
-  Other: 'Other',
+  Work: "Work",
+  Personal: "Personal",
+  Security: "Security",
+  Promotion: "Promotion",
+  Other: "Other",
 } as const;
