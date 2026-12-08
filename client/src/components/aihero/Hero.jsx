@@ -43,7 +43,7 @@ const Hero = () => (
 
       <div className="relative mx-auto w-full max-w-lg lg:ml-auto">
         <div className="absolute -inset-5 rounded-[2rem] bg-gradient-to-br from-indigo-200/70 via-white/40 to-violet-200/70 blur-2xl" />
-        <div className="relative rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-2xl shadow-indigo-950/10 backdrop-blur sm:p-7">
+        <div className="relative rounded-[1.75rem] border border-white/80 bg-white/90 p-5 shadow-sm shadow-indigo-950/10 backdrop-blur sm:p-7">
           <div className="flex items-center justify-between border-b border-slate-100 pb-5">
             <div>
               <p className="text-xs font-semibold text-slate-400">

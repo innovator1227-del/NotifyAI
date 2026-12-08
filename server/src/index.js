@@ -10,6 +10,8 @@ import integrationRoutes from "./routes/integrationRoutes.js";
 import settingsRoutes from "./routes/settingsRoutes.js";
 import telegramRoutes from "./routes/telegramRoute.js";
 import metaRoutes from "./routes/metaRoutes.js";
+import swaggerSpec from "./config/swagger.js";
+import swaggerUi from "swagger-ui-express";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
@@ -22,8 +24,20 @@ app.use(
   }),
 );
 
-app.get("/api/health", (_req, res) =>
+app.get("/api/notify", (_req, res) =>
   res.json({ success: true, message: "NotifyAI API is running" }),
+);
+
+app.get("/api-docs.json", (_req, res) => {
+  res.json(swaggerSpec);
+});
+
+app.use(
+  "/api-docs",
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec, {
+    explorer: true,
+  }),
 );
 
 //authentication

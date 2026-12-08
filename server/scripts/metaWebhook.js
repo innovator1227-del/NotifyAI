@@ -1,5 +1,4 @@
 import "dotenv/config";
-
 const {
   META_APP_ID,
   META_APP_SECRET,
@@ -98,6 +97,24 @@ async function subscribeFacebookPage() {
   console.log("Facebook Page subscribed:", result);
 }
 
+async function registerInstagramAppWebhook() {
+  console.log("\n1b. Registering Instagram app webhook...");
+
+  const result = await graphRequest(
+    `${META_APP_ID}/subscriptions`,
+    {
+      object: "instagram",
+      callback_url: callbackUrl,
+      verify_token: META_WEBHOOK_VERIFY_TOKEN,
+      fields: "comments,mentions",
+      include_values: "true",
+    },
+    appAccessToken,
+  );
+
+  console.log("Instagram app webhook registered:", result);
+}
+
 async function main() {
   try {
     console.log("Starting NotifyAI Meta webhook registration...");
@@ -106,6 +123,7 @@ async function main() {
 
     await registerFacebookAppWebhook();
     await subscribeFacebookPage();
+    await registerInstagramAppWebhook();
 
     console.log("\nRegistration steps completed.");
     console.log(
