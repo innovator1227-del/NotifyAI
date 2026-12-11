@@ -3,6 +3,7 @@ import authMiddleware from "../middleware/authMiddleware.js";
 import {
   classify,
   createDigest,
+  generateReplyDraft,
   listDigests,
   search,
   status,
@@ -157,5 +158,42 @@ router.get("/digests", listDigests);
  *         description: Unauthorized
  */
 router.post("/digests", createDigest);
+
+/**
+ * @swagger
+ * /api/ai/draft-reply:
+ *   post:
+ *     summary: Generate an AI reply draft
+ *     description: Generates a reply draft for a notification. Does not send the message.
+ *     tags: [AI]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - notificationId
+ *             properties:
+ *               notificationId:
+ *                 type: string
+ *                 example: 65f123456789abcdef123456
+ *     responses:
+ *       200:
+ *         description: Reply draft generated successfully
+ *       400:
+ *         description: Missing notification ID
+ *       401:
+ *         description: Unauthorized
+ *       404:
+ *         description: Notification not found
+ *       502:
+ *         description: AI provider error
+ *       503:
+ *         description: AI is not configured
+ */
+router.post("/draft-reply", generateReplyDraft);
 
 export default router;

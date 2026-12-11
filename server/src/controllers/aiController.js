@@ -3,11 +3,13 @@ import Digest from "../models/Digest.js";
 import User from "../models/User.js";
 import {
   applyUserPreferences,
+  draftReply,
   getAiStatus,
   searchNotifications,
   summarizeNotifications,
   triageNotification,
 } from "../services/aiService.js";
+import mongoose from "mongoose";
 
 const classify = async (req, res) => {
   const { senderName, message, platform } = req.body || {};
@@ -200,4 +202,48 @@ const listDigests = async (req, res) => {
   res.json({ digests });
 };
 
-export { classify, status, triageInbox, search, createDigest, listDigests };
+const generateReplyDraft = async (req, res) => {
+  const { notificationId } = req.body || {};
+
+  if (
+    typeof notificationId !== "string" ||
+    !mongoose.Types.ObjectId.isValid(notificationId.trim())
+  ) {
+    return res.status(400).json({
+      message: "A valid notificationId is required.",
+    });
+  }
+
+  const notification = await Notification.findOne({
+    _id: notificationId.trim(),
+    user: req.userId,
+  });
+
+  if (!notification) {
+    return res.status(404).json({
+      message: "Notification not found.",
+    });
+  }
+
+  const draft = await draftReply({
+    senderName: notification.senderName || "Unknown sender",
+    message: notification.message,
+    platform: notification.platform || "Other",
+  });
+
+  res.json({
+    notificationId: notification._id,
+    platform: notification.platform,
+    draft,
+  });
+};
+
+export {
+  classify,
+  status,
+  triageInbox,
+  search,
+  createDigest,
+  listDigests,
+  generateReplyDraft,
+};
