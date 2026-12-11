@@ -89,7 +89,7 @@ const NotificationDetail = ({
               {item.senderName}
             </h2>
             <p className="mt-1 text-xs text-slate-400">
-              {item.senderUsername ? `@${item.senderUsername} · ` : ""}
+              {item.senderUsername ? `${item.senderUsername} · ` : ""}
               {Number.isNaN(date.getTime()) ? "" : date.toLocaleString()}
             </p>
           </div>

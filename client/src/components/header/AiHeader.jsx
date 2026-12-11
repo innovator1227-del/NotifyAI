@@ -1,6 +1,5 @@
 import { LogOut, PanelLeft, Plus, Search } from "lucide-react";
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
 const AiHeader = ({
   aiConfigured,
@@ -14,7 +13,6 @@ const AiHeader = ({
   query,
   setShowQuickAdd,
 }) => {
-  const navigate = useNavigate();
   return (
     <header className="sticky top-0 z-50 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white px-5 shadow-sm sm:px-8 font-serif">
       <div className="flex flex-1 items-center gap-4">
@@ -69,7 +67,7 @@ const AiHeader = ({
           className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
         >
           <Plus size={17} />
-          Add Notification
+          Add
         </button>
 
         <button

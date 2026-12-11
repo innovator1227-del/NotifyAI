@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { CalendarClock, LoaderCircle, Sparkles } from "lucide-react";
+import {
+  CalendarClock,
+  LoaderCircle,
+  RotateCcwSquare,
+  Sparkles,
+} from "lucide-react";
 import api from "../services/api.js";
 
 const SummariesPage = ({ onNotice }) => {
@@ -77,7 +82,7 @@ const SummariesPage = ({ onNotice }) => {
             {busy ? (
               <LoaderCircle className="animate-spin" size={15} />
             ) : (
-              <Sparkles size={15} />
+              <RotateCcwSquare size={15} />
             )}
             {busy ? "Generating..." : "Generate digest"}
           </button>
