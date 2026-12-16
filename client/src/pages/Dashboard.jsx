@@ -282,7 +282,7 @@ const Dashboard = ({ user, onUserUpdated }) => {
       {/* Mobile navigation */}
       <nav
         aria-label="Workspace pages"
-        className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-4 py-2 md:hidden"
+        className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-2 py-2 lg:hidden"
       >
         {pages.map(({ key, label }) => (
           <button

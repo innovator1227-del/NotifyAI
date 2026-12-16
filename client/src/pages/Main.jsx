@@ -58,15 +58,15 @@ const Main = ({
 }) => {
   return (
     <div>
-      <section className="mx-auto max-w-7xl px-5 py-8 sm:px-8">
-        <div className="mb-7 flex flex-wrap items-end justify-between gap-5">
+      <section className="mx-auto max-w-7xl px-3 py-5 sm:px-5 md:px-6 sm:py-8 lg:px-8">
+        <div className="mb-5 flex flex-col items-stretch justify-between gap-4 sm:mb-7 sm:flex-row sm:flex-wrap sm:items-end">
           <div>
             <p className="mb-2 text-[10px] font-bold tracking-[0.17em] text-indigo-600">
               {activePage === "overview"
                 ? "YOUR ATTENTION, ORGANIZED"
                 : "NOTIFYAI WORKSPACE"}
             </p>
-            <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900">
+            <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               {activePage === "overview"
                 ? `Good to see you, ${user.name.split(" ")[0]}.`
                 : pages.find((page) => page.key === activePage)?.label}
@@ -79,7 +79,7 @@ const Main = ({
           </div>
           {["priority"].includes(activePage) && (
             <button
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60"
+              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
               disabled={busy || loading || !activeItems.length}
               onClick={classifyNotifications}
             >
@@ -95,10 +95,10 @@ const Main = ({
 
         {notice && (
           <div
-            className="mb-5 flex items-center justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-800"
+            className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-3 text-sm text-blue-800 sm:items-center sm:px-4"
             role="status"
           >
-            <span className="flex items-center gap-2">
+            <span className="flex min-w-0 items-start gap-2 sm:items-center">
               <CircleAlert className="shrink-0" size={16} />
               {notice}
             </span>
@@ -113,7 +113,7 @@ const Main = ({
         )}
 
         {activePage === "overview" && (
-          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
             <StatCard
               label="Total notifications"
               value={activeItems.length}
@@ -166,7 +166,7 @@ const Main = ({
 
         {["overview", "inbox", "priority"].includes(activePage) && (
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-3 py-4 sm:px-5 sm:py-5">
               <div>
                 <h2 className="font-display text-base font-bold text-slate-900">
                   Notification inbox
@@ -181,8 +181,8 @@ const Main = ({
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-5 py-3">
-              <label className="flex h-9 w-full max-w-sm items-center gap-2 rounded-lg border border-slate-200 px-3 text-slate-400 focus-within:border-indigo-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-3 py-3 sm:px-5">
+              <label className="flex h-9 w-full items-center gap-2 rounded-lg border border-slate-200 px-3 text-slate-400 focus-within:border-indigo-400 sm:max-w-sm">
                 <Search size={16} />
                 <input
                   className="w-full border-0 bg-transparent text-xs text-slate-700 outline-none placeholder:text-slate-400"
@@ -195,7 +195,7 @@ const Main = ({
                   value={query}
                 />
               </label>
-              <div className="flex flex-wrap items-center gap-1">
+              <div className="flex w-full items-center gap-1 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
                 <button
                   className="inline-flex items-center gap-1 rounded-md border border-indigo-100 bg-indigo-50 px-2.5 py-2 text-[11px] font-semibold text-indigo-700 disabled:opacity-50"
                   disabled={smartBusy || !query.trim()}
@@ -231,7 +231,7 @@ const Main = ({
             )}
 
             {selectedIds.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50 px-5 py-3 text-xs">
+              <div className="flex flex-wrap items-center gap-2 border-b border-slate-100 bg-slate-50 px-3 py-3 text-xs sm:px-5">
                 <strong className="mr-2">{selectedIds.length} selected</strong>
                 <button
                   className="rounded-md border border-slate-200 bg-white px-3 py-1.5 font-semibold hover:bg-slate-100"
@@ -293,7 +293,7 @@ const Main = ({
               )}
             </div>
 
-            <div className="flex justify-between border-t border-slate-100 px-5 py-3 text-[10px] text-slate-400">
+            <div className="flex flex-wrap justify-between gap-1 border-t border-slate-100 px-3 py-3 text-[10px] text-slate-400 sm:px-5">
               <span>Showing {visibleItems.length} notifications</span>
               <span>Sorted by recent activity</span>
             </div>

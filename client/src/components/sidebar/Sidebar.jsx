@@ -18,14 +18,14 @@ const Sidebar = ({
       {sidebarOpen && (
         <div
           onClick={closeSidebar}
-          className="fixed inset-0 z-[60] bg-black/40 md:hidden"
+          className="fixed inset-0 z-[60] bg-black/40 lg:hidden"
         />
       )}
 
       <aside
         className={`fixed inset-y-0 left-0 z-[70] flex flex-col border-r border-slate-200 bg-white px-3 py-6 font-serif transition-all duration-300
           ${sidebarOpen ? "w-60" : "w-20"}
-          ${sidebarOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+          ${sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}
         `}
       >
         {/* Logo */}
@@ -48,7 +48,7 @@ const Sidebar = ({
 
           {/* Mobile close */}
           <button
-            className="md:hidden"
+            className="lg:hidden"
             onClick={closeSidebar}
             aria-label="Close sidebar"
           >

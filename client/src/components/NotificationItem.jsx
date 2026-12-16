@@ -29,7 +29,7 @@ const NotificationItem = ({
 
   return (
     <article
-      className={`flex items-start gap-3 border-b border-slate-100 px-5 py-4 last:border-b-0 hover:bg-slate-50/70 ${
+      className={`flex flex-wrap items-start gap-3 border-b border-slate-100 px-3 py-4 last:border-b-0 hover:bg-slate-50/70 sm:flex-nowrap sm:px-5 ${
         item.readStatus ? "opacity-75" : ""
       }`}
     >
@@ -48,7 +48,7 @@ const NotificationItem = ({
       >
         {(item.platform || "N").slice(0, 1)}
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-[calc(100%-4.25rem)] sm:basis-auto">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <button
             className="text-left text-xs font-bold text-slate-800 hover:text-indigo-700"
@@ -79,7 +79,7 @@ const NotificationItem = ({
           </span>
         </div>
       </div>
-      <div className="flex shrink-0 gap-0.5">
+      <div className="ml-auto flex shrink-0 gap-0.5 sm:ml-0">
         <button
           aria-label={item.readStatus ? "Mark unread" : "Mark read"}
           className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600"

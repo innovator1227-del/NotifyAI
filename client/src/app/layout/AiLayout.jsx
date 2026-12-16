@@ -29,7 +29,9 @@ const pages = [
 
 const AiLayout = ({ user, onLogout }) => {
   const [activePage, setActivePage] = useState("overview");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window === "undefined" ? false : window.innerWidth >= 1024,
+  );
   const [aiConfigured, setAiConfigured] = useState(false);
 
   // Shared Header / Dashboard state
@@ -45,11 +47,21 @@ const AiLayout = ({ user, onLogout }) => {
       .catch(() => setAiConfigured(false));
   }, []);
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const syncSidebar = (event) => setSidebarOpen(event.matches);
+
+    syncSidebar(desktopQuery);
+    desktopQuery.addEventListener("change", syncSidebar);
+    return () => desktopQuery.removeEventListener("change", syncSidebar);
+  }, []);
+
   function selectPage(page) {
     setActivePage(page);
     setQuery("");
     setSmartResults(null);
     setSmartExplanation("");
+    setSidebarOpen(false);
   }
 
   function signOut() {
@@ -61,6 +73,7 @@ const AiLayout = ({ user, onLogout }) => {
     pages,
     activePage,
     setActivePage,
+    selectPage,
     query,
     setQuery,
     smartResults,
@@ -85,7 +98,7 @@ const AiLayout = ({ user, onLogout }) => {
 
       <div
         className={`min-h-screen transition-all duration-300 ${
-          sidebarOpen ? "md:ml-60" : "md:ml-20"
+          sidebarOpen ? "lg:ml-60" : "lg:ml-20"
         }`}
       >
         <AiHeader
