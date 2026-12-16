@@ -1,5 +1,15 @@
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import crypto from "crypto";
+import Otp from "../models/otp.js";
+import sendSms from "../services/smsService.js";
+import { OAuth2Client } from "google-auth-library";
+
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+const OTP_TTL_MS = 5 * 60 * 1000;
+const RESEND_COOLDOWN_MS = 60 * 1000;
+const MAX_OTP_ATTEMPTS = 5;
 
 const createToken = (userId) =>
   jwt.sign({ userId }, process.env.JWT_SECRET, { expiresIn: "7d" });
@@ -7,7 +17,21 @@ const publicUser = (user) => ({
   id: user._id,
   name: user.name,
   email: user.email,
+  phone: user.phone,
+  avator: user.avator,
 });
+
+const normalizePhone = (value) => {
+  if (typeof value !== "string") return null;
+  const phone = value.replace(/[\s()-]/g, "");
+  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : null;
+};
+
+const hashOtp = (phone, code) =>
+  crypto
+    .createHmac("sha256", process.env.JWT_SECRET)
+    .update(`${phone}:${code}`)
+    .digest("hex");
 
 const register = async (req, res) => {
   try {
@@ -81,6 +105,171 @@ const login = async (req, res) => {
   }
 };
 
+//--------continue google fun-------
+
+const googleLogin = async (req, res) => {
+  const { credential } = req.body || {};
+  if (typeof credential !== "string" || !credential) {
+    return res.status(400).json({ message: "Google credential is required" });
+  }
+
+  let payload;
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    payload = ticket.getPayload();
+  } catch (error) {
+    console.error("Google token verification failed:", error.message);
+    return res.status(401).json({ message: "Google sign-in failed" });
+  }
+
+  if (!payload?.email || !payload.email_verified) {
+    return res.status(401).json({ message: "Google email is not verified" });
+  }
+
+  try {
+    const email = payload.email.toLowerCase();
+    let user = await User.findOne({ googleId: payload.sub });
+
+    if (!user) {
+      // Same email already registered with a password: link the accounts
+      user = await User.findOne({ email });
+      if (user) {
+        user.googleId = payload.sub;
+        if (!user.avatar && payload.picture) user.avatar = payload.picture;
+        await user.save();
+      } else {
+        user = await User.create({
+          name: (payload.name || email.split("@")[0]).slice(0, 80),
+          email,
+          googleId: payload.sub,
+          avatar: payload.picture,
+        });
+      }
+    }
+
+    res.json({
+      token: createToken(user._id.toString()),
+      user: publicUser(user),
+    });
+  } catch (error) {
+    console.error("Could not sign in with Google:", error);
+    res.status(500).json({ message: "Could not sign in with Google" });
+  }
+};
+
+// ---------- Phone OTP ----------
+
+const requestPhoneOtp = async (req, res) => {
+  try {
+    const phone = normalizePhone(req.body?.phone);
+    if (!phone) {
+      return res.status(400).json({
+        message:
+          "Enter a phone number in international format, e.g. +251912345678",
+      });
+    }
+
+    const existing = await Otp.findOne({ phone });
+    if (existing) {
+      const elapsed = Date.now() - existing.lastSentAt.getTime();
+      if (elapsed < RESEND_COOLDOWN_MS) {
+        const wait = Math.ceil((RESEND_COOLDOWN_MS - elapsed) / 1000);
+        return res
+          .status(429)
+          .json({ message: `Wait ${wait}s before requesting another code` });
+      }
+    }
+
+    const code = String(crypto.randomInt(100000, 1000000));
+    await Otp.findOneAndUpdate(
+      { phone },
+      {
+        codeHash: hashOtp(phone, code),
+        attempts: 0,
+        lastSentAt: new Date(),
+        expiresAt: new Date(Date.now() + OTP_TTL_MS),
+      },
+      { upsert: true },
+    );
+
+    try {
+      await sendSms(
+        phone,
+        `Your NotifyAI code is ${code}. It expires in 5 minutes.`,
+      );
+    } catch (smsError) {
+      console.error("Could not send SMS:", smsError);
+      await Otp.deleteOne({ phone });
+      return res
+        .status(502)
+        .json({ message: "Could not send the code. Try again." });
+    }
+
+    res.json({
+      message: "Verification code sent",
+      expiresInSeconds: OTP_TTL_MS / 1000,
+    });
+  } catch (error) {
+    console.error("Could not request OTP:", error);
+    res.status(500).json({ message: "Could not request code" });
+  }
+};
+
+const verifyPhoneOtp = async (req, res) => {
+  try {
+    const phone = normalizePhone(req.body?.phone);
+    const code = req.body?.code;
+    if (!phone || typeof code !== "string" || !/^\d{6}$/.test(code)) {
+      return res
+        .status(400)
+        .json({ message: "Phone and 6-digit code are required" });
+    }
+
+    // Count the attempt atomically before checking the code
+    const otp = await otp.findOneAndUpdate(
+      { phone },
+      { $inc: { attempts: 1 } },
+      { new: true },
+    );
+    if (!otp || otp.expiresAt < new Date()) {
+      return res.status(400).json({ message: "Code expired or not requested" });
+    }
+    if (otp.attempts > MAX_OTP_ATTEMPTS) {
+      await Otp.deleteOne({ phone });
+      return res
+        .status(429)
+        .json({ message: "Too many wrong attempts. Request a new code." });
+    }
+
+    const expected = Buffer.from(otp.codeHash, "hex");
+    const actual = Buffer.from(hashOtp(phone, code), "hex");
+    if (
+      expected.length !== actual.length ||
+      !crypto.timingSafeEqual(expected, actual)
+    ) {
+      return res.status(401).json({ message: "Invalid code" });
+    }
+
+    await Otp.deleteOne({ phone });
+
+    let user = await User.findOne({ phone });
+    if (!user) {
+      user = await User.create({ name: `User ${phone.slice(-4)}`, phone });
+    }
+
+    res.json({
+      token: createToken(user._id.toString()),
+      user: publicUser(user),
+    });
+  } catch (error) {
+    console.error("Could not verify OTP:", error);
+    res.status(500).json({ message: "Could not verify code" });
+  }
+};
+
 const me = async (req, res) => {
   const user = await User.findById(req.userId).select("-password");
   if (!user) return res.status(404).json({ message: "User not found" });
@@ -103,4 +292,12 @@ const updateMe = async (req, res) => {
   res.json({ user: publicUser(user) });
 };
 
-export { register, login, me, updateMe };
+export {
+  register,
+  login,
+  me,
+  updateMe,
+  googleLogin,
+  verifyPhoneOtp,
+  requestPhoneOtp,
+};

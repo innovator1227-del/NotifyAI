@@ -8,10 +8,20 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: true,
       unique: true,
+      sparse: true,
       lowercase: true,
       trim: true,
     },
-    password: { type: String, required: true, minlength: 4 },
+    phone: { type: String, unique: true, sparse: true, trim: true },
+    googleId: { type: String, unique: true, sparse: true },
+    avatar: { type: String },
+    password: {
+      type: String,
+      minlength: 4,
+      required: function () {
+        return !this.googleId && !this.phone;
+      },
+    },
     preferences: {
       importantCategories: { type: [String], default: ["Security", "Work"] },
       importantContacts: { type: [String], default: [] },
@@ -31,12 +41,19 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+userSchema.pre("validate", function () {
+  if (!this.email && !this.phone && !this.googleId) {
+    this.invalidate("email", "Email, phone or Google account is required");
+  }
+});
+
 userSchema.pre("save", async function () {
-  if (!this.isModified("password")) return;
+  if (!this.isModified("password") || !this.password) return;
   this.password = await bcrypt.hash(this.password, 12);
 });
 
 userSchema.methods.comparePassword = function (password) {
+  if (!this.password) return false;
   return bcrypt.compare(password, this.password);
 };
 

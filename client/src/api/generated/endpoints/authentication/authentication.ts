@@ -7,7 +7,10 @@
  */
 import type {
   PatchApiAuthMeBody,
+  PostApiAuthGoogleBody,
   PostApiAuthLoginBody,
+  PostApiAuthPhoneRequestBody,
+  PostApiAuthPhoneVerifyBody,
   PostApiAuthRegisterBody
 } from '../../models';
 
@@ -66,7 +69,46 @@ const patchApiAuthMe = (
     },
       );
     }
-  return {postApiAuthRegister,postApiAuthLogin,getApiAuthMe,patchApiAuthMe}};
+  /**
+ * @summary Sign in or sign up with a Google ID token
+ */
+const postApiAuthGoogle = (
+    postApiAuthGoogleBody: PostApiAuthGoogleBody,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/auth/google`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: postApiAuthGoogleBody
+    },
+      );
+    }
+  /**
+ * @summary Send a one-time code to a phone number
+ */
+const postApiAuthPhoneRequest = (
+    postApiAuthPhoneRequestBody: PostApiAuthPhoneRequestBody,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/auth/phone/request`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: postApiAuthPhoneRequestBody
+    },
+      );
+    }
+  /**
+ * @summary Verify the one-time code and log in
+ */
+const postApiAuthPhoneVerify = (
+    postApiAuthPhoneVerifyBody: PostApiAuthPhoneVerifyBody,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/auth/phone/verify`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: postApiAuthPhoneVerifyBody
+    },
+      );
+    }
+  return {postApiAuthRegister,postApiAuthLogin,getApiAuthMe,patchApiAuthMe,postApiAuthGoogle,postApiAuthPhoneRequest,postApiAuthPhoneVerify}};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -76,3 +118,6 @@ export type PostApiAuthRegisterResult = NonNullable<Awaited<ReturnType<ReturnTyp
 export type PostApiAuthLoginResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthLogin']>>>
 export type GetApiAuthMeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['getApiAuthMe']>>>
 export type PatchApiAuthMeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['patchApiAuthMe']>>>
+export type PostApiAuthGoogleResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthGoogle']>>>
+export type PostApiAuthPhoneRequestResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthPhoneRequest']>>>
+export type PostApiAuthPhoneVerifyResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getAuthentication>['postApiAuthPhoneVerify']>>>
