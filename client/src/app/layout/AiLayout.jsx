@@ -19,9 +19,9 @@ const pages = [
   { key: "overview", label: "Overview", icon: Inbox },
   { key: "inbox", label: "All notifications", icon: Bell },
   { key: "priority", label: "Urgency order", icon: Star },
+  { key: "summaries", label: "AI summaries", icon: Stars },
   { key: "analytics", label: "Analytics", icon: BarChart3 },
   { key: "rules", label: "Rules", icon: Activity },
-  { key: "summaries", label: "AI summaries", icon: Stars },
   { key: "integrations", label: "Integrations", icon: Cable },
   { key: "settings", label: "Settings", icon: Settings },
   { key: "help", label: "Help", icon: CircleHelp },
@@ -61,7 +61,7 @@ const AiLayout = ({ user, onLogout }) => {
     setQuery("");
     setSmartResults(null);
     setSmartExplanation("");
-    setSidebarOpen(false);
+    setSidebarOpen(true);
   }
 
   function signOut() {

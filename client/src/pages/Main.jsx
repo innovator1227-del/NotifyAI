@@ -19,6 +19,7 @@ import HelpPage from "./HelpPage";
 import NotificationItem from "../components/NotificationItem";
 import QuickAdd from "../components/QuickAdd";
 import Summary from "./aiSummary/Summary";
+import UrgencyPage from "./aiSummary/UrgencyPage";
 
 const Main = ({
   activePage,
@@ -77,20 +78,6 @@ const Main = ({
                 : "Manage your notifications and workspace preferences."}
             </p>
           </div>
-          {["priority"].includes(activePage) && (
-            <button
-              className="inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60 sm:w-auto"
-              disabled={busy || loading || !activeItems.length}
-              onClick={classifyNotifications}
-            >
-              {busy ? (
-                <LoaderCircle className="animate-spin" size={16} />
-              ) : (
-                <RotateCcw size={16} />
-              )}
-              {busy ? "Working..." : "Run AI triage"}
-            </button>
-          )}
         </div>
 
         {notice && (
@@ -110,6 +97,19 @@ const Main = ({
               X
             </button>
           </div>
+        )}
+
+        {activePage === "priority" && (
+          <UrgencyPage
+            items={activeItems}
+            loading={loading}
+            busy={busy}
+            onRunTriage={classifyNotifications}
+            onUpdate={updateItem}
+            onOpen={setDetailItem}
+            selectedIds={selectedIds}
+            setSelectedIds={setSelectedIds}
+          />
         )}
 
         {activePage === "overview" && (
@@ -164,7 +164,7 @@ const Main = ({
         )}
         {activePage === "help" && <HelpPage />}
 
-        {["overview", "inbox", "priority"].includes(activePage) && (
+        {["overview", "inbox"].includes(activePage) && (
           <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-3 py-4 sm:px-5 sm:py-5">
               <div>

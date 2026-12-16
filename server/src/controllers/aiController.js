@@ -34,13 +34,13 @@ const status = async (req, res) => {
 };
 
 const triageInbox = async (req, res) => {
-  const limit = Math.min(Math.max(Number(req.body?.limit) || 25, 1), 25);
-  const [user, notifications] = await Promise.all([
-    User.findById(req.userId).select("preferences"),
-    Notification.find({ user: req.userId, archivedStatus: false })
-      .sort({ receivedAt: -1 })
-      .limit(limit),
-  ]);
+  const limit = Math.min(Math.max(Number(req.body?.limit) || 100, 1), 100);
+  const user = await User.findById(req.userId).select("preferences");
+
+  const notifications = await Notification.find({
+    user: req.userId,
+    archivedStatus: false,
+  }).sort({ receivedAt: -1 });
   if (!user) return res.status(404).json({ message: "User not found." });
 
   if (!notifications.length) {
@@ -50,7 +50,7 @@ const triageInbox = async (req, res) => {
   const classifications = await Promise.all(
     notifications.map(async (notification) => {
       const result = await triageNotification(notification, {
-        forceRules: !user.preferences.aiEnabled,
+        forceRules: false,
         preferences: user.preferences,
       });
       return {
