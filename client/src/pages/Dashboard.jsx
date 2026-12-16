@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import NotificationDetail from "../components/NotificationDetail.jsx";
-import api from "../services/api.js";
-import Main from "./Main.jsx";
 import { useOutletContext } from "react-router-dom";
+
+import NotificationDetail from "../components/NotificationDetail.jsx";
+import Main from "./Main.jsx";
+
+import { getAi } from "../api/generated/endpoints/ai/ai.js";
+import { getNotifications } from "../api/generated/endpoints/notifications/notifications.js";
+
+const aiApi = getAi();
+const notificationsApi = getNotifications();
 
 const filters = [
   { key: "all", label: "All" },
@@ -15,6 +21,7 @@ const Dashboard = ({ user, onUserUpdated }) => {
   const {
     pages,
     activePage,
+    selectPage,
     query,
     setQuery,
     smartResults,
@@ -24,8 +31,8 @@ const Dashboard = ({ user, onUserUpdated }) => {
     showQuickAdd,
     setShowQuickAdd,
   } = useOutletContext();
-  const [items, setItems] = useState([]);
 
+  const [items, setItems] = useState([]);
   const [status, setStatus] = useState("all");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,21 +40,27 @@ const Dashboard = ({ user, onUserUpdated }) => {
   const [detailItem, setDetailItem] = useState(null);
   const [selectedIds, setSelectedIds] = useState([]);
   const [smartBusy, setSmartBusy] = useState(false);
+
+  // Load notifications
   const loadNotifications = useCallback(async () => {
-    setLoading(true);
     try {
+      setLoading(true);
+
       const [inbox, archived] = await Promise.all([
-        api.get("/notifications", { params: { status: "all", limit: 100 } }),
-        api.get("/notifications", {
-          params: { status: "archived", limit: 100 },
+        notificationsApi.getApiNotifications({
+          status: "all",
+          limit: 100,
+        }),
+        notificationsApi.getApiNotifications({
+          status: "archived",
+          limit: 100,
         }),
       ]);
-      setItems([...(inbox.data.rows || []), ...(archived.data.rows || [])]);
-      setNotice("");
+
+      setItems([...(inbox.rows || []), ...(archived.rows || [])]);
     } catch (error) {
       setNotice(
-        error.response?.data?.message ||
-          "Could not load notifications. Check that the API is running.",
+        error.response?.data?.message || "Failed to load notifications.",
       );
     } finally {
       setLoading(false);
@@ -58,12 +71,15 @@ const Dashboard = ({ user, onUserUpdated }) => {
     void loadNotifications();
   }, [loadNotifications]);
 
+  // Filter notifications
   const visibleItems = useMemo(
     () =>
       items.filter((item) => {
         const text =
           `${item.senderName} ${item.senderUsername} ${item.message} ${item.platform}`.toLowerCase();
+
         const matchesQuery = text.includes(query.trim().toLowerCase());
+
         const matchesStatus =
           status === "archived"
             ? item.archivedStatus
@@ -71,23 +87,26 @@ const Dashboard = ({ user, onUserUpdated }) => {
               (status === "all" ||
                 (status === "unread" && !item.readStatus) ||
                 (status === "important" && item.isImportant));
-        const matchesPage =
-          activePage !== "priority" ||
-          item.priority === "critical" ||
-          item.priority === "high" ||
-          item.importanceScore >= 70;
+
+        // Show all priority levels in Priority Inbox.
+        const matchesPage = true;
+
         const matchesSmartSearch =
           smartResults === null || smartResults.includes(item._id);
+
         return (
           matchesQuery && matchesStatus && matchesPage && matchesSmartSearch
         );
       }),
-    [activePage, items, query, smartResults, status],
+    [items, query, smartResults, status],
   );
 
   const activeItems = items.filter((item) => !item.archivedStatus);
+
   const unread = activeItems.filter((item) => !item.readStatus).length;
+
   const important = activeItems.filter((item) => item.isImportant).length;
+
   const critical = activeItems.filter(
     (item) => item.priority === "critical",
   ).length;
@@ -96,15 +115,19 @@ const Dashboard = ({ user, onUserUpdated }) => {
     setNotice(message);
   }
 
+  // Update one notification
   async function updateItem(id, changes) {
     try {
-      const { data } = await api.patch(`/notifications/${id}`, changes);
+      const data = await notificationsApi.patchApiNotificationsId(id, changes);
+
       setItems((current) =>
         current.map((item) => (item._id === id ? data.notification : item)),
       );
+
       setDetailItem((current) =>
         current?._id === id ? data.notification : current,
       );
+
       return true;
     } catch (error) {
       setNotice(
@@ -114,20 +137,25 @@ const Dashboard = ({ user, onUserUpdated }) => {
     }
   }
 
+  // Analyze one notification
   async function analyzeItem(id) {
     try {
-      const { data } = await api.post(`/notifications/${id}/analyze`);
+      const data = await notificationsApi.postApiNotificationsIdAnalyze(id);
+
       setItems((current) =>
         current.map((item) => (item._id === id ? data.notification : item)),
       );
+
       setDetailItem((current) =>
         current?._id === id ? data.notification : current,
       );
+
       setNotice(
         data.notification.aiSource === "ai"
           ? "Notification analyzed with AI."
           : "Notification analyzed with local rules.",
       );
+
       return true;
     } catch (error) {
       setNotice(
@@ -137,12 +165,16 @@ const Dashboard = ({ user, onUserUpdated }) => {
     }
   }
 
+  // Delete one notification
   async function deleteItem(id) {
     try {
-      await api.delete(`/notifications/${id}`);
+      await notificationsApi.deleteApiNotificationsId(id);
+
       setItems((current) => current.filter((item) => item._id !== id));
+
       setDetailItem(null);
       setNotice("Notification deleted.");
+
       return true;
     } catch (error) {
       setNotice(
@@ -152,24 +184,31 @@ const Dashboard = ({ user, onUserUpdated }) => {
     }
   }
 
+  // AI urgency classification and triage
   async function classifyNotifications() {
     if (!activeItems.length) {
       setNotice("Add a notification first.");
       return;
     }
 
-    setBusy(true);
-    setNotice("");
     try {
-      const { data } = await api.post("/ai/triage", { limit: 25 });
-      const updates = new Map(data.updated.map((item) => [item._id, item]));
+      setBusy(true);
+      setNotice("");
+
+      const data = await aiApi.postApiAiTriage();
+
+      const updates = new Map(
+        (data.updated || []).map((item) => [item._id, item]),
+      );
+
       setItems((current) =>
         current.map((item) => updates.get(item._id) || item),
       );
+
       setNotice(
         data.source === "ai"
           ? `AI analyzed ${data.count} notification(s).`
-          : `Local rule-based analysis processed ${data.count} notification(s). Add OPENAI_API_KEY to server/.env for AI analysis.`,
+          : `Rule-based analysis processed ${data.count} notification(s).`,
       );
     } catch (error) {
       setNotice(error.response?.data?.message || "AI triage failed.");
@@ -178,16 +217,24 @@ const Dashboard = ({ user, onUserUpdated }) => {
     }
   }
 
+  // AI-powered notification search
   async function runSmartSearch() {
     if (!query.trim()) {
       setNotice("Enter a search phrase first.");
       return;
     }
-    setSmartBusy(true);
+
     try {
-      const { data } = await api.post("/ai/search", { query });
-      setSmartResults(data.rows.map((item) => item._id));
+      setSmartBusy(true);
+
+      const data = await aiApi.postApiAiSearch({
+        query,
+      });
+
+      setSmartResults((data.rows || []).map((item) => item._id));
+
       setSmartExplanation(data.explanation || "");
+
       setNotice(
         data.source === "ai"
           ? "AI search applied to your inbox."
@@ -202,12 +249,19 @@ const Dashboard = ({ user, onUserUpdated }) => {
     }
   }
 
+  // Bulk update notifications
   async function updateSelected(patch) {
     if (!selectedIds.length) return;
+
     try {
-      await api.patch("/notifications/bulk", { ids: selectedIds, patch });
+      await notificationsApi.patchApiNotificationsBulk({
+        ids: selectedIds,
+        patch,
+      });
+
       setSelectedIds([]);
       await loadNotifications();
+
       setNotice("Selected notifications updated.");
     } catch (error) {
       setNotice(
