@@ -13,12 +13,12 @@ import {
 import StatCard from "../components/StatCard";
 import AnalyticsPage from "./AnalyticsPage";
 import RulesPage from "./RulesPage";
-import SummariesPage from "./SummariesPage";
 import IntegrationsPage from "./IntegrationsPage";
 import SettingsPage from "./SettingsPage";
 import HelpPage from "./HelpPage";
 import NotificationItem from "../components/NotificationItem";
 import QuickAdd from "../components/QuickAdd";
+import Summary from "./aiSummary/Summary";
 
 const Main = ({
   activePage,
@@ -77,7 +77,7 @@ const Main = ({
                 : "Manage your notifications and workspace preferences."}
             </p>
           </div>
-          {["overview", "inbox", "priority"].includes(activePage) && (
+          {["priority"].includes(activePage) && (
             <button
               className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-wait disabled:opacity-60"
               disabled={busy || loading || !activeItems.length}
@@ -148,7 +148,7 @@ const Main = ({
             onRefresh={() => void loadNotifications()}
           />
         )}
-        {activePage === "summaries" && <SummariesPage onNotice={showNotice} />}
+        {activePage === "summaries" && <Summary onNotice={showNotice} />}
         {activePage === "integrations" && (
           <IntegrationsPage
             onNotice={showNotice}

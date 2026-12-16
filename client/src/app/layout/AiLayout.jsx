@@ -18,7 +18,7 @@ import AiHeader from "../../components/header/AiHeader.jsx";
 const pages = [
   { key: "overview", label: "Overview", icon: Inbox },
   { key: "inbox", label: "All notifications", icon: Bell },
-  { key: "priority", label: "Priority inbox", icon: Star },
+  { key: "priority", label: "Urgency order", icon: Star },
   { key: "analytics", label: "Analytics", icon: BarChart3 },
   { key: "rules", label: "Rules", icon: Activity },
   { key: "summaries", label: "AI summaries", icon: Stars },

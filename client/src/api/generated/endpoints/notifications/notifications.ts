@@ -9,140 +9,111 @@ import type {
   GetApiNotificationsParams,
   PatchApiNotificationsBulkBody,
   PatchApiNotificationsIdBody,
-  PostApiNotificationsBody,
-} from "../../models";
+  PostApiNotificationsBody
+} from '../../models';
 
-import { customInstance } from "../../../../services/axiosInstance.js";
+import { customInstance } from '../../../../services/axiosInstance.js';
 
-export const getNotifications = () => {
+
+
+  export const getNotifications = () => {
+/**
+ * @summary Get notification statistics
+ */
+const getApiNotificationsStats = (
+
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications/stats`, method: 'GET'
+    },
+      );
+    }
   /**
-   * @summary Get notification statistics
-   */
-  const getApiNotificationsStats = () => {
-    return customInstance<void>({
-      url: `/api/notifications/stats`,
-      method: "GET",
-    });
-  };
-  /**
-   * @summary Bulk update notifications
-   */
-  const patchApiNotificationsBulk = (
+ * @summary Bulk update notifications
+ */
+const patchApiNotificationsBulk = (
     patchApiNotificationsBulkBody: PatchApiNotificationsBulkBody,
-  ) => {
-    return customInstance<void>({
-      url: `/api/notifications/bulk`,
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      data: patchApiNotificationsBulkBody,
-    });
-  };
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications/bulk`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: patchApiNotificationsBulkBody
+    },
+      );
+    }
   /**
-   * Retrieves notifications with optional filtering and pagination.
-   * @summary Get user notifications
-   */
-  const getApiNotifications = (params?: GetApiNotificationsParams) => {
-    return customInstance<void>({
-      url: `/api/notifications`,
-      method: "GET",
-      params,
-    });
-  };
+ * Retrieves notifications with optional filtering and pagination.
+ * @summary Get user notifications
+ */
+const getApiNotifications = (
+    params?: GetApiNotificationsParams,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications`, method: 'GET',
+        params
+    },
+      );
+    }
   /**
-   * @summary Create a notification
-   */
-  const postApiNotifications = (
+ * @summary Create a notification
+ */
+const postApiNotifications = (
     postApiNotificationsBody: PostApiNotificationsBody,
-  ) => {
-    return customInstance<void>({
-      url: `/api/notifications`,
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      data: postApiNotificationsBody,
-    });
-  };
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications`, method: 'POST',
+      headers: {'Content-Type': 'application/json', },
+      data: postApiNotificationsBody
+    },
+      );
+    }
   /**
-   * Runs AI or rule-based analysis on a notification.
-   * @summary Analyze a notification
-   */
-  const postApiNotificationsIdAnalyze = (id: string) => {
-    return customInstance<void>({
-      url: `/api/notifications/${id}/analyze`,
-      method: "POST",
-    });
-  };
+ * Runs AI or rule-based analysis on a notification.
+ * @summary Analyze a notification
+ */
+const postApiNotificationsIdAnalyze = (
+    id: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications/${id}/analyze`, method: 'POST'
+    },
+      );
+    }
   /**
-   * @summary Update a notification
-   */
-  const patchApiNotificationsId = (
+ * @summary Update a notification
+ */
+const patchApiNotificationsId = (
     id: string,
     patchApiNotificationsIdBody: PatchApiNotificationsIdBody,
-  ) => {
-    return customInstance<void>({
-      url: `/api/notifications/${id}`,
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      data: patchApiNotificationsIdBody,
-    });
-  };
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications/${id}`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: patchApiNotificationsIdBody
+    },
+      );
+    }
   /**
-   * @summary Delete a notification
-   */
-  const deleteApiNotificationsId = (id: string) => {
-    return customInstance<void>({
-      url: `/api/notifications/${id}`,
-      method: "DELETE",
-    });
-  };
-  return {
-    getApiNotificationsStats,
-    patchApiNotificationsBulk,
-    getApiNotifications,
-    postApiNotifications,
-    postApiNotificationsIdAnalyze,
-    patchApiNotificationsId,
-    deleteApiNotificationsId,
-  };
-};
+ * @summary Delete a notification
+ */
+const deleteApiNotificationsId = (
+    id: string,
+ ) => {
+      return customInstance<void>(
+      {url: `/api/notifications/${id}`, method: 'DELETE'
+    },
+      );
+    }
+  return {getApiNotificationsStats,patchApiNotificationsBulk,getApiNotifications,postApiNotifications,postApiNotificationsIdAnalyze,patchApiNotificationsId,deleteApiNotificationsId}};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type GetApiNotificationsStatsResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["getApiNotificationsStats"]>
-  >
->;
-export type PatchApiNotificationsBulkResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["patchApiNotificationsBulk"]>
-  >
->;
-export type GetApiNotificationsResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["getApiNotifications"]>
-  >
->;
-export type PostApiNotificationsResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["postApiNotifications"]>
-  >
->;
-export type PostApiNotificationsIdAnalyzeResult = NonNullable<
-  Awaited<
-    ReturnType<
-      ReturnType<typeof getNotifications>["postApiNotificationsIdAnalyze"]
-    >
-  >
->;
-export type PatchApiNotificationsIdResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["patchApiNotificationsId"]>
-  >
->;
-export type DeleteApiNotificationsIdResult = NonNullable<
-  Awaited<
-    ReturnType<ReturnType<typeof getNotifications>["deleteApiNotificationsId"]>
-  >
->;
+export type GetApiNotificationsStatsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['getApiNotificationsStats']>>>
+export type PatchApiNotificationsBulkResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['patchApiNotificationsBulk']>>>
+export type GetApiNotificationsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['getApiNotifications']>>>
+export type PostApiNotificationsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['postApiNotifications']>>>
+export type PostApiNotificationsIdAnalyzeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['postApiNotificationsIdAnalyze']>>>
+export type PatchApiNotificationsIdResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['patchApiNotificationsId']>>>
+export type DeleteApiNotificationsIdResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['deleteApiNotificationsId']>>>

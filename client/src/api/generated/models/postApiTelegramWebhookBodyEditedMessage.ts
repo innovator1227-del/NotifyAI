@@ -9,6 +9,4 @@
 /**
  * Edited Telegram message update
  */
-export type PostApiTelegramWebhookBodyEditedMessage = {
-  [key: string]: unknown;
-};
+export type PostApiTelegramWebhookBodyEditedMessage = { [key: string]: unknown };

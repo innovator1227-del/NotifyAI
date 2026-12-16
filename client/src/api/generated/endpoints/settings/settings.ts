@@ -8,56 +8,57 @@
 import type {
   SettingsResponse,
   UserDataExport,
-  UserPreferences,
-} from "../../models";
+  UserPreferences
+} from '../../models';
 
-import { customInstance } from "../../../../services/axiosInstance.js";
+import { customInstance } from '../../../../services/axiosInstance.js';
 
-export const getSettings = () => {
+
+
+  export const getSettings = () => {
+/**
+ * @summary Get user settings
+ */
+const getApiSettings = (
+
+ ) => {
+      return customInstance<SettingsResponse>(
+      {url: `/api/settings`, method: 'GET'
+    },
+      );
+    }
   /**
-   * @summary Get user settings
-   */
-  const getApiSettings = () => {
-    return customInstance<SettingsResponse>({
-      url: `/api/settings`,
-      method: "GET",
-    });
-  };
+ * Updates only the supplied preference fields.
+ * @summary Update user settings
+ */
+const patchApiSettings = (
+    userPreferences: UserPreferences,
+ ) => {
+      return customInstance<SettingsResponse>(
+      {url: `/api/settings`, method: 'PATCH',
+      headers: {'Content-Type': 'application/json', },
+      data: userPreferences
+    },
+      );
+    }
   /**
-   * Updates only the supplied preference fields.
-   * @summary Update user settings
-   */
-  const patchApiSettings = (userPreferences: UserPreferences) => {
-    return customInstance<SettingsResponse>({
-      url: `/api/settings`,
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      data: userPreferences,
-    });
-  };
-  /**
-   * Exports the user's profile, preferences, notifications, rules, integrations, and digests.
-   * @summary Export user data
-   */
-  const getApiSettingsExport = () => {
-    return customInstance<UserDataExport>({
-      url: `/api/settings/export`,
-      method: "GET",
-    });
-  };
-  return { getApiSettings, patchApiSettings, getApiSettingsExport };
-};
+ * Exports the user's profile, preferences, notifications, rules, integrations, and digests.
+ * @summary Export user data
+ */
+const getApiSettingsExport = (
+
+ ) => {
+      return customInstance<UserDataExport>(
+      {url: `/api/settings/export`, method: 'GET'
+    },
+      );
+    }
+  return {getApiSettings,patchApiSettings,getApiSettingsExport}};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
-type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
+    type Awaited<O> = O extends AwaitedInput<infer T> ? T : never;
 
-export type GetApiSettingsResult = NonNullable<
-  Awaited<ReturnType<ReturnType<typeof getSettings>["getApiSettings"]>>
->;
-export type PatchApiSettingsResult = NonNullable<
-  Awaited<ReturnType<ReturnType<typeof getSettings>["patchApiSettings"]>>
->;
-export type GetApiSettingsExportResult = NonNullable<
-  Awaited<ReturnType<ReturnType<typeof getSettings>["getApiSettingsExport"]>>
->;
+export type GetApiSettingsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getSettings>['getApiSettings']>>>
+export type PatchApiSettingsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getSettings>['patchApiSettings']>>>
+export type GetApiSettingsExportResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getSettings>['getApiSettingsExport']>>>
