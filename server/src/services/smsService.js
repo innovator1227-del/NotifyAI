@@ -1,34 +1,38 @@
-import dotenv from "dotenv";
+const SMSHUB_BASE_URL = process.env.SMSHUB_BASE_URL || "https://api.smshub.et";
 
-const sendSms = async (to, body) => {
+const sendViaSmsHub = async (msisdn, text) => {
+  const response = await fetch(`${SMSHUB_BASE_URL}/api/sms`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.SMSHUB_API_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ msisdn, text }),
+    signal: AbortSignal.timeout(15000),
+  });
+
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(
+      `SMSHub ${response.status} ${body.error_type || "error"}: ${body.message || response.statusText}`,
+    );
+    error.status = response.status;
+    error.errorType = body.error_type;
+    error.requestId = body.request_id;
+    throw error;
+  }
+  return body.data;
+};
+
+const sendSms = async (to, text) => {
   const provider = process.env.SMS_PROVIDER || "console";
 
-  if (provider === "twilio") {
-    const { TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM } = process.env;
-    const auth = Buffer.from(
-      `${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`,
-    ).toString("base64");
-    const response = await fetch(
-      `https://api.twilio.com/2010-04-01/Accounts/${TWILIO_ACCOUNT_SID}/Messages.json`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Basic ${auth}`,
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({ To: to, From: TWILIO_FROM, Body: body }),
-      },
-    );
-    if (!response.ok) {
-      throw new Error(
-        `Twilio error ${response.status}: ${await response.text()}`,
-      );
-    }
-    return;
+  if (provider === "smshub") {
+    return sendViaSmsHub(to, text);
   }
 
   // Development fallback: print the SMS instead of sending it
-  console.log(`[SMS to ${to}] ${body}`);
+  console.log(`[SMS to ${to}] ${text}`);
 };
 
 export default sendSms;

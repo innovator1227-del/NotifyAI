@@ -1,5 +1,5 @@
 import { Router } from "express";
-import rateLimit from "express-rate-limit";
+import { rateLimit } from "express-rate-limit";
 import {
   googleLogin,
   login,
@@ -197,7 +197,7 @@ router.post("/google", googleLogin);
  *             properties:
  *               phone:
  *                 type: string
- *                 example: "+251912345678"
+ *                 example: "+251978797484"
  *     responses:
  *       200:
  *         description: Code sent
@@ -223,7 +223,7 @@ router.post("/phone/request", otpRequestLimiter, requestPhoneOtp);
  *             properties:
  *               phone:
  *                 type: string
- *                 example: "+251912345678"
+ *                 example: "+251978797484"
  *               code:
  *                 type: string
  *                 example: "123456"

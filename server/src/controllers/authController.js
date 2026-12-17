@@ -23,8 +23,10 @@ const publicUser = (user) => ({
 
 const normalizePhone = (value) => {
   if (typeof value !== "string") return null;
-  const phone = value.replace(/[\s()-]/g, "");
-  return /^\+[1-9]\d{7,14}$/.test(phone) ? phone : null;
+  let phone = value.replace(/[\s()-]/g, "");
+  if (/^0[79]\d{8}$/.test(phone)) phone = `+251${phone.slice(1)}`;
+  else if (/^251[79]\d{8}$/.test(phone)) phone = `+${phone}`;
+  return /^\+251[79]\d{8}$/.test(phone) ? phone : null;
 };
 
 const hashOtp = (phone, code) =>
@@ -168,7 +170,7 @@ const requestPhoneOtp = async (req, res) => {
     if (!phone) {
       return res.status(400).json({
         message:
-          "Enter a phone number in international format, e.g. +251912345678",
+          "Enter a phone number in international format, e.g. +251978797484",
       });
     }
 
@@ -198,7 +200,7 @@ const requestPhoneOtp = async (req, res) => {
     try {
       await sendSms(
         phone,
-        `Your NotifyAI code is ${code}. It expires in 5 minutes.`,
+        `Your NotifyAI verification code is ${code}. Use it to sign in. Expires in 5 min. If you did not request this, ignore this message.`,
       );
     } catch (smsError) {
       console.error("Could not send SMS:", smsError);
