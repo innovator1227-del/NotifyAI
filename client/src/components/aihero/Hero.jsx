@@ -11,12 +11,12 @@ const Hero = () => (
 
     <section className="mx-auto grid min-h-[calc(100vh-4.5rem)] max-w-7xl items-center gap-14 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:px-10 lg:py-20">
       <div className="max-w-2xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/80 px-3.5 py-2 text-xs font-bold tracking-wide text-indigo-700 shadow-sm">
+        <div className="inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-white/80 px-3.5 py-2 text-xs font-bold tracking-wide text-sky-700 shadow-sm">
           <Focus size={14} />A smarter way to stay in the loop
         </div>
         <h1 className="mt-7 font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-slate-950 sm:text-6xl lg:text-5xl">
           Your notifications,
-          <span className="block text-indigo-600">finally in focus.</span>
+          <span className="block text-sky-600">finally in focus.</span>
         </h1>
         <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg sm:leading-8">
           Bring every update into one calm workspace. Let AI surface what
@@ -24,13 +24,13 @@ const Hero = () => (
         </p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/25"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-sky-800 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/20 transition hover:-translate-y-0.5 hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/25"
             to="/auth?mode=register"
           >
             Get started free <ArrowRight size={17} />
           </Link>
           <Link
-            className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-indigo-200 hover:text-indigo-700"
+            className="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-indigo-200 hover:text-sky-800"
             to="/auth"
           >
             Log in
@@ -53,12 +53,12 @@ const Hero = () => (
                 Today at focus
               </h2>
             </div>
-            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-50 text-indigo-600">
+            <span className="grid h-11 w-11 place-items-center rounded-2xl bg-indigo-50 text-sky-800">
               <Bell size={20} />
             </span>
           </div>
 
-          <div className="mt-5 flex items-center justify-between rounded-2xl bg-indigo-600 p-5 text-white">
+          <div className="mt-5 flex items-center justify-between rounded-2xl bg-sky-700 p-5 text-white">
             <div>
               <p className="text-sm font-medium text-indigo-100">
                 Important updates

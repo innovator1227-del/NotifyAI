@@ -11,24 +11,24 @@ const HeroHeader = () => {
             className="flex shrink-0 items-center gap-2.5 font-display text-xl font-extrabold tracking-tight text-slate-900"
             to="/"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-600 text-white">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-800 text-white">
               <Bell size={20} />
             </span>
             <span>
-              Notify<span className="text-indigo-600">AI</span>
+              Notify<span className="text-sky-900">AI</span>
             </span>
           </Link>
         </div>
 
         <nav aria-label="Account" className="flex items-center gap-2 sm:gap-3">
           <Link
-            className="rounded-lg px-3 py-2 text-lg font-serif font-semibold text-slate-600 hover:text-indigo-700 hover:-translate-x-2 transition-all duration-300"
+            className="rounded-lg px-3 py-2 text-lg font-serif font-semibold text-slate-600 hover:text-sky-700 hover:-translate-x-2 transition-all duration-300"
             to="/auth"
           >
             Login
           </Link>
           <Link
-            className="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white shadow-indigo-600/20 hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 hover:translate-x-2 transition-all duration-300"
+            className="rounded-lg bg-sky-800 px-4 py-2.5 text-sm font-bold text-white shadow-indigo-600/20 hover:bg-sky-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 hover:translate-x-2 transition-all duration-300"
             to="/auth?mode=register"
           >
             Get started

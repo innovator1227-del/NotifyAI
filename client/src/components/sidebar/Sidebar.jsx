@@ -35,13 +35,13 @@ const Sidebar = ({
           }`}
         >
           <div className="flex items-center gap-2 font-display text-xl font-extrabold text-slate-900">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-indigo-600 text-white">
+            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-800 text-white">
               <Bell size={19} />
             </span>
 
             {sidebarOpen && (
               <span>
-                Notify<span className="text-indigo-600">AI</span>
+                Notify<span className="text-sky-700">AI</span>
               </span>
             )}
           </div>
@@ -57,7 +57,7 @@ const Sidebar = ({
         </div>
 
         {sidebarOpen && (
-          <p className="mb-3 px-3 text-[15px] font-bold tracking-[0.16em] text-blue-400">
+          <p className="mb-3 px-3 text-[15px] font-bold tracking-[0.16em] text-sky-600">
             WORKSPACE
           </p>
         )}
@@ -73,7 +73,7 @@ const Sidebar = ({
                 ${sidebarOpen ? "gap-3 px-3" : "justify-center"}
                 ${
                   activePage === key
-                    ? "bg-indigo-50 font-bold text-indigo-700"
+                    ? "bg-indigo-50 font-bold text-sky-600"
                     : "font-medium text-slate-600 hover:bg-slate-50"
                 }`}
             >
@@ -98,7 +98,7 @@ const Sidebar = ({
         >
           <div
             title={!sidebarOpen ? user?.name : undefined}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-sky-700"
           >
             {user?.name?.slice(0, 1).toUpperCase() || "U"}
           </div>
