@@ -59,10 +59,10 @@ const AuthPage = ({ onAuthenticated }) => {
   const alternative = alternatives[view];
 
   return (
-    <main className="grid flex-1 min-h-[520px] md:grid-cols-2 md:[&>aside]:w-fit md:[&>aside]:justify-self-end md:[&>section]:justify-start">
+    <main className="grid flex-1 min-h-[520px] content-center md:grid-cols-2 md:[&>aside]:w-fit md:[&>aside]:justify-self-end md:[&>section]:justify-start">
       <AuthHero />
-      <section className="flex items-center justify-center bg-slate-50 px-2 py-2">
-        <div className="w-full max-w-[496px] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <section className="flex items-center justify-center bg-slate-50 px-2 py-2 md:items-stretch">
+        <div className="w-full max-w-[496px] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:h-full">
           <div className="flex flex-col items-center text-center">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-slate-900 to-[#1b1f4a] shadow-md shadow-slate-900/20 ring-1 ring-white/10">
               <LogoMark className="h-6 w-6" />

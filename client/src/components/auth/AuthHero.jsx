@@ -11,7 +11,7 @@ const heroBackground = [
 const AuthHero = () => (
   <aside className="hidden items-stretch justify-center px-1 py-2 md:flex">
     <div
-      className="relative isolate h-full w-full max-w-[560px] overflow-hidden rounded-3xl bg-[#102b46] px-2 py-6 shadow-xl lg:px-8 lg:py-8"
+      className="relative isolate h-full w-full max-w-[560px] overflow-hidden rounded-3xl bg-[#102b46] px-2 py-6 shadow-xl lg:py-8 lg:pl-12 lg:pr-8"
       style={{ backgroundImage: heroBackground }}
     >
       {/* Soft blue ambient glow */}
