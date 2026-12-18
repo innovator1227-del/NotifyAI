@@ -59,21 +59,21 @@ const AuthPage = ({ onAuthenticated }) => {
   const alternative = alternatives[view];
 
   return (
-    <main className="grid min-h-screen md:grid-cols-2">
+    <main className="grid flex-1 min-h-[520px] md:grid-cols-2 md:[&>aside]:w-fit md:[&>aside]:justify-self-end md:[&>section]:justify-start">
       <AuthHero />
-      <section className="flex items-center justify-center bg-slate-50 px-5 py-4">
-        <div className="w-full max-w-[384px]">
+      <section className="flex items-center justify-center bg-slate-50 px-2 py-2">
+        <div className="w-full max-w-[496px] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-col items-center text-center">
-            <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-gradient-to-br from-slate-900 to-[#1b1f4a] shadow-lg shadow-slate-900/25 ring-1 ring-white/10">
-              <LogoMark className="h-7 w-7" />
+            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-slate-900 to-[#1b1f4a] shadow-md shadow-slate-900/20 ring-1 ring-white/10">
+              <LogoMark className="h-6 w-6" />
             </span>
-            <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+            <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-slate-900">
               {title}
             </h2>
-            <p className="mt-1.5 text-sm text-slate-500">{subtitle}</p>
+            <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
           </div>
 
-          <div className="mt-5">
+          <div className="mt-4">
             {/* Stays mounted so Google's button isn't re-initialized */}
             <div className={otpActive ? "hidden" : ""}>
               <GoogleButton onError={setGoogleError} onSuccess={completeAuth} />
@@ -113,7 +113,7 @@ const AuthPage = ({ onAuthenticated }) => {
                     {alternative.label}
                   </button>
                 </div>
-                <p className="mt-5 text-center text-sm text-slate-500">
+                <p className="mt-4 text-center text-sm text-slate-500">
                   {view === "register" ? (
                     <>
                       Already have an account?{" "}

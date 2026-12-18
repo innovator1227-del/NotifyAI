@@ -35,7 +35,7 @@ const glass = {
 const AuthIllustration = () => (
   <svg
     aria-hidden="true"
-    className="h-auto w-full max-w-[500px]"
+    className="h-auto w-full max-w-[380px]"
     fill="none"
     viewBox="0 0 520 350"
   >

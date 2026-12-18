@@ -9,35 +9,38 @@ const heroBackground = [
 ].join(", ");
 
 const AuthHero = () => (
-  <aside
-    className="relative isolate hidden overflow-hidden bg-[#102b46] px-12 py-16 md:flex md:flex-col md:justify-center lg:px-[70px]"
-    style={{ backgroundImage: heroBackground }}
-  >
-    {/* Soft blue ambient glow */}
-    <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-400/15 blur-[100px]" />
-    <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]" />
-    <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]" />
+  <aside className="hidden items-stretch justify-center px-1 py-2 md:flex">
+    <div
+      className="relative isolate h-full w-full max-w-[560px] overflow-hidden rounded-3xl bg-[#102b46] px-2 py-6 shadow-xl lg:px-8 lg:py-8"
+      style={{ backgroundImage: heroBackground }}
+    >
+      {/* Soft blue ambient glow */}
+      <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-400/15 blur-[100px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]" />
+      <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]" />
 
-    <div className="relative z-10 flex items-center gap-3">
-      <LogoMark className="h-10 w-10" />
-      <span className="font-display text-[1.75rem] font-extrabold tracking-tight text-white">
-        Notify
-        <span className="bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
-          AI
+      <div className="relative z-10 flex items-center gap-2.5">
+        <LogoMark className="h-6 w-6" />
+        <span className="font-display text-2xl font-extrabold tracking-tight text-white">
+          Notify
+          <span className="bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+            AI
+          </span>
         </span>
-      </span>
-    </div>
+      </div>
 
-    <h1 className="relative z-10 mt-14 font-display text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-[2.75rem]">
-      Master your social noise.
-    </h1>
+      <h1 className="relative z-10 mt-8 font-display text-3xl font-extrabold leading-tight tracking-tight text-white lg:text-4xl">
+        Master your social noise.
+      </h1>
 
-    <p className="relative z-10 mt-4 max-w-md text-lg leading-8 text-sky-100/75 lg:text-xl">
-      AI-powered social media notification management in one unified workspace.
-    </p>
+      <p className="relative z-10 mt-3 max-w-md text-base leading-7 text-sky-100/75 lg:text-lg">
+        AI-powered social media notification management in one unified
+        workspace.
+      </p>
 
-    <div className="relative z-10 mt-12">
-      <AuthIllustration />
+      <div className="relative z-10 mt-6">
+        <AuthIllustration />
+      </div>
     </div>
   </aside>
 );
