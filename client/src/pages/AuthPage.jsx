@@ -1,197 +1,146 @@
 import { useState } from "react";
-import { Bell, Eye, EyeOff, LoaderCircle } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
-import api from "../services/api.js";
+import EmailAuthForm from "../components/auth/EmailAuthForm.jsx";
+import GoogleButton from "../components/auth/GoogleButton.jsx";
+import LogoMark from "../components/auth/LogoMark.jsx";
+import PhoneLogin from "../components/auth/PhoneLogin.jsx";
+
+import AuthHero from "../components/auth/AuthHero.jsx";
+import { TOKEN_KEY, linkClass } from "../components/auth/authUtilis.js";
+
+const Divider = ({ children }) => (
+  <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
+    <span className="h-px flex-1 bg-slate-200" />
+    {children}
+    <span className="h-px flex-1 bg-slate-200" />
+  </div>
+);
+
+const dividerText = {
+  phone: "or sign in with phone number",
+  email: "or sign in with email",
+  register: "or sign up with email",
+};
+
+const alternatives = {
+  phone: { label: "Sign in with Email instead", target: "email" },
+  email: { label: "Sign in with Phone number instead", target: "phone" },
+  register: { label: "Sign up with phone number instead", target: "phone" },
+};
 
 const AuthPage = ({ onAuthenticated }) => {
-  const [searchParams] = useSearchParams();
-  const [mode, setMode] = useState(
-    searchParams.get("mode") === "register" ? "register" : "login",
-  );
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [busy, setBusy] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const isRegistering = mode === "register";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [view, setView] = useState(
+    searchParams.get("mode") === "register" ? "register" : "phone",
+  ); // "phone" | "email" | "register"
+  const [otpActive, setOtpActive] = useState(false);
+  const [googleError, setGoogleError] = useState("");
 
-  async function submit(event) {
-    event.preventDefault();
-    setBusy(true);
-    setErrorMessage("");
-    try {
-      const endpoint = isRegistering ? "/auth/register" : "/auth/login";
-      const payload = isRegistering
-        ? { name: name.trim(), email: email.trim(), password }
-        : { email: email.trim(), password };
-      const { data } = await api.post(endpoint, payload);
-      localStorage.setItem("notifyai_token", data.token);
-      onAuthenticated(data.user);
-    } catch (error) {
-      setErrorMessage(
-        error.response?.data?.message ||
-          "Unable to connect to the server. Check your connection and try again.",
-      );
-    } finally {
-      setBusy(false);
-    }
+  function completeAuth(data) {
+    localStorage.setItem(TOKEN_KEY, data.token);
+    onAuthenticated(data.user);
   }
 
-  function changeMode(nextMode) {
-    setMode(nextMode);
-    setErrorMessage("");
+  function goTo(next) {
+    setView(next);
+    setOtpActive(false);
+    setGoogleError("");
+    setSearchParams(next === "register" ? { mode: "register" } : {}, {
+      replace: true,
+    });
   }
+
+  const [title, subtitle] = otpActive
+    ? ["Check your phone", "We sent a 6-digit verification code by SMS"]
+    : view === "register"
+      ? ["Create your account", "Start mastering your social noise"]
+      : ["Welcome back", "Login to your workspace"];
+
+  const alternative = alternatives[view];
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-12">
-      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-100/70 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-24 h-96 w-96 rounded-full bg-blue-100/70 blur-3xl" />
-      <section className="relative grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 md:grid-cols-2">
-        <div className="hidden flex-col justify-between bg-indigo-700 p-12 text-white md:flex">
-          <div>
-            <div className="flex items-center gap-3 font-display text-xl font-extrabold tracking-tight">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15">
-                <Bell size={20} />
-              </span>
-              <span className="text-indigo-200">NotifyAI</span>
-            </div>
-            <div className="mt-24 max-w-sm">
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-indigo-200">
-                Your attention, organized
-              </p>
-              <h1 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight">
-                Make room for what matters.
-              </h1>
-              <p className="mt-5 text-sm leading-7 text-indigo-100">
-                Bring your notifications together and focus on the ones that
-                deserve your attention.
-              </p>
-            </div>
-          </div>
-          <p className="text-xs text-indigo-200">
-            A calmer way to stay connected.
-          </p>
-        </div>
-
-        <div className="px-6 py-10 sm:px-12 sm:py-14">
-          <div className="mb-9 flex items-center gap-3 font-display text-lg font-extrabold tracking-tight text-slate-900 md:hidden">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-white">
-              <Bell size={18} />
+    <main className="grid min-h-screen md:grid-cols-2">
+      <AuthHero />
+      <section className="flex items-center justify-center bg-slate-50 px-5 py-4">
+        <div className="w-full max-w-[384px]">
+          <div className="flex flex-col items-center text-center">
+            <span className="grid h-[52px] w-[52px] place-items-center rounded-2xl bg-gradient-to-br from-slate-900 to-[#1b1f4a] shadow-lg shadow-slate-900/25 ring-1 ring-white/10">
+              <LogoMark className="h-7 w-7" />
             </span>
-            Notify<span className="-ml-3 text-indigo-600">AI</span>
-          </div>
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-indigo-600">
-              {isRegistering ? "Get started" : "Welcome back"}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900">
-              {isRegistering ? "Create your account" : "Sign in to NotifyAI"}
+            <h2 className="mt-6 font-display text-3xl font-extrabold tracking-tight text-slate-900">
+              {title}
             </h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">
-              {isRegistering
-                ? "Create an account to securely manage your notifications."
-                : "Use your account to continue to your workspace."}
-            </p>
+            <p className="mt-1.5 text-sm text-slate-500">{subtitle}</p>
           </div>
 
-          <form className="mt-8 space-y-5" onSubmit={submit}>
-            {isRegistering && (
-              <label className="block">
-                <span className="mb-2 block text-sm font-semibold text-slate-700">
-                  Full name
-                </span>
-                <input
-                  autoComplete="name"
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
-                  maxLength={80}
-                  minLength={2}
-                  onChange={(event) => setName(event.target.value)}
-                  placeholder="Your name"
-                  required
-                  value={name}
-                />
-              </label>
-            )}
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-700">
-                Email address
-              </span>
-              <input
-                autoComplete="email"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="you@example.com"
-                required
-                type="email"
-                value={email}
-              />
-            </label>
-            <label className="block">
-              <span className="mb-2 block text-sm font-semibold text-slate-700">
-                Password
-              </span>
-              <span className="relative block">
-                <input
-                  autoComplete={
-                    isRegistering ? "new-password" : "current-password"
-                  }
-                  className="w-full rounded-lg border border-slate-300 px-3.5 py-3 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
-                  minLength={isRegistering ? 4 : undefined}
-                  onChange={(event) => setPassword(event.target.value)}
-                  placeholder={
-                    isRegistering ? "At least 4 characters" : "Your password"
-                  }
-                  required
-                  type={showPassword ? "text" : "password"}
-                  value={password}
-                />
-                <button
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute inset-y-0 right-0 grid w-11 place-items-center text-slate-400 hover:text-slate-600"
-                  onClick={() => setShowPassword((visible) => !visible)}
-                  type="button"
+          <div className="mt-5">
+            {/* Stays mounted so Google's button isn't re-initialized */}
+            <div className={otpActive ? "hidden" : ""}>
+              <GoogleButton onError={setGoogleError} onSuccess={completeAuth} />
+              {googleError && (
+                <p
+                  className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700"
+                  role="alert"
                 >
-                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
-                </button>
-              </span>
-            </label>
+                  {googleError}
+                </p>
+              )}
+              <Divider>{dividerText[view]}</Divider>
+            </div>
 
-            {errorMessage && (
-              <p
-                className="rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-3 text-sm text-rose-700"
-                role="alert"
-              >
-                {errorMessage}
-              </p>
+            {view === "phone" ? (
+              <PhoneLogin
+                onStepChange={(step) => setOtpActive(step === "code")}
+                onSuccess={completeAuth}
+              />
+            ) : (
+              <EmailAuthForm
+                key={view}
+                mode={view === "register" ? "register" : "login"}
+                onSuccess={completeAuth}
+              />
             )}
 
-            <button
-              className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20 disabled:cursor-wait disabled:opacity-60"
-              disabled={busy}
-              type="submit"
-            >
-              {busy && <LoaderCircle className="animate-spin" size={17} />}
-              {busy
-                ? isRegistering
-                  ? "Creating account..."
-                  : "Signing in..."
-                : isRegistering
-                  ? "Create account"
-                  : "Sign in"}
-            </button>
-          </form>
-
-          <p className="mt-7 text-center text-sm text-slate-500">
-            {isRegistering ? "Already have an account?" : "New to NotifyAI?"}{" "}
-            <button
-              className="font-bold text-indigo-600 hover:text-indigo-700"
-              onClick={() => changeMode(isRegistering ? "login" : "register")}
-              type="button"
-            >
-              {isRegistering ? "Sign in" : "Create an account"}
-            </button>
-          </p>
+            {!otpActive && (
+              <>
+                <Divider>or</Divider>
+                <div className="text-center text-sm">
+                  <button
+                    className={linkClass}
+                    onClick={() => goTo(alternative.target)}
+                    type="button"
+                  >
+                    {alternative.label}
+                  </button>
+                </div>
+                <p className="mt-5 text-center text-sm text-slate-500">
+                  {view === "register" ? (
+                    <>
+                      Already have an account?{" "}
+                      <button
+                        className={linkClass}
+                        onClick={() => goTo("phone")}
+                        type="button"
+                      >
+                        Sign in
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      New to NotifyAI?{" "}
+                      <button
+                        className={linkClass}
+                        onClick={() => goTo("register")}
+                        type="button"
+                      >
+                        Create an account
+                      </button>
+                    </>
+                  )}
+                </p>
+              </>
+            )}
+          </div>
         </div>
       </section>
     </main>

@@ -220,55 +220,74 @@ const requestPhoneOtp = async (req, res) => {
   }
 };
 
+//------------otp verification fun-----------------
+
 const verifyPhoneOtp = async (req, res) => {
   try {
     const phone = normalizePhone(req.body?.phone);
     const code = req.body?.code;
+
     if (!phone || typeof code !== "string" || !/^\d{6}$/.test(code)) {
       return res
         .status(400)
         .json({ message: "Phone and 6-digit code are required" });
     }
 
-    // Count the attempt atomically before checking the code
-    const otp = await otp.findOneAndUpdate(
+    // Increment the verification attempt atomically.
+    const otpRecord = await Otp.findOneAndUpdate(
       { phone },
       { $inc: { attempts: 1 } },
       { new: true },
     );
-    if (!otp || otp.expiresAt < new Date()) {
-      return res.status(400).json({ message: "Code expired or not requested" });
-    }
-    if (otp.attempts > MAX_OTP_ATTEMPTS) {
-      await Otp.deleteOne({ phone });
-      return res
-        .status(429)
-        .json({ message: "Too many wrong attempts. Request a new code." });
+
+    if (!otpRecord || otpRecord.expiresAt < new Date()) {
+      return res.status(400).json({
+        message: "Code expired or not requested",
+      });
     }
 
-    const expected = Buffer.from(otp.codeHash, "hex");
+    if (otpRecord.attempts > MAX_OTP_ATTEMPTS) {
+      await Otp.deleteOne({ phone });
+
+      return res.status(429).json({
+        message: "Too many wrong attempts. Request a new code.",
+      });
+    }
+
+    const expected = Buffer.from(otpRecord.codeHash, "hex");
     const actual = Buffer.from(hashOtp(phone, code), "hex");
+
     if (
       expected.length !== actual.length ||
       !crypto.timingSafeEqual(expected, actual)
     ) {
-      return res.status(401).json({ message: "Invalid code" });
+      return res.status(401).json({
+        message: "Invalid code",
+      });
     }
 
+    // Delete OTP after successful verification.
     await Otp.deleteOne({ phone });
 
     let user = await User.findOne({ phone });
+
     if (!user) {
-      user = await User.create({ name: `User ${phone.slice(-4)}`, phone });
+      user = await User.create({
+        name: `User ${phone.slice(-4)}`,
+        phone,
+      });
     }
 
-    res.json({
+    return res.json({
       token: createToken(user._id.toString()),
       user: publicUser(user),
     });
   } catch (error) {
     console.error("Could not verify OTP:", error);
-    res.status(500).json({ message: "Could not verify code" });
+
+    return res.status(500).json({
+      message: "Could not verify code",
+    });
   }
 };
 

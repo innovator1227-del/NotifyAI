@@ -1,0 +1,45 @@
+import AuthIllustration from "./AuthIllustration";
+import LogoMark from "./LogoMark";
+
+const heroBackground = [
+  "radial-gradient(65% 50% at 12% 5%, rgba(56,189,248,0.30), transparent 75%)",
+  "radial-gradient(55% 50% at 90% 85%, rgba(37,99,235,0.28), transparent 75%)",
+  "radial-gradient(45% 35% at 15% 95%, rgba(34,211,238,0.20), transparent 75%)",
+  "linear-gradient(135deg, #102b46 0%, #123b5c 50%, #102b46 100%)",
+].join(", ");
+
+const AuthHero = () => (
+  <aside
+    className="relative isolate hidden overflow-hidden bg-[#102b46] px-12 py-16 md:flex md:flex-col md:justify-center lg:px-[70px]"
+    style={{ backgroundImage: heroBackground }}
+  >
+    {/* Soft blue ambient glow */}
+    <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-400/15 blur-[100px]" />
+    <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]" />
+    <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]" />
+
+    <div className="relative z-10 flex items-center gap-3">
+      <LogoMark className="h-10 w-10" />
+      <span className="font-display text-[1.75rem] font-extrabold tracking-tight text-white">
+        Notify
+        <span className="bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">
+          AI
+        </span>
+      </span>
+    </div>
+
+    <h1 className="relative z-10 mt-14 font-display text-4xl font-extrabold leading-tight tracking-tight text-white lg:text-[2.75rem]">
+      Master your social noise.
+    </h1>
+
+    <p className="relative z-10 mt-4 max-w-md text-lg leading-8 text-sky-100/75 lg:text-xl">
+      AI-powered social media notification management in one unified workspace.
+    </p>
+
+    <div className="relative z-10 mt-12">
+      <AuthIllustration />
+    </div>
+  </aside>
+);
+
+export default AuthHero;
