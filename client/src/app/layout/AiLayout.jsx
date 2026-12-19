@@ -33,6 +33,7 @@ const AiLayout = ({ user, onLogout }) => {
     typeof window === "undefined" ? false : window.innerWidth >= 1024,
   );
   const [aiConfigured, setAiConfigured] = useState(false);
+  const [notificationCount, setNotificationCount] = useState(null);
 
   // Shared Header / Dashboard state
   const [query, setQuery] = useState("");
@@ -45,6 +46,47 @@ const AiLayout = ({ user, onLogout }) => {
       .get("/ai/status")
       .then(({ data }) => setAiConfigured(data.configured && data.enabled))
       .catch(() => setAiConfigured(false));
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    let requestInFlight = false;
+
+    const loadNotificationCount = async () => {
+      if (requestInFlight) return;
+      requestInFlight = true;
+      try {
+        const { data } = await api.get("/notifications/stats");
+        if (active && Number.isFinite(data.total) && data.total >= 0) {
+          setNotificationCount(data.total);
+        }
+      } catch (error) {
+        console.error(
+          "Could not load notification count:",
+          error.response?.data?.message || error.message,
+        );
+      } finally {
+        requestInFlight = false;
+      }
+    };
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === "visible") {
+        void loadNotificationCount();
+      }
+    };
+
+    void loadNotificationCount();
+    const intervalId = window.setInterval(refreshWhenVisible, 30_000);
+    document.addEventListener("visibilitychange", refreshWhenVisible);
+    window.addEventListener("focus", refreshWhenVisible);
+
+    return () => {
+      active = false;
+      window.clearInterval(intervalId);
+      document.removeEventListener("visibilitychange", refreshWhenVisible);
+      window.removeEventListener("focus", refreshWhenVisible);
+    };
   }, []);
 
   useEffect(() => {
@@ -90,6 +132,7 @@ const AiLayout = ({ user, onLogout }) => {
         pages={pages}
         activePage={activePage}
         selectPage={selectPage}
+        notificationCount={notificationCount}
         user={user}
         signOut={signOut}
         sidebarOpen={sidebarOpen}
@@ -107,6 +150,7 @@ const AiLayout = ({ user, onLogout }) => {
           user={user}
           onOpenProfile={() => selectPage("settings")}
           onOpenNotifications={() => selectPage("inbox")}
+          notificationCount={notificationCount}
           pages={pages}
           activePage={activePage}
           query={query}

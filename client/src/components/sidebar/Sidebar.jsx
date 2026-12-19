@@ -5,7 +5,7 @@ const Sidebar = ({
   pages = [],
   activePage,
   selectPage,
-  activeItems = [],
+  notificationCount,
   user,
   signOut,
   sidebarOpen,
@@ -67,9 +67,15 @@ const Sidebar = ({
           {pages.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
-              title={!sidebarOpen ? label : undefined}
+              title={
+                !sidebarOpen
+                  ? key === "inbox"
+                    ? `${label} (${notificationCount ?? 0})`
+                    : label
+                  : undefined
+              }
               onClick={() => selectPage(key)}
-              className={`flex h-10 w-full items-center rounded-lg text-sm transition-colors
+              className={`relative flex h-10 w-full items-center rounded-lg text-sm transition-colors
                 ${sidebarOpen ? "gap-3 px-3" : "justify-center"}
                 ${
                   activePage === key
@@ -81,9 +87,15 @@ const Sidebar = ({
 
               {sidebarOpen && <span>{label}</span>}
 
-              {sidebarOpen && key === "inbox" && (
-                <span className="ml-auto rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] text-slate-500">
-                  {activeItems.length}
+              {key === "inbox" && notificationCount > 0 && (
+                <span
+                  className={
+                    sidebarOpen
+                      ? "ml-auto rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] text-slate-500"
+                      : "absolute -right-1 -top-1 min-w-4 rounded-full bg-sky-600 px-1 text-center text-[9px] font-bold leading-4 text-white"
+                  }
+                >
+                  {notificationCount > 99 ? "99+" : notificationCount}
                 </span>
               )}
             </button>

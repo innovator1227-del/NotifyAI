@@ -7,7 +7,6 @@ import {
   UserRound,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
-import api from "../../services/api.js";
 
 const AiHeader = ({
   aiConfigured,
@@ -15,6 +14,7 @@ const AiHeader = ({
   user,
   onOpenProfile,
   onOpenNotifications,
+  notificationCount,
   pages = [],
   activePage,
   onToggleSidebar,
@@ -24,51 +24,9 @@ const AiHeader = ({
   query,
 }) => {
   const [profileOpen, setProfileOpen] = useState(false);
-  const [notificationCount, setNotificationCount] = useState(null);
   const profileMenuRef = useRef(null);
   const displayName = user?.name?.trim() || "Hutton";
   const firstName = displayName.split(/\s+/)[0];
-
-  useEffect(() => {
-    let active = true;
-    let requestInFlight = false;
-
-    const loadNotificationCount = async () => {
-      if (requestInFlight) return;
-      requestInFlight = true;
-      try {
-        const { data } = await api.get("/notifications/stats");
-        if (active && Number.isFinite(data.total) && data.total >= 0) {
-          setNotificationCount(data.total);
-        }
-      } catch (error) {
-        console.error(
-          "Could not load notification count:",
-          error.response?.data?.message || error.message,
-        );
-      } finally {
-        requestInFlight = false;
-      }
-    };
-
-    const refreshWhenVisible = () => {
-      if (document.visibilityState === "visible") {
-        void loadNotificationCount();
-      }
-    };
-
-    void loadNotificationCount();
-    const intervalId = window.setInterval(refreshWhenVisible, 30_000);
-    document.addEventListener("visibilitychange", refreshWhenVisible);
-    window.addEventListener("focus", refreshWhenVisible);
-
-    return () => {
-      active = false;
-      window.clearInterval(intervalId);
-      document.removeEventListener("visibilitychange", refreshWhenVisible);
-      window.removeEventListener("focus", refreshWhenVisible);
-    };
-  }, []);
 
   useEffect(() => {
     if (!profileOpen) return undefined;
