@@ -8,7 +8,7 @@ const client = process.env.OPENAI_API_KEY
 const getAiStatus = () => ({
   configured: Boolean(client),
   model: client ? model : null,
-  fallbackAvailable: true,
+  fallbackAvailable: false,
 });
 
 const applyUserPreferences = (notification, result, preferences = {}) => {
@@ -73,6 +73,21 @@ const requestJson = async (messages) => {
     });
   } catch (error) {
     console.error("AI provider request failed:", error.message);
+
+    if (error.status === 429) {
+      throw serviceError(
+        429,
+        "OpenAI API credits are exhausted or the rate limit was reached. Check your API billing.",
+      );
+    }
+
+    if (error.status === 401) {
+      throw serviceError(
+        503,
+        "OpenAI authentication failed. Check OPENAI_API_KEY in server/.env.",
+      );
+    }
+
     throw serviceError(502, "The AI provider could not complete the request.");
   }
 
@@ -81,12 +96,30 @@ const requestJson = async (messages) => {
     if (!content) throw new Error("AI returned an empty response");
     return JSON.parse(content);
   } catch (error) {
-    console.error("AI provider returned invalid JSON:", error.message);
-    throw serviceError(502, "The AI provider returned an invalid response.");
+    console.error("AI provider request failed:", error.message);
+
+    if (error.status === 429) {
+      throw serviceError(
+        429,
+        "OpenAI API credits are exhausted or the rate limit was reached. Check your API billing.",
+      );
+    }
+
+    if (error.status === 401) {
+      throw serviceError(
+        503,
+        "OpenAI authentication failed. Check OPENAI_API_KEY in server/.env.",
+      );
+    }
+
+    throw serviceError(502, "The AI provider could not complete the request.");
   }
 };
 
-const triageNotification = async ({ senderName, message, platform }) => {
+const triageNotification = async (
+  { senderName, message, platform },
+  preferences = {},
+) => {
   if (!client) {
     throw serviceError(
       503,
@@ -179,30 +212,7 @@ const triageNotification = async ({ senderName, message, platform }) => {
   };
 };
 
-const summarizeNotifications = async (
-  notifications,
-  period,
-  { forceRules = false } = {},
-) => {
-  if (!client || forceRules) {
-    const highPriority = notifications.filter(
-      (item) => item.priority === "critical" || item.priority === "high",
-    );
-    return {
-      summary: `You received ${notifications.length} notifications during the selected ${period}. ${highPriority.length} are high or critical priority.`,
-      highlights: notifications.slice(0, 5).map((item) => ({
-        title: `${item.priority} · ${item.senderName}`,
-        detail: item.message.slice(0, 200),
-      })),
-      nextActions: highPriority.length
-        ? [
-            `Review ${highPriority.length} high-priority notification${highPriority.length === 1 ? "" : "s"}.`,
-          ]
-        : ["You have no high-priority notifications to review."],
-      source: "rules",
-    };
-  }
-
+const summarizeNotifications = async (notifications, period) => {
   const result = await requestJson([
     {
       role: "system",
@@ -254,7 +264,7 @@ const summarizeNotifications = async (
   };
 };
 
-const searchNotifications = async (query, { forceRules = false } = {}) => {
+const searchNotifications = async (query) => {
   const defaultFilters = {
     keywords: query
       .toLowerCase()
@@ -267,14 +277,6 @@ const searchNotifications = async (query, { forceRules = false } = {}) => {
     unread_only: false,
     days: null,
   };
-  if (!client || forceRules) {
-    return {
-      filters: defaultFilters,
-      source: "keyword",
-      explanation:
-        "Keyword search is active; configure an AI provider for natural-language search.",
-    };
-  }
 
   const result = await requestJson([
     {

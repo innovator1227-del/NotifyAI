@@ -97,7 +97,7 @@ const UrgencyPage = ({
       <section className="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-indigo-700">
+            <div className="mb-2 flex items-center gap-2 text-sky-800">
               <Brain size={18} />
               <span className="text-xs font-bold uppercase tracking-wider">
                 AI urgency intelligence
@@ -118,7 +118,7 @@ const UrgencyPage = ({
           <button
             onClick={onRunTriage}
             disabled={busy || loading || !items.length}
-            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-sky-800 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {busy ? (
               <LoaderCircle className="animate-spin" size={17} />
@@ -162,7 +162,7 @@ const UrgencyPage = ({
       {/* Analysis status */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3">
         <div className="flex items-center gap-2 text-sm text-slate-600">
-          <Brain size={16} className="text-indigo-600" />
+          <Brain size={16} className="text-sky-800" />
           <span>
             {totalClassified} of {items.length} notifications classified
           </span>
@@ -176,7 +176,7 @@ const UrgencyPage = ({
       {/* Urgency groups */}
       {loading ? (
         <div className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-16 text-sm text-slate-500">
-          <LoaderCircle className="animate-spin text-indigo-600" size={18} />
+          <LoaderCircle className="animate-spin text-sky-800" size={18} />
           Loading notifications...
         </div>
       ) : (
@@ -240,7 +240,7 @@ const UrgencyPage = ({
                           </div>
 
                           {reason && (
-                            <div className="border-b border-indigo-100 bg-indigo-50/50 px-4 py-2 text-xs leading-5 text-indigo-800 sm:px-5">
+                            <div className="border-b border-indigo-100 bg-indigo-50/50 px-4 py-2 text-xs leading-5 text-sky-800 sm:px-5">
                               <span className="font-bold">AI reasoning: </span>
                               {reason}
                             </div>

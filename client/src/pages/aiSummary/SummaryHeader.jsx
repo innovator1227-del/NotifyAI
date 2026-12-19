@@ -34,7 +34,7 @@ const SummaryHeader = ({ setHours, generateDigest, hours, busy }) => {
           </select>
 
           <button
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-indigo-600 px-4 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-sky-800 px-4 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
             disabled={busy}
             onClick={() => void generateDigest()}
           >

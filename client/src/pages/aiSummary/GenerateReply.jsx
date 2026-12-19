@@ -19,7 +19,7 @@ const GenerateReply = ({
     <div>
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-100 p-2 text-indigo-600">
+          <div className="rounded-xl bg-indigo-100 p-2 text-sky-600">
             <Sparkles size={20} />
           </div>
 
@@ -63,7 +63,7 @@ const GenerateReply = ({
                 </p>
 
                 <button
-                  className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-indigo-600 px-3 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+                  className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-sky-800 px-3 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
                   disabled={replyLoading === notification._id}
                   onClick={() => void generateReply(notification)}
                 >
@@ -83,7 +83,7 @@ const GenerateReply = ({
                 {replyDrafts[notification._id] !== undefined && (
                   <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4">
                     <div className="mb-3 flex items-center gap-2">
-                      <MessageSquare className="text-indigo-600" size={15} />
+                      <MessageSquare className="text-sky-600" size={15} />
 
                       <h4 className="text-xs font-bold text-slate-800">
                         AI suggested reply

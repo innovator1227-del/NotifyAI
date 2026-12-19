@@ -49,10 +49,10 @@ const triageInbox = async (req, res) => {
 
   const classifications = await Promise.all(
     notifications.map(async (notification) => {
-      const result = await triageNotification(notification, {
-        forceRules: false,
-        preferences: user.preferences,
-      });
+      const result = await triageNotification(
+        notification,
+        user.preferences || {},
+      );
       return {
         notification,
         result: applyUserPreferences(notification, result, user.preferences),
