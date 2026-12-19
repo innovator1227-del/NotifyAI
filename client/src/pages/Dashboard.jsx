@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useOutletContext } from "react-router-dom";
-
 import NotificationDetail from "../components/NotificationDetail.jsx";
 import Main from "./Main.jsx";
-
 import { getAi } from "../api/generated/endpoints/ai/ai.js";
 import { getNotifications } from "../api/generated/endpoints/notifications/notifications.js";
 
@@ -28,8 +26,6 @@ const Dashboard = ({ user, onUserUpdated }) => {
     setSmartResults,
     smartExplanation,
     setSmartExplanation,
-    showQuickAdd,
-    setShowQuickAdd,
   } = useOutletContext();
 
   const [items, setItems] = useState([]);
@@ -331,11 +327,6 @@ const Dashboard = ({ user, onUserUpdated }) => {
         classifyNotifications={classifyNotifications}
         pages={pages}
         onUserUpdated={onUserUpdated}
-        showQuickAdd={showQuickAdd}
-        setShowQuickAdd={setShowQuickAdd}
-        onNotificationCreated={(notification) => {
-          setItems((current) => [notification, ...current]);
-        }}
       />
 
       {detailItem && (

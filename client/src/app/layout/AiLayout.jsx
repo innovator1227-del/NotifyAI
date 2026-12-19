@@ -104,6 +104,9 @@ const AiLayout = ({ user, onLogout }) => {
         <AiHeader
           aiConfigured={aiConfigured}
           signOut={signOut}
+          user={user}
+          onOpenProfile={() => selectPage("settings")}
+          onOpenNotifications={() => selectPage("inbox")}
           pages={pages}
           activePage={activePage}
           query={query}
