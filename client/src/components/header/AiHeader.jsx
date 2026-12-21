@@ -7,6 +7,8 @@ import {
   UserRound,
 } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
+import { VscAccount } from "react-icons/vsc";
 
 const AiHeader = ({
   aiConfigured,
@@ -14,6 +16,7 @@ const AiHeader = ({
   user,
   onOpenProfile,
   onOpenNotifications,
+  onIntegration,
   notificationCount,
   pages = [],
   activePage,
@@ -63,9 +66,17 @@ const AiHeader = ({
           />
         </button>
 
-        <span className="hidden rounded-lg bg-blue-100 p-2.5 text-slate-800 lg:inline">
-          Notification Management
-        </span>
+        <Link
+          to="/app"
+          className="flex items-center gap-2 group cursor-pointer"
+        >
+          <div className="w-9 h-9 rounded-full bg-sky-800 flex items-center justify-center font-bold shadow-sm  transition-transform duration-300 group-hover:scale-105 text-white">
+            N
+          </div>
+          <span className="hidden md:block text-lg font-bold tracking-tight">
+            NOTIFY<span className="text-sky-700">AI</span>
+          </span>
+        </Link>
 
         <strong className="truncate text-sm text-slate-700 sm:text-base">
           {pages.find((page) => page.key === activePage)?.label}
@@ -97,6 +108,12 @@ const AiHeader = ({
           <span className="hidden sm:inline">
             {aiConfigured ? "AI connected" : "Local analysis"}
           </span>
+        </div>
+
+        <div className="relative flex h-9 w-9 items-center justify-center rounded-full bg-sky-800 text-sky-300 shadow-sm transition-all duration-300 hover:scale-110">
+          <button onClick={onIntegration}>
+            <VscAccount size={19} />
+          </button>
         </div>
 
         <div>

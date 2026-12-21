@@ -82,73 +82,6 @@ const platforms = [
 const categories = ["Work", "Personal", "Security", "Promotion", "Other"];
 const priorities = ["critical", "high", "medium", "low"];
 
-const createNotification = async (req, res) => {
-  const { platform, senderName, senderUsername, message, category, priority } =
-    req.body || {};
-  if (
-    typeof senderName !== "string" ||
-    !senderName.trim() ||
-    typeof message !== "string" ||
-    !message.trim()
-  ) {
-    return res
-      .status(400)
-      .json({ message: "senderName and message are required" });
-  }
-  if (senderName.length > 120 || message.length > 4000) {
-    return res
-      .status(400)
-      .json({ message: "Sender or message exceeds the allowed length." });
-  }
-  if (platform !== undefined && !platforms.includes(platform)) {
-    return res
-      .status(400)
-      .json({ message: "Unsupported notification platform." });
-  }
-  if (category !== undefined && !categories.includes(category)) {
-    return res
-      .status(400)
-      .json({ message: "Unsupported notification category." });
-  }
-  if (priority !== undefined && !priorities.includes(priority)) {
-    return res
-      .status(400)
-      .json({ message: "Unsupported notification priority." });
-  }
-  const notification = await Notification.create({
-    user: req.userId,
-    platform,
-    senderName: senderName.trim(),
-    senderUsername:
-      typeof senderUsername === "string"
-        ? senderUsername.trim().slice(0, 120)
-        : "",
-    message: message.trim(),
-    category,
-    priority,
-  });
-  const user = await User.findById(req.userId).select("preferences");
-  let analysisError;
-  if (user?.preferences.autoAnalyze) {
-    try {
-      const result = await triageNotification(notification, {
-        forceRules: !user.preferences.aiEnabled,
-        preferences: user.preferences,
-      });
-      Object.assign(
-        notification,
-        applyUserPreferences(notification, result, user.preferences),
-        { analyzedAt: new Date() },
-      );
-      await notification.save();
-    } catch (error) {
-      console.error("Automatic notification analysis failed:", error.message);
-      analysisError = "Notification was saved, but automatic analysis failed.";
-    }
-  }
-  res.status(201).json({ notification, analysisError });
-};
-
 const updateNotification = async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) {
     return res.status(400).json({ message: "Invalid notification id." });
@@ -303,7 +236,6 @@ const notificationStats = async (req, res) => {
 export {
   listNotifications,
   updateNotification,
-  createNotification,
   analyzeNotification,
   bulkUpdateNotifications,
   notificationStats,

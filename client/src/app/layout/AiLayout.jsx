@@ -150,6 +150,7 @@ const AiLayout = ({ user, onLogout }) => {
           user={user}
           onOpenProfile={() => selectPage("settings")}
           onOpenNotifications={() => selectPage("inbox")}
+          onIntegration={() => selectPage("integrations")}
           notificationCount={notificationCount}
           pages={pages}
           activePage={activePage}

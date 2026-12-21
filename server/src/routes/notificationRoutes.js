@@ -4,7 +4,6 @@ import {
   analyzeNotification,
   bulkUpdateNotifications,
   listNotifications,
-  createNotification,
   updateNotification,
   deleteNotification,
   notificationStats,
@@ -125,47 +124,6 @@ router.patch("/bulk", bulkUpdateNotifications);
  *         description: Unauthorized
  */
 router.get("/", listNotifications);
-
-/**
- * @swagger
- * /api/notifications:
- *   post:
- *     summary: Create a notification
- *     tags: [Notifications]
- *     security:
- *       - bearerAuth: []
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
- *           schema:
- *             type: object
- *             properties:
- *               platform:
- *                 type: string
- *                 example: Facebook
- *               senderName:
- *                 type: string
- *                 example: John Doe
- *               message:
- *                 type: string
- *                 example: Hello, please check my message.
- *               category:
- *                 type: string
- *                 example: Personal
- *               priority:
- *                 type: string
- *                 enum: [critical, high, medium, low]
- *                 example: medium
- *     responses:
- *       201:
- *         description: Notification created successfully
- *       400:
- *         description: Invalid notification data
- *       401:
- *         description: Unauthorized
- */
-router.post("/", createNotification);
 
 /**
  * @swagger
