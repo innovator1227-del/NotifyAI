@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   CircleDashed,
   ExternalLink,
-  ShieldCheck,
   Unplug,
 } from "lucide-react";
 

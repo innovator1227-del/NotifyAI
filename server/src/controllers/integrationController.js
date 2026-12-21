@@ -45,7 +45,7 @@ const demoMessages = {
     },
   ],
 
-  WhatsApp: [
+  IMO: [
     {
       senderName: "NotifyAI Demo",
       senderUsername: "demo",

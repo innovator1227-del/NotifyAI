@@ -19,6 +19,7 @@ const notificationSchema = new mongoose.Schema(
         "Telegram",
         "WhatsApp",
         "TikTok",
+        "IMO",
         "Other",
       ],
       default: "Other",
