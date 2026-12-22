@@ -19,6 +19,8 @@ const MetaIntegrationPage = ({
   onDisconnect,
   connected = false,
   accountName = "",
+  connecting = false,
+  disconnecting = false,
 }) => {
   const navigate = useNavigate();
 
@@ -130,7 +132,7 @@ const MetaIntegrationPage = ({
               {connected ? (
                 <>
                   <div className="flex items-center gap-2 text-emerald-600">
-                    <CircleCheck size={18} />
+                    <CheckCircle2 size={18} />
                     <span className="text-sm font-semibold">
                       Connected successfully
                     </span>
@@ -146,10 +148,11 @@ const MetaIntegrationPage = ({
 
                   <button
                     onClick={onDisconnect}
-                    className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50"
+                    disabled={disconnecting}
+                    className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-lg border border-red-200 text-xs font-semibold text-red-600 hover:bg-red-50 disabled:opacity-50"
                   >
                     <Unplug size={15} />
-                    Disconnect account
+                    {disconnecting ? "Disconnecting..." : "Disconnect account"}
                   </button>
                 </>
               ) : (
@@ -168,10 +171,10 @@ const MetaIntegrationPage = ({
 
                   <button
                     onClick={onConnect}
-                    disabled={!onConnect}
+                    disabled={!onConnect || connecting}
                     className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-xs font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Connect {name}
+                    {connecting ? "Connecting..." : `Connect ${name}`}
                   </button>
 
                   {!onConnect && (

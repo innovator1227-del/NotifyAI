@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:4000",
+  baseURL: (import.meta.env.VITE_API_URL || "").replace(/\/api\/?$/, ""),
   headers: {
     "Content-Type": "application/json",
   },
@@ -16,6 +16,17 @@ axiosInstance.interceptors.request.use((config) => {
 
   return config;
 });
+
+axiosInstance.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error.response?.status === 401) {
+      window.dispatchEvent(new Event("notifyai:unauthorized"));
+    }
+
+    return Promise.reject(error);
+  },
+);
 
 export const customInstance = (config) => {
   return axiosInstance(config).then((response) => response.data);

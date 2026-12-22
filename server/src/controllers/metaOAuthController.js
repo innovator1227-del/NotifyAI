@@ -6,7 +6,7 @@ import { encryptMetaToken } from "../utilis/metaTokenCrypto.js";
 
 const GRAPH_VERSION = process.env.META_GRAPH_API_VERSION || "v27.0";
 
-const getUserId = (req) => req.user?._id || req.user?.id || req.user?.userId;
+const getUserId = (req) => req.userId;
 
 const getGraphUrl = (path) =>
   `https://graph.facebook.com/${GRAPH_VERSION}/${path}`;
@@ -47,7 +47,7 @@ const graphPost = async (path, params = {}) => {
 };
 
 // 1. Start Facebook Login
-export const startFacebookOAuth = async (req, res) => {
+const startFacebookOAuth = async (req, res) => {
   try {
     const userId = getUserId(req);
 
@@ -104,7 +104,7 @@ export const startFacebookOAuth = async (req, res) => {
 };
 
 // 2. Handle Facebook Login callback
-export const completeFacebookOAuth = async (req, res) => {
+const completeFacebookOAuth = async (req, res) => {
   const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 
   try {
@@ -118,7 +118,7 @@ export const completeFacebookOAuth = async (req, res) => {
 
     const stateHash = crypto.createHash("sha256").update(state).digest("hex");
 
-    const savedState = await MetaOAuthState.findOneAndDelete({
+    const savedState = await metaOAuthState.findOneAndDelete({
       stateHash,
       expiresAt: { $gt: new Date() },
     });
@@ -268,7 +268,7 @@ export const completeFacebookOAuth = async (req, res) => {
 };
 
 // 3. List the logged-in user's Meta connections
-export const listMetaConnections = async (req, res) => {
+const listMetaConnections = async (req, res) => {
   try {
     const connections = await MetaConnection.find({
       user: getUserId(req),
@@ -287,7 +287,7 @@ export const listMetaConnections = async (req, res) => {
 };
 
 // 4. Disconnect a Facebook or Instagram account
-export const disconnectMetaConnection = async (req, res) => {
+const disconnectMetaConnection = async (req, res) => {
   try {
     const { platform, accountId } = req.params;
 
@@ -325,4 +325,11 @@ export const disconnectMetaConnection = async (req, res) => {
       message: "Could not disconnect Meta account",
     });
   }
+};
+
+export {
+  disconnectMetaConnection,
+  listMetaConnections,
+  completeFacebookOAuth,
+  startFacebookOAuth,
 };
