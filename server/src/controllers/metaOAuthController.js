@@ -207,6 +207,7 @@ const completeFacebookOAuth = async (req, res) => {
           subscribed_fields: "feed",
           access_token: page.access_token,
         });
+        console.log("Facebook Page webhook subscription successful:", page.id);
       } catch (subscriptionError) {
         console.error(
           `Facebook Page subscription failed (${page.id}):`,

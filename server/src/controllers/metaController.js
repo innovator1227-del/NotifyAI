@@ -184,6 +184,16 @@ const saveMetaNotification = async (event) => {
     status: "connected",
   });
 
+  if (!connection) {
+    console.warn("No connected Meta account found:", {
+      platform: event.platform,
+      accountId: event.accountId,
+    });
+    return;
+  }
+
+  console.log("Matched Meta connection:", connection.accountId);
+
   // This account has not been connected to a NotifyAI user.
   if (!connection) return;
 
@@ -236,6 +246,9 @@ const saveMetaNotification = async (event) => {
 };
 
 const handleMetaWebhook = async (req, res) => {
+  console.log("========== META WEBHOOK RECEIVED ==========");
+  console.log("Object:", req.body?.object);
+  console.log("Entries:", JSON.stringify(req.body?.entry || [], null, 2));
   if (!verifySignature(req)) {
     return res.status(401).json({
       message: "Invalid Meta webhook signature.",
@@ -265,6 +278,19 @@ const handleMetaWebhook = async (req, res) => {
     }
 
     for (const event of events) {
+      await saveMetaNotification(event);
+    }
+
+    console.log("Normalized Meta events:", events.length);
+
+    for (const event of events) {
+      console.log("Saving Meta notification:", {
+        platform: event.platform,
+        accountId: event.accountId,
+        externalId: event.externalId,
+        message: event.message,
+      });
+
       await saveMetaNotification(event);
     }
 
