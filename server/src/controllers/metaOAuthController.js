@@ -173,6 +173,10 @@ const completeFacebookOAuth = async (req, res) => {
     const warnings = [];
 
     for (const page of pages) {
+      console.log("FACEBOOK PAGE CONNECTED:", {
+        name: page.name,
+        id: page.id,
+      });
       if (!page.id || !page.access_token) continue;
 
       const encryptedPageToken = encryptMetaToken(page.access_token);
@@ -207,6 +211,15 @@ const completeFacebookOAuth = async (req, res) => {
           subscribed_fields: "feed",
           access_token: page.access_token,
         });
+
+        const result = await graphGet(`${page.id}/subscribed_apps`, {
+          access_token: page.access_token,
+        });
+
+        console.log(
+          "PAGE WEBHOOK VERIFICATION:",
+          JSON.stringify(result.data, null, 2),
+        );
         console.log("Facebook Page webhook subscription successful:", page.id);
       } catch (subscriptionError) {
         console.error(
