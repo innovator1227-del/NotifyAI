@@ -51,7 +51,7 @@ const Hero = () => {
 
   return (
     <section
-      className="relative isolate overflow-hidden bg-[#0a0d24] text-white"
+      className="relative isolate overflow-hidden bg-sky-400 text-white"
       id="home"
       onBlur={() => setPaused(false)}
       onFocus={() => setPaused(true)}

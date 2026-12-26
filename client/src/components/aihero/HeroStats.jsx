@@ -33,15 +33,15 @@ const useCountUp = (target, active, duration = 1400) => {
 const StatItem = ({ icon: Icon, label, value, active }) => {
   const count = useCountUp(value, active);
   return (
-    <div className="flex items-center gap-4 bg-white/[0.04] p-5">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white/10 text-indigo-200">
+    <div className="flex items-center gap-4 bg-sky-950 p-5">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-400 text-sky-950">
         <Icon size={20} />
       </span>
       <div>
-        <p className="font-display text-2xl font-extrabold leading-none text-white">
+        <p className="font-display text-2xl font-extrabold leading-none text-sky-50">
           {value == null ? "—" : compact.format(count)}
         </p>
-        <p className="mt-1.5 text-xs font-medium text-slate-400">{label}</p>
+        <p className="mt-1.5 text-xs font-medium text-slate-100">{label}</p>
       </div>
     </div>
   );
