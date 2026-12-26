@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, LoaderCircle } from "lucide-react";
 import api from "../../services/api.js";
-import EthiopianFlag from "./EthiopianFlag.jsx";
 import OtpInput from "./OtpInput.jsx";
+import EthiopianFlag from "../../utilis/EthiopianFlag.jsx";
 import {
   getErrorMessage,
   inputClass,
   primaryButtonClass,
-} from "./authUtilis.js";
+} from "../../utilis/authUtilis.js";
 
 const RESEND_SECONDS = 60;
 

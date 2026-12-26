@@ -1,20 +1,18 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-
 import AiLayout from "./layout/AiLayout.jsx";
 import PubLayout from "./layout/PubLayout.jsx";
-
-import Hero from "../components/aihero/Hero.jsx";
 import AuthPage from "../pages/AuthPage.jsx";
 import Dashboard from "../pages/Dashboard.jsx";
 import FacebookIntegration from "../pages/accounts/FacebookIntegartion.jsx";
 import InstagramIntegration from "../pages/accounts/InstagramIntegration.jsx";
 import WhatsAppIntegration from "../pages/accounts/WhatsappIntegration.jsx";
+import LandingPage from "../components/aihero/LandingPage.jsx";
 
 const AppRouter = ({ user, onAuthenticated, onLogout, onUserUpdated }) => (
   <Routes>
     {/* Public routes */}
     <Route element={<PubLayout />}>
-      <Route index element={<Hero />} />
+      <Route index element={<LandingPage />} />
 
       <Route
         path="/auth"

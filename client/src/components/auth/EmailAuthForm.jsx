@@ -5,7 +5,7 @@ import {
   getErrorMessage,
   inputClass,
   primaryButtonClass,
-} from "./authUtilis.js";
+} from "../../utilis/authUtilis.js";
 
 const EmailAuthForm = ({ mode, onSuccess }) => {
   const isRegistering = mode === "register";

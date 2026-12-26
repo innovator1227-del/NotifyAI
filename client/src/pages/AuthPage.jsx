@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import EmailAuthForm from "../components/auth/EmailAuthForm.jsx";
-import GoogleButton from "../components/auth/GoogleButton.jsx";
-import LogoMark from "../components/auth/LogoMark.jsx";
 import PhoneLogin from "../components/auth/PhoneLogin.jsx";
-
 import AuthHero from "../components/auth/AuthHero.jsx";
-import { TOKEN_KEY, linkClass } from "../components/auth/authUtilis.js";
+
+import LogoMark from "../utilis/LogoMark.jsx";
+import GoogleButton from "../utilis/GoogleButton.jsx";
+import { linkClass, TOKEN_KEY } from "../utilis/authUtilis.js";
 
 const Divider = ({ children }) => (
   <div className="my-5 flex items-center gap-3 text-xs text-slate-400">

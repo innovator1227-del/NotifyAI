@@ -12,6 +12,7 @@ import telegramRoutes from "./routes/telegramRoute.js";
 import metaRoutes from "./routes/metaRoutes.js";
 import swaggerSpec from "./config/swagger.js";
 import swaggerUi from "swagger-ui-express";
+import publicRoutes from "./routes/publicRoute.js";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
@@ -47,6 +48,8 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/rules", ruleRoutes);
 app.use("/api/integrations", integrationRoutes);
 app.use("/api/settings", settingsRoutes);
+
+app.use("/api/public", publicRoutes);
 
 //telegram
 app.use("/api/telegram", telegramRoutes);

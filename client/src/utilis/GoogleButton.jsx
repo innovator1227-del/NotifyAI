@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import api from "../../services/api.js";
+import api from "../services/api.js";
 import { getErrorMessage } from "./authUtilis.js";
 
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;

@@ -1,5 +1,5 @@
+import LogoMark from "../../utilis/LogoMark";
 import AuthIllustration from "./AuthIllustration";
-import LogoMark from "./LogoMark";
 
 const heroBackground = [
   "radial-gradient(65% 50% at 12% 5%, rgba(56,189,248,0.30), transparent 75%)",
