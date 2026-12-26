@@ -14,7 +14,7 @@ const links = [
 const HeroHeader = () => {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-xl font-serif">
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-xl font-serif shadow-sm">
       <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-3 py-5 lg:px-10">
         <div className="flex items-center gap-3">
           <Link

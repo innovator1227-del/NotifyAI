@@ -1,4 +1,4 @@
-import LogoMark from "../../utilis/LogoMark";
+import { Bell } from "lucide-react";
 import AuthIllustration from "./AuthIllustration";
 
 const heroBackground = [
@@ -20,7 +20,9 @@ const AuthHero = () => (
       <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]" />
 
       <div className="relative z-10 flex items-center gap-2.5">
-        <LogoMark className="h-6 w-6" />
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-950 text-white">
+          <Bell size={20} />
+        </span>
         <span className="font-display text-2xl font-extrabold tracking-tight text-white">
           Notify
           <span className="bg-gradient-to-r from-sky-300 via-cyan-300 to-blue-400 bg-clip-text text-transparent">

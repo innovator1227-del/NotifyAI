@@ -3,10 +3,9 @@ import { useSearchParams } from "react-router-dom";
 import EmailAuthForm from "../components/auth/EmailAuthForm.jsx";
 import PhoneLogin from "../components/auth/PhoneLogin.jsx";
 import AuthHero from "../components/auth/AuthHero.jsx";
-
-import LogoMark from "../utilis/LogoMark.jsx";
 import GoogleButton from "../utilis/GoogleButton.jsx";
 import { linkClass, TOKEN_KEY } from "../utilis/authUtilis.js";
+import { Bell } from "lucide-react";
 
 const Divider = ({ children }) => (
   <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
@@ -64,8 +63,8 @@ const AuthPage = ({ onAuthenticated }) => {
       <section className="flex items-center justify-center bg-slate-50 px-2 py-2 md:items-stretch">
         <div className="w-full max-w-[496px] rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:h-full">
           <div className="flex flex-col items-center text-center">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-slate-900 to-[#1b1f4a] shadow-md shadow-slate-900/20 ring-1 ring-white/10">
-              <LogoMark className="h-6 w-6" />
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-800 text-white">
+              <Bell size={20} />
             </span>
             <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-slate-900">
               {title}
