@@ -2,34 +2,27 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import HeroStats from "./HeroStats.jsx";
-import AuthIllustration from "../auth/AuthIllustration.jsx";
+import image1 from "../../assets/hero/Image1.jpeg";
+import image2 from "../../assets/hero/Image2.jpeg";
+import image3 from "../../assets/hero/Image3.jpeg";
 
 const slides = [
   {
     id: "noise",
     label: "Cut through the noise",
-    background:
-      "radial-gradient(60% 50% at 80% 10%, rgba(99,102,241,0.45), transparent 70%), radial-gradient(50% 50% at 10% 90%, rgba(168,85,247,0.30), transparent 70%), linear-gradient(135deg,#0a0d24,#14163f)",
+    image: image1,
   },
   {
     id: "urgent",
     label: "Catch what's urgent",
-    background:
-      "radial-gradient(55% 50% at 20% 15%, rgba(34,211,238,0.28), transparent 70%), radial-gradient(60% 50% at 90% 90%, rgba(99,102,241,0.40), transparent 70%), linear-gradient(135deg,#071a2e,#0f1d4a)",
+    image: image2,
   },
   {
     id: "unified",
     label: "One unified workspace",
-    background:
-      "radial-gradient(55% 50% at 85% 20%, rgba(217,70,239,0.32), transparent 70%), radial-gradient(55% 50% at 10% 85%, rgba(79,70,229,0.40), transparent 70%), linear-gradient(135deg,#150b2e,#2a1058)",
+    image: image3,
   },
 ];
-
-const dotGrid = {
-  backgroundImage:
-    "radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px)",
-  backgroundSize: "28px 28px",
-};
 
 const Hero = () => {
   const [active, setActive] = useState(0);
@@ -50,113 +43,77 @@ const Hero = () => {
   }, [paused]);
 
   return (
-    <section
-      className="relative isolate overflow-hidden bg-sky-400 text-white"
-      id="home"
-      onBlur={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Crossfading backgrounds */}
+    <section id="home" className="relative isolate overflow-hidden text-white">
+      {/* Full-section background image carousel */}
       {slides.map((slide, index) => (
-        <div
+        <img
+          key={slide.id}
+          src={slide.image}
+          alt=""
           aria-hidden="true"
-          className={`absolute inset-0 -z-10 transition-opacity duration-1000 ${
+          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-1000 ${
             index === active ? "opacity-100" : "opacity-0"
           }`}
-          key={slide.id}
-          style={{ background: slide.background }}
         />
       ))}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10"
-        style={dotGrid}
-      />
 
-      <div className="flex min-h-screen flex-col">
-        <div className="mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-6 py-12 lg:grid-cols-2 lg:px-10">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-indigo-100 backdrop-blur">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-              {slides[active].label}
-            </span>
+      {/* Dark overlay for text readability */}
+      <div className="absolute inset-0 -z-10" />
 
-            <h1 className="mt-6 text-3xl font-bold leading-[1.1] tracking-tight sm:text-2xl lg:text-6xl">
-              Master your{" "}
-              <span className="bg-gradient-to-r from-sky-400 to-violet-400 bg-clip-text text-transparent">
-                social noise.
-              </span>
-            </h1>
-            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">
-              AI-powered social media notification management in one unified
-              workspace.
-            </p>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">
-              Connect Telegram, Facebook, Instagram and WhatsApp in minutes.
-              NotifyAI ranks every notification by urgency, so you only act on
-              what matters.
-            </p>
+      {/* Hero text */}
+      <div className="mx-auto max-w-7xl px-6 pb-12 pt-24 text-center sm:pt-32">
+        <span className="inline-flex rounded-full border border-indigo-300/30 bg-indigo-500/20 px-4 py-2 text-sm text-sky-950 backdrop-blur-sm">
+          AI-powered notification management
+        </span>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-indigo-500 to-purple-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo-500/30 transition hover:from-indigo-400 hover:to-purple-400 focus:outline-none focus:ring-4 focus:ring-indigo-400/30"
-                to="/auth?mode=register"
-              >
-                Get started free
-                <ArrowRight size={17} />
-              </Link>
-              {[
-                { label: "Sign in", to: "/auth" },
-                { label: "How it works", href: "#how-it-works" },
-                { label: "Get support", href: "#contact" },
-              ].map((item) =>
-                item.to ? (
-                  <Link
-                    className="rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-                    key={item.label}
-                    to={item.to}
-                  >
-                    {item.label}
-                  </Link>
-                ) : (
-                  <a
-                    className="rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/20"
-                    href={item.href}
-                    key={item.label}
-                  >
-                    {item.label}
-                  </a>
-                ),
-              )}
-            </div>
+        <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-bold tracking-tight sm:text-6xl text-sky-950">
+          Master your
+          <span className="bg-gradient-to-r from-sky-600 to-violet-800 bg-clip-text text-transparent">
+            social noise.
+          </span>
+        </h1>
 
-            <div className="mt-10 flex items-center gap-2">
-              {slides.map((slide, index) => (
-                <button
-                  aria-label={`Show slide ${index + 1}: ${slide.label}`}
-                  className={`h-2 rounded-full transition-all ${
-                    index === active
-                      ? "w-8 bg-white"
-                      : "w-2 bg-white/40 hover:bg-white/60"
-                  }`}
-                  key={slide.id}
-                  onClick={() => setActive(index)}
-                  type="button"
-                />
-              ))}
-            </div>
-          </div>
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-900">
+          AI-powered social media notification management in one unified
+          workspace.
+        </p>
 
-          <div className="hidden md:block">
-            <AuthIllustration />
-          </div>
+        <div className="mt-8 flex flex-wrap justify-center gap-4">
+          <Link
+            to="/auth?mode=register"
+            className="rounded-lg bg-sky-800 px-6 py-3 font-semibold shadow-lg transition hover:bg-sky-900"
+          >
+            Get started free <ArrowRight className="ml-2 inline" size={17} />
+          </Link>
+
+          <a
+            href="#how-it-works"
+            className="rounded-lg border border-white/30 bg-white/10 px-6 py-3 font-semibold backdrop-blur-sm transition hover:bg-white/20 text-sky-950"
+          >
+            Learn more
+          </a>
         </div>
 
-        <div className="mx-auto w-full max-w-7xl px-6 pb-10 lg:px-10">
-          <HeroStats />
+        {/* Slide indicators */}
+        <div className="mt-10 flex justify-center gap-2">
+          {slides.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              aria-label={`Show ${slide.label}`}
+              aria-pressed={active === index}
+              onClick={() => setActive(index)}
+              className={`h-2 rounded-full transition-all ${
+                active === index ? "w-8 bg-sky-600" : "w-2 bg-white/50"
+              }`}
+            />
+          ))}
         </div>
+      </div>
+
+      {/* Statistics displayed over the background image */}
+      <div className="mx-auto max-w-7xl px-6 pb-16">
+        <HeroStats />
       </div>
     </section>
   );

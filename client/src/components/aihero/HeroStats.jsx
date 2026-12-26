@@ -33,7 +33,7 @@ const useCountUp = (target, active, duration = 1400) => {
 const StatItem = ({ icon: Icon, label, value, active }) => {
   const count = useCountUp(value, active);
   return (
-    <div className="flex items-center gap-4 bg-sky-950 p-5">
+    <div className="flex items-center gap-4 bg-sky-800 p-5">
       <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-sky-400 text-sky-950">
         <Icon size={20} />
       </span>

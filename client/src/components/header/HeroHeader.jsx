@@ -15,7 +15,7 @@ const HeroHeader = () => {
   const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur-xl font-serif">
-      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+      <nav className="mx-auto flex w-full max-w-7xl items-center justify-between px-3 py-5 lg:px-10">
         <div className="flex items-center gap-3">
           <Link
             aria-label="NotifyAI home"
@@ -43,13 +43,13 @@ const HeroHeader = () => {
 
         <div className="hidden items-center gap-3 md:flex">
           <Link
-            className="rounded-lg px-4 py-2 text-sm font-bold transition text-sky-800 hover:text-sky-900"
+            className="rounded-lg px-4 py-2 text-sm font-bold transition text-sky-800 hover:text-sky-900 bg-sky-100 hover:translate-x-0.5"
             to="/auth"
           >
             Login in
           </Link>
           <Link
-            className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-sky-800 shadow-sm transition hover:bg-sky-50"
+            className="rounded-lg bg-sky-100 px-4 py-2 text-sm font-bold text-sky-800 shadow-sm transition hover:translate-x-0.5"
             to="/auth?mode=register"
           >
             Get started
