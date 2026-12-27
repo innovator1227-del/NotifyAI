@@ -266,7 +266,7 @@ const AuthIllustration = () => (
       {TRUST_LINE_2}
     </text>
 
-    {/* Sparkles */}
+    {/* cpu-ai */}
     <circle cx="30" cy="48" fill="#22d3ee" opacity="0.7" r="1.6" />
     <circle cx="500" cy="120" fill="#a855f7" opacity="0.8" r="1.8" />
     <circle cx="468" cy="268" fill="#22d3ee" opacity="0.6" r="1.4" />

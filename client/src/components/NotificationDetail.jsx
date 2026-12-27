@@ -2,8 +2,8 @@ import { useState } from "react";
 import {
   Archive,
   Check,
+  CpuIcon,
   LoaderCircle,
-  Sparkles,
   Star,
   Trash2,
   X,
@@ -226,8 +226,8 @@ const NotificationDetail = ({
             {analyzing ? (
               <LoaderCircle className="animate-spin" size={14} />
             ) : (
-              <Sparkles size={14} />
-            )}{" "}
+              <CpuIcon size={14} />
+            )}
             Re-analyze
           </button>
           {!confirmingDelete ? (

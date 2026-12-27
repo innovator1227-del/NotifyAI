@@ -1,9 +1,9 @@
 import {
   AlertCircle,
+  Cpu,
   LoaderCircle,
   MessageSquare,
   Send,
-  Sparkles,
 } from "lucide-react";
 import React from "react";
 
@@ -20,7 +20,7 @@ const GenerateReply = ({
       <section className="space-y-4">
         <div className="flex items-center gap-3">
           <div className="rounded-xl bg-indigo-100 p-2 text-sky-600">
-            <Sparkles size={20} />
+            <Cpu size={20} />
           </div>
 
           <div>
@@ -70,7 +70,7 @@ const GenerateReply = ({
                   {replyLoading === notification._id ? (
                     <LoaderCircle className="animate-spin" size={14} />
                   ) : (
-                    <Sparkles size={14} />
+                    <cpu-ai size={14} />
                   )}
 
                   {replyLoading === notification._id
