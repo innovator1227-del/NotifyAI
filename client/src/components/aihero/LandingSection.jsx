@@ -99,7 +99,7 @@ export const Features = () => (
           className="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
           key={title}
         >
-          <span className="grid h-12 w-12 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+          <span className="grid h-12 w-12 place-items-center rounded-xl bg-indigo-50 text-sky-800">
             <Icon size={22} />
           </span>
           <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
@@ -123,7 +123,7 @@ export const HowItWorks = () => (
           className="rounded-2xl bg-white p-7 shadow-sm ring-1 ring-slate-200 hover:shadow-lg transition hover:-translate-y-1"
           key={title}
         >
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 text-sm font-bold text-white">
+          <span className="grid h-10 w-10 place-items-center rounded-full bg-sky-800 text-sm font-bold text-white">
             {index + 1}
           </span>
           <h3 className="mt-5 text-lg font-bold text-slate-900">{title}</h3>
