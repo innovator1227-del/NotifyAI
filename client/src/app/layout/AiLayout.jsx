@@ -10,7 +10,6 @@ import {
   Inbox,
   Settings,
   Star,
-  Stars,
 } from "lucide-react";
 import api from "../../services/api.js";
 import Sidebar from "../../components/sidebar/Sidebar.jsx";

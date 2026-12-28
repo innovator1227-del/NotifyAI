@@ -327,6 +327,7 @@ const Dashboard = ({ user, onUserUpdated }) => {
         classifyNotifications={classifyNotifications}
         pages={pages}
         onUserUpdated={onUserUpdated}
+        onIntegration={() => selectPage("integrations")}
       />
 
       {detailItem && (

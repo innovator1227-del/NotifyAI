@@ -18,6 +18,8 @@ import HelpPage from "./HelpPage";
 import NotificationItem from "../components/NotificationItem";
 import Summary from "./aiSummary/Summary";
 import UrgencyPage from "./aiSummary/UrgencyPage";
+import Banner from "./Banner";
+import { useOutletContext } from "react-router-dom";
 
 const Main = ({
   activePage,
@@ -52,6 +54,7 @@ const Main = ({
   setNotice,
   onUserUpdated,
 }) => {
+  const { selectPage } = useOutletContext();
   return (
     <div>
       <section className="mx-auto max-w-7xl px-3 py-5 sm:px-5 md:px-6 sm:py-8 lg:px-8">
@@ -108,34 +111,49 @@ const Main = ({
         )}
 
         {activePage === "overview" && (
-          <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
-            <StatCard
-              label="Total notifications"
-              value={activeItems.length}
-              note="Across your connected channels"
-              icon={Inbox}
-            />
-            <StatCard
-              label="Unread"
-              value={unread}
-              note="Waiting for your attention"
-              icon={Bell}
-            />
-            <StatCard
-              label="Important"
-              value={important}
-              note="Marked for follow-up"
-              icon={Star}
-            />
-            <StatCard
-              label="Critical priority"
-              value={critical}
-              note="Review these first"
-              icon={Activity}
-            />
-          </div>
-        )}
+          <>
+            {/* Overview Welcome Banner */}
 
+            <Banner
+              user={user}
+              onIntegration={() => selectPage("integrations")}
+              onInbox={() => selectPage("inbox")}
+              onProfile={() => selectPage("settings")}
+              onAi={() => selectPage("summaries")}
+              onOrder={() => selectPage("priority")}
+            />
+            {/* Statistics Cards */}
+            <div className="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-4">
+              <StatCard
+                label="Total notifications"
+                value={activeItems.length}
+                note="Across your connected channels"
+                icon={Inbox}
+              />
+
+              <StatCard
+                label="Unread"
+                value={unread}
+                note="Waiting for your attention"
+                icon={Bell}
+              />
+
+              <StatCard
+                label="Important"
+                value={important}
+                note="Marked for follow-up"
+                icon={Star}
+              />
+
+              <StatCard
+                label="Critical priority"
+                value={critical}
+                note="Review these first"
+                icon={Activity}
+              />
+            </div>
+          </>
+        )}
         {activePage === "analytics" && <AnalyticsPage items={activeItems} />}
         {activePage === "rules" && (
           <RulesPage
@@ -207,7 +225,7 @@ const Main = ({
                   <button
                     className={`rounded-md border px-3 py-2 text-[11px] font-semibold transition ${
                       status === filter.key
-                        ? "border-indigo-100 bg-indigo-50 text-indigo-700"
+                        ? "border-indigo-100 bg-indigo-50 text-sky-700"
                         : "border-transparent text-slate-500 hover:bg-slate-50"
                     }`}
                     key={filter.key}
@@ -220,7 +238,7 @@ const Main = ({
             </div>
 
             {smartExplanation && (
-              <p className="border-b border-indigo-100 bg-indigo-50/60 px-5 py-2 text-[11px] text-indigo-800">
+              <p className="border-b border-indigo-100 bg-indigo-50/60 px-5 py-2 text-[11px] text-sky-800">
                 {smartExplanation}
               </p>
             )}
@@ -253,7 +271,7 @@ const Main = ({
               {loading ? (
                 <div className="flex items-center justify-center gap-2 py-16 text-sm text-slate-500">
                   <LoaderCircle
-                    className="animate-spin text-indigo-600"
+                    className="animate-spin text-sky-800"
                     size={18}
                   />
                   Loading notifications...
@@ -297,7 +315,7 @@ const Main = ({
 
         {activePage === "overview" && (
           <div className="mt-5 flex items-center gap-2 rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-xs leading-5 text-indigo-900/75">
-            <Focus className="shrink-0 text-indigo-600" size={16} />
+            <Focus className="shrink-0 text-sky-800" size={16} />
             <span>
               <strong className="text-indigo-900">Stay focused.</strong>{" "}
               NotifyAI helps you spend less time managing notifications and more
