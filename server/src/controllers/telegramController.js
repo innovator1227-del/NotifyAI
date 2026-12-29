@@ -246,6 +246,7 @@ const handleTelegramWebhook = async (req, res) => {
       await Notification.create({
         user: connection.user,
         platform: "Telegram",
+        chatId: String(message.chat.id),
         senderName,
         senderUsername: message.from.username
           ? `@${message.from.username}`

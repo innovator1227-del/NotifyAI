@@ -24,6 +24,7 @@ const notificationSchema = new mongoose.Schema(
       ],
       default: "Other",
     },
+    chatId: { type: String },
     senderName: { type: String, required: true, trim: true },
     senderUsername: { type: String, default: "" },
     message: { type: String, required: true, trim: true },

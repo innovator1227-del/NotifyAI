@@ -6,6 +6,7 @@ import {
   Send,
 } from "lucide-react";
 import React from "react";
+import api from "../../services/api";
 
 const GenerateReply = ({
   notificationsLoading,
@@ -15,6 +16,17 @@ const GenerateReply = ({
   replyLoading,
   replyDrafts,
 }) => {
+  const sendReply = async (notificationId) => {
+    try {
+      await api.post("/ai/send-reply", {
+        notificationId,
+        text: replyDrafts[notificationId],
+      });
+      alert("Reply sent");
+    } catch (error) {
+      alert(error.response?.data?.message || "Sending failed");
+    }
+  };
   return (
     <div>
       <section className="space-y-4">
@@ -70,7 +82,7 @@ const GenerateReply = ({
                   {replyLoading === notification._id ? (
                     <LoaderCircle className="animate-spin" size={14} />
                   ) : (
-                    <cpu-ai size={14} />
+                    <Cpu size={14} />
                   )}
 
                   {replyLoading === notification._id
@@ -104,13 +116,24 @@ const GenerateReply = ({
                         Review and edit your AI-generated reply before sending.
                       </p>
 
+                      <pre className="text-xs text-red-600">
+                        {JSON.stringify({
+                          platform: notification.platform,
+                          chatId: notification.chatId,
+                          receivedAt: notification.receivedAt,
+                        })}
+                      </pre>
+
                       <button
-                        className="inline-flex h-9 cursor-not-allowed items-center gap-2 rounded-lg bg-slate-300 px-4 text-xs font-bold text-slate-600"
-                        disabled
-                        title="Messaging API integration is not implemented yet."
+                        className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-800 px-4 text-xs font-bold text-white disabled:opacity-50"
+                        disabled={
+                          notification.platform !== "Telegram" ||
+                          !notification.chatId
+                        }
+                        onClick={() => void sendReply(notification._id)}
                       >
                         <Send size={14} />
-                        Send unavailable
+                        Send reply
                       </button>
                     </div>
                   </div>

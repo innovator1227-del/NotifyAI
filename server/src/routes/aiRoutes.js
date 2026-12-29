@@ -6,6 +6,7 @@ import {
   generateReplyDraft,
   listDigests,
   search,
+  sendReply,
   status,
   triageInbox,
 } from "../controllers/aiController.js";
@@ -195,5 +196,7 @@ router.post("/digests", createDigest);
  *         description: AI is not configured
  */
 router.post("/draft-reply", generateReplyDraft);
+
+router.post("/send-reply", authMiddleware, sendReply);
 
 export default router;

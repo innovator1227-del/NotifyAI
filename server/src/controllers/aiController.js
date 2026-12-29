@@ -238,6 +238,42 @@ const generateReplyDraft = async (req, res) => {
   });
 };
 
+const sendReply = async (req, res) => {
+  const { notificationId, text } = req.body || {};
+  if (
+    !mongoose.Types.ObjectId.isValid(notificationId) ||
+    typeof text !== "string" ||
+    !text.trim() ||
+    text.length > 2000
+  ) {
+    return res.status(400).json({ message: "Invalid reply." });
+  }
+
+  const notification = await Notification.findOne({
+    _id: notificationId,
+    user: req.userId,
+  });
+  if (!notification)
+    return res.status(404).json({ message: "Notification not found." });
+  if (notification.platform !== "Telegram" || !notification.chatId) {
+    return res
+      .status(400)
+      .json({ message: "Sending isn't available for this message." });
+  }
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: notification.chatId, text: text.trim() }),
+    },
+  );
+  const data = await response.json();
+  if (!data.ok) return res.status(502).json({ message: data.description });
+  res.json({ ok: true });
+};
+
 export {
   classify,
   status,
@@ -246,4 +282,5 @@ export {
   createDigest,
   listDigests,
   generateReplyDraft,
+  sendReply,
 };
