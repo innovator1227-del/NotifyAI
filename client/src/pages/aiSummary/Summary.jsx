@@ -114,12 +114,9 @@ const SummariesPage = ({ onNotice }) => {
     }
   }
 
-  const sendReply = async (notificationId) => {
+  const sendReply = async (notificationId, text) => {
     try {
-      await api.post("/ai/send-reply", {
-        notificationId,
-        text: replyDrafts[notificationId],
-      });
+      await api.post("/ai/send-reply", { notificationId, text });
       updateReply(notificationId, ""); // clears the input
       await loadNotifications(); // shows the reply in the chat
       onNotice?.("Reply sent.");

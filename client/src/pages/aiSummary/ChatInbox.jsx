@@ -19,13 +19,22 @@ const ChatInbox = ({
       (chats[key] ||= []).push(n);
     });
 
-  const keys = Object.keys(chats);
-  const activeKey = chats[selected] ? selected : keys.at(-1);
+  const rank = { critical: 4, high: 3, medium: 2, low: 1 };
+  const keys = Object.keys(chats).sort((a, b) => {
+    const x = chats[a].at(-1);
+    const y = chats[b].at(-1);
+    return (
+      rank[y.priority] - rank[x.priority] ||
+      y.importanceScore - x.importanceScore ||
+      new Date(y.receivedAt) - new Date(x.receivedAt)
+    );
+  });
+  const activeKey = chats[selected] ? selected : keys[0];
   if (!activeKey) return <p>No messages yet.</p>;
 
   const thread = chats[activeKey];
   const last = thread.at(-1);
-  const draft = replyDrafts[last._id] || "";
+  const draft = replyDrafts[last._id] ?? last.aiDraft ?? "";
 
   const history = thread
     .flatMap((n) => [
@@ -41,7 +50,7 @@ const ChatInbox = ({
 
   const send = async () => {
     setSending(true);
-    await sendReply(last._id);
+    await sendReply(last._id, draft);
     setSending(false);
   };
 
@@ -55,6 +64,9 @@ const ChatInbox = ({
             className={`block w-full border-b p-3 text-left text-sm ${key === activeKey ? "bg-sky-50" : ""}`}
           >
             <b>{chats[key][0].senderName}</b>
+            <span className="ml-2 text-[10px] uppercase text-red-600">
+              {chats[key].at(-1).priority}
+            </span>
             <p className="truncate text-xs text-slate-500">
               {chats[key].at(-1).message}
             </p>

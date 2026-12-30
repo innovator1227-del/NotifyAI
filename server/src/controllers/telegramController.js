@@ -3,6 +3,12 @@ import TelegramConnection from "../models/Telegram.js";
 import Notification from "../models/Notification.js";
 import { sendTelegramMessage } from "../services/telegramService.js";
 import { emitNewNotification } from "../socket/socket.js";
+import User from "../models/User.js";
+import {
+  applyUserPreferences,
+  draftReply,
+  triageNotification,
+} from "../services/aiService.js";
 
 const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
@@ -264,6 +270,8 @@ const handleTelegramWebhook = async (req, res) => {
         receivedAt: message.date ? new Date(message.date * 1000) : new Date(),
       });
 
+      void analyzeInBackground(notification); // don't make Telegram wait
+
       // Notify the connected user's dashboard immediately.
       emitNewNotification(connection.user, notification.toObject());
 
@@ -288,9 +296,42 @@ const handleTelegramWebhook = async (req, res) => {
   }
 };
 
+const analyzeInBackground = async (notification) => {
+  try {
+    const user = await User.findById(notification.user).select("preferences");
+    if (!user || user.preferences?.aiEnabled === false) return;
+
+    const result = await triageNotification(
+      notification,
+      user.preferences || {},
+    );
+    const final = applyUserPreferences(
+      notification,
+      result,
+      user.preferences || {},
+    );
+
+    // no drafts for spam or ads (saves credits)
+    if (!final.isSpam && final.category !== "Promotion") {
+      const draft = await draftReply({
+        senderName: notification.senderName,
+        message: notification.message,
+        platform: notification.platform,
+      });
+      await Notification.updateOne(
+        { _id: notification._id },
+        { $set: { aiDraft: draft } },
+      );
+    }
+  } catch (error) {
+    console.error("Auto analysis failed:", error.message);
+  }
+};
+
 export {
   createTelegramLink,
   getTelegramStatus,
   disconnectTelegram,
   handleTelegramWebhook,
+  analyzeInBackground,
 };

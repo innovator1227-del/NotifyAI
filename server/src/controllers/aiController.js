@@ -267,6 +267,7 @@ const sendReply = async (req, res) => {
     await sendTelegramMessage(notification.chatId, text.trim());
     // 2. save it for the chat history
     notification.replies.push({ text: text.trim() });
+    notification.aiDraft = "";
     await notification.save();
     res.json({ ok: true });
   } catch (error) {
