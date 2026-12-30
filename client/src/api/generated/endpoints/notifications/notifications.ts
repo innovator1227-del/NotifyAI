@@ -8,8 +8,7 @@
 import type {
   GetApiNotificationsParams,
   PatchApiNotificationsBulkBody,
-  PatchApiNotificationsIdBody,
-  PostApiNotificationsBody
+  PatchApiNotificationsIdBody
 } from '../../models';
 
 import { customInstance } from '../../../../services/axiosInstance.js';
@@ -55,19 +54,6 @@ const getApiNotifications = (
       );
     }
   /**
- * @summary Create a notification
- */
-const postApiNotifications = (
-    postApiNotificationsBody: PostApiNotificationsBody,
- ) => {
-      return customInstance<void>(
-      {url: `/api/notifications`, method: 'POST',
-      headers: {'Content-Type': 'application/json', },
-      data: postApiNotificationsBody
-    },
-      );
-    }
-  /**
  * Runs AI or rule-based analysis on a notification.
  * @summary Analyze a notification
  */
@@ -104,7 +90,7 @@ const deleteApiNotificationsId = (
     },
       );
     }
-  return {getApiNotificationsStats,patchApiNotificationsBulk,getApiNotifications,postApiNotifications,postApiNotificationsIdAnalyze,patchApiNotificationsId,deleteApiNotificationsId}};
+  return {getApiNotificationsStats,patchApiNotificationsBulk,getApiNotifications,postApiNotificationsIdAnalyze,patchApiNotificationsId,deleteApiNotificationsId}};
 
 type AwaitedInput<T> = PromiseLike<T> | T;
 
@@ -113,7 +99,6 @@ type AwaitedInput<T> = PromiseLike<T> | T;
 export type GetApiNotificationsStatsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['getApiNotificationsStats']>>>
 export type PatchApiNotificationsBulkResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['patchApiNotificationsBulk']>>>
 export type GetApiNotificationsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['getApiNotifications']>>>
-export type PostApiNotificationsResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['postApiNotifications']>>>
 export type PostApiNotificationsIdAnalyzeResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['postApiNotificationsIdAnalyze']>>>
 export type PatchApiNotificationsIdResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['patchApiNotificationsId']>>>
 export type DeleteApiNotificationsIdResult = NonNullable<Awaited<ReturnType<ReturnType<typeof getNotifications>['deleteApiNotificationsId']>>>

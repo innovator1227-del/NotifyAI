@@ -10,6 +10,7 @@ import {
   triageNotification,
 } from "../services/aiService.js";
 import mongoose from "mongoose";
+import { sendTelegramMessage } from "../services/telegramService.js";
 
 const classify = async (req, res) => {
   const { senderName, message, platform } = req.body || {};
@@ -261,19 +262,18 @@ const sendReply = async (req, res) => {
       .json({ message: "Sending isn't available for this message." });
   }
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-    {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: notification.chatId, text: text.trim() }),
-    },
-  );
-  const data = await response.json();
-  if (!data.ok) return res.status(502).json({ message: data.description });
-  res.json({ ok: true });
+  try {
+    // 1. send to Telegram
+    await sendTelegramMessage(notification.chatId, text.trim());
+    // 2. save it for the chat history
+    notification.replies.push({ text: text.trim() });
+    await notification.save();
+    res.json({ ok: true });
+  } catch (error) {
+    console.error("Send reply failed:", error.message);
+    res.status(502).json({ message: error.message });
+  }
 };
-
 export {
   classify,
   status,

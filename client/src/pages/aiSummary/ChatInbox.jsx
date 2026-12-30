@@ -1,0 +1,116 @@
+import React, { useState } from "react";
+
+const ChatInbox = ({
+  notifications,
+  generateReply,
+  updateReply,
+  replyLoading,
+  replyDrafts,
+  sendReply,
+}) => {
+  const [selected, setSelected] = useState(null);
+  const [sending, setSending] = useState(false);
+
+  const chats = {};
+  [...notifications]
+    .sort((a, b) => new Date(a.receivedAt) - new Date(b.receivedAt))
+    .forEach((n) => {
+      const key = `${n.platform}:${n.chatId || ""}:${n.senderName}`;
+      (chats[key] ||= []).push(n);
+    });
+
+  const keys = Object.keys(chats);
+  const activeKey = chats[selected] ? selected : keys.at(-1);
+  if (!activeKey) return <p>No messages yet.</p>;
+
+  const thread = chats[activeKey];
+  const last = thread.at(-1);
+  const draft = replyDrafts[last._id] || "";
+
+  const history = thread
+    .flatMap((n) => [
+      { id: n._id, text: n.message, time: n.receivedAt, mine: false },
+      ...(n.replies || []).map((r) => ({
+        id: r._id,
+        text: r.text,
+        time: r.sentAt,
+        mine: true,
+      })),
+    ])
+    .sort((a, b) => new Date(a.time) - new Date(b.time));
+
+  const send = async () => {
+    setSending(true);
+    await sendReply(last._id);
+    setSending(false);
+  };
+
+  return (
+    <div className="flex h-[32rem] gap-3">
+      <aside className="w-1/3 overflow-y-auto rounded-xl border bg-white">
+        {keys.map((key) => (
+          <button
+            key={key}
+            onClick={() => setSelected(key)}
+            className={`block w-full border-b p-3 text-left text-sm ${key === activeKey ? "bg-sky-50" : ""}`}
+          >
+            <b>{chats[key][0].senderName}</b>
+            <p className="truncate text-xs text-slate-500">
+              {chats[key].at(-1).message}
+            </p>
+          </button>
+        ))}
+      </aside>
+
+      <section className="flex flex-1 flex-col rounded-xl border bg-white p-3">
+        <div className="flex-1 space-y-2 overflow-y-auto">
+          {history.map((m) => (
+            <div
+              key={m.id}
+              className={`flex ${m.mine ? "justify-end" : "justify-start"}`}
+            >
+              <div
+                className={`max-w-[75%] whitespace-pre-wrap rounded-xl px-3 py-2 text-sm ${m.mine ? "bg-sky-800 text-white" : "bg-slate-100"}`}
+              >
+                {m.text}
+                <div className="text-[10px] opacity-60">
+                  {new Date(m.time).toLocaleTimeString()}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <textarea
+          className="mt-2 rounded-lg border p-2 text-sm"
+          value={draft}
+          placeholder="Type a reply..."
+          onChange={(e) => updateReply(last._id, e.target.value)}
+        />
+        <div className="mt-2 flex justify-end gap-2 text-sm">
+          <button
+            className="rounded-lg border px-3 py-2"
+            disabled={replyLoading === last._id}
+            onClick={() => generateReply(last)}
+          >
+            {replyLoading === last._id ? "Generating..." : "AI draft"}
+          </button>
+          <button
+            className="rounded-lg bg-sky-800 px-4 py-2 text-white disabled:opacity-50"
+            disabled={
+              sending ||
+              !draft.trim() ||
+              !last.chatId ||
+              last.platform !== "Telegram"
+            }
+            onClick={send}
+          >
+            Send
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default ChatInbox;

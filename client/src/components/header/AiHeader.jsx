@@ -60,10 +60,7 @@ const AiHeader = ({
           title="Toggle sidebar"
           className="shrink-0 rounded-lg p-2 hover:bg-slate-100"
         >
-          <PanelLeft
-            size={20}
-            className="text-slate-600 hover:text-indigo-700"
-          />
+          <PanelLeft size={20} className="text-slate-600 hover:text-sky-800" />
         </button>
 
         <Link

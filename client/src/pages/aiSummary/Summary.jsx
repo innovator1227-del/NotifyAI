@@ -4,7 +4,7 @@ import api from "../../services/api.js";
 import { getAi } from "../../api/generated/endpoints/ai/ai.js";
 import SummaryHeader from "./SummaryHeader.jsx";
 import DiestResult from "./DiestResult.jsx";
-import GenerateReply from "./GenerateReply.jsx";
+import ChatInbox from "./ChatInbox.jsx";
 
 const aiApi = getAi();
 
@@ -64,6 +64,8 @@ const SummariesPage = ({ onNotice }) => {
   useEffect(() => {
     void loadDigests();
     void loadNotifications();
+    const timer = setInterval(() => void loadNotifications(), 5000);
+    return () => clearInterval(timer);
   }, []);
 
   async function generateDigest() {
@@ -112,6 +114,20 @@ const SummariesPage = ({ onNotice }) => {
     }
   }
 
+  const sendReply = async (notificationId) => {
+    try {
+      await api.post("/ai/send-reply", {
+        notificationId,
+        text: replyDrafts[notificationId],
+      });
+      updateReply(notificationId, ""); // clears the input
+      await loadNotifications(); // shows the reply in the chat
+      onNotice?.("Reply sent.");
+    } catch (error) {
+      onNotice?.(error.response?.data?.message || "Sending failed.");
+    }
+  };
+
   function updateReply(notificationId, value) {
     setReplyDrafts((current) => ({
       ...current,
@@ -134,13 +150,13 @@ const SummariesPage = ({ onNotice }) => {
       <DiestResult digests={digests} loading={loading} />
       {/* AI Reply Assistant */}
 
-      <GenerateReply
-        notificationsLoading={notificationsLoading}
+      <ChatInbox
         notifications={notifications}
+        replyDrafts={replyDrafts}
         generateReply={generateReply}
         updateReply={updateReply}
         replyLoading={replyLoading}
-        replyDrafts={replyDrafts}
+        sendReply={sendReply}
       />
     </div>
   );

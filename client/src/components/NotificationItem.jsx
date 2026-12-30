@@ -1,5 +1,4 @@
 import { Archive, Check, Star } from "lucide-react";
-
 const platformColors = {
   instagram: "bg-pink-50 text-pink-700",
   facebook: "bg-blue-50 text-blue-700",
@@ -75,8 +74,14 @@ const NotificationItem = ({
           <span
             className={`rounded px-2 py-1 text-[10px] font-bold ${priorityClass}`}
           >
-            {item.priority || "medium"} priority
+            {item.priority || "Unclassified"} priority
           </span>
+
+          {typeof item.importanceScore === "number" && (
+            <span className="rounded bg-indigo-50 px-2 py-1 text-[10px] text-indigo-700">
+              AI score: {item.importanceScore}/100
+            </span>
+          )}
         </div>
       </div>
       <div className="ml-auto flex shrink-0 gap-0.5 sm:ml-0">

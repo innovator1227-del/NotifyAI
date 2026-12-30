@@ -70,33 +70,29 @@ const Dashboard = ({ user, onUserUpdated }) => {
   // Filter notifications
   const visibleItems = useMemo(
     () =>
-      items.filter((item) => {
-        const text =
-          `${item.senderName} ${item.senderUsername} ${item.message} ${item.platform}`.toLowerCase();
+      items
+        .filter((item) => {
+          const text =
+            `${item.senderName} ${item.senderUsername} ${item.message} ${item.platform}`.toLowerCase();
 
-        const matchesQuery = text.includes(query.trim().toLowerCase());
+          const matchesQuery = text.includes(query.trim().toLowerCase());
 
-        const matchesStatus =
-          status === "archived"
-            ? item.archivedStatus
-            : !item.archivedStatus &&
-              (status === "all" ||
-                (status === "unread" && !item.readStatus) ||
-                (status === "important" && item.isImportant));
+          const matchesStatus =
+            status === "archived"
+              ? item.archivedStatus
+              : !item.archivedStatus &&
+                (status === "all" ||
+                  (status === "unread" && !item.readStatus) ||
+                  (status === "important" && item.isImportant));
 
-        // Show all priority levels in Priority Inbox.
-        const matchesPage = true;
+          const matchesSmartSearch =
+            smartResults === null || smartResults.includes(item._id);
 
-        const matchesSmartSearch =
-          smartResults === null || smartResults.includes(item._id);
-
-        return (
-          matchesQuery && matchesStatus && matchesPage && matchesSmartSearch
-        );
-      }),
+          return matchesQuery && matchesStatus && matchesSmartSearch;
+        })
+        .sort((a, b) => (b.importanceScore ?? -1) - (a.importanceScore ?? -1)),
     [items, query, smartResults, status],
   );
-
   const activeItems = items.filter((item) => !item.archivedStatus);
 
   const unread = activeItems.filter((item) => !item.readStatus).length;
