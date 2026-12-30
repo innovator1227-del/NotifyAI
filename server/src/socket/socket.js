@@ -57,3 +57,17 @@ export const emitNewNotification = (userId, notification) => {
 
   io.to(`user:${String(userId)}`).emit("notification:new", notification);
 };
+
+export const emitNotificationDeleted = (userId, notificationId) => {
+  if (!io) return;
+
+  io.to(`user:${String(userId)}`).emit("notification:deleted", {
+    notificationId: String(notificationId),
+  });
+};
+
+export const emitNotificationUpdated = (userId, notification) => {
+  if (!io) return;
+
+  io.to(`user:${String(userId)}`).emit("notification:updated", notification);
+};

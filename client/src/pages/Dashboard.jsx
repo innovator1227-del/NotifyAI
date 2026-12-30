@@ -37,11 +37,12 @@ const Dashboard = ({ user, onUserUpdated }) => {
   const [detailItem, setDetailItem] = useState(null);
   const [selectedIds, setSelectedIds] = useState([]);
   const [smartBusy, setSmartBusy] = useState(false);
-
   // Load notifications
-  const loadNotifications = useCallback(async () => {
+  const loadNotifications = useCallback(async ({ silent = false } = {}) => {
     try {
-      setLoading(true);
+      if (!silent) {
+        setLoading(true);
+      }
 
       const [inbox, archived] = await Promise.all([
         notificationsApi.getApiNotifications({
@@ -60,12 +61,17 @@ const Dashboard = ({ user, onUserUpdated }) => {
         error.response?.data?.message || "Failed to load notifications.",
       );
     } finally {
-      setLoading(false);
+      if (!silent) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     const token = localStorage.getItem("notifyai_token");
+
+    // Load existing notifications when Dashboard mounts.
+    loadNotifications();
 
     if (!token) return;
 
@@ -78,19 +84,28 @@ const Dashboard = ({ user, onUserUpdated }) => {
     socket.on("notification:new", (notification) => {
       console.log("New notification received:", notification);
 
-      // Refresh the existing notification list.
-      loadNotifications();
+      // Refresh silently without showing the loading screen.
+      loadNotifications({ silent: true });
     });
 
     socket.on("connect_error", (error) => {
       console.error("Socket connection failed:", error.message);
     });
 
+    //notification delete--------------------
+    socket.on("notification:deleted", () => {
+      loadNotifications({ silent: true });
+    });
+
+    //notification update----------------
+    socket.on("notification:updated", () => {
+      loadNotifications({ silent: true });
+    });
+
     return () => {
       socket.disconnect();
     };
   }, [loadNotifications]);
-
   // Filter notifications
   const visibleItems = useMemo(
     () =>
