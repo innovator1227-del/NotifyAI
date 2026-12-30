@@ -71,7 +71,7 @@ const AiHeader = ({
             N
           </div>
           <span className="hidden md:block text-lg font-bold tracking-tight">
-            NOTIFY<span className="text-sky-700">AI</span>
+            NOTIFY<span className="text-sky-800">AI</span>
           </span>
         </Link>
 
@@ -98,7 +98,7 @@ const AiHeader = ({
         <div className="flex items-center gap-2">
           <span
             className={`hidden h-2 w-2 rounded-full lg:block ${
-              aiConfigured ? "bg-emerald-500" : "bg-blue-400"
+              aiConfigured ? "bg-emerald-500" : "bg-sky-400"
             }`}
           />
 
@@ -131,7 +131,7 @@ const AiHeader = ({
           >
             <Bell size={19} />
             {notificationCount > 0 && (
-              <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sky-600 px-1 text-center text-[10px] font-bold leading-5 text-sky-100">
+              <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-sky-800 px-1 text-center text-[10px] font-bold leading-5 text-sky-100">
                 {notificationCount > 99 ? "99+" : notificationCount}
               </span>
             )}
@@ -147,7 +147,7 @@ const AiHeader = ({
             onClick={() => setProfileOpen((open) => !open)}
             type="button"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-sky-100 text-sm font-bold text-sky-800">
               {firstName.charAt(0).toUpperCase() || <UserRound size={16} />}
             </span>
             <span className="hidden max-w-24 truncate text-xs font-semibold sm:inline">

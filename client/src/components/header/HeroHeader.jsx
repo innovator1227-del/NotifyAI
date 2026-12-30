@@ -90,7 +90,7 @@ const HeroHeader = () => {
               Sign in
             </Link>
             <Link
-              className="rounded-lg bg-white px-4 py-2.5 text-center text-sm font-bold text-indigo-700"
+              className="rounded-lg bg-white px-4 py-2.5 text-center text-sm font-bold text-sky-800"
               to="/auth?mode=register"
             >
               Get started

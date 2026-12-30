@@ -62,7 +62,7 @@ const Hero = () => {
 
       {/* Hero text */}
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-24 text-center sm:pt-32">
-        <span className="inline-flex rounded-full border border-indigo-300/30 bg-indigo-500/20 px-4 py-2 text-sm text-sky-950 backdrop-blur-sm">
+        <span className="inline-flex rounded-full border border-indigo-300/30 bg-sky-500/20 px-4 py-2 text-sm text-sky-950 backdrop-blur-sm">
           AI-powered notification management
         </span>
 
@@ -104,7 +104,7 @@ const Hero = () => {
               aria-pressed={active === index}
               onClick={() => setActive(index)}
               className={`h-2 rounded-full transition-all ${
-                active === index ? "w-8 bg-sky-600" : "w-2 bg-white/50"
+                active === index ? "w-8 bg-sky-800" : "w-2 bg-white/50"
               }`}
             />
           ))}

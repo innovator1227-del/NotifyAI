@@ -55,7 +55,7 @@ const App = () => {
   if (checkingSession) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 text-slate-500">
-        <LoaderCircle className="mr-3 animate-spin text-indigo-600" size={22} />
+        <LoaderCircle className="mr-3 animate-spin text-sky-600" size={22} />
         <span className="text-sm">Verifying your session...</span>
       </main>
     );
@@ -80,7 +80,7 @@ const App = () => {
               Try again
             </button>
             <button
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="rounded-lg bg-sky-800 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-700"
               onClick={() => {
                 clearSession();
                 setSessionError("");

@@ -175,7 +175,7 @@ const PhoneLogin = ({ onSuccess, onStepChange }) => {
       <p className="text-center text-sm text-slate-500">
         Didn't get the code?{" "}
         <button
-          className="font-semibold text-indigo-600 transition hover:text-indigo-700 disabled:cursor-not-allowed disabled:text-slate-400"
+          className="font-semibold text-sky-600 transition hover:text-sky-800 disabled:cursor-not-allowed disabled:text-slate-400"
           disabled={busy || cooldown > 0}
           onClick={sendCode}
           type="button"

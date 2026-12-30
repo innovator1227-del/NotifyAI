@@ -23,7 +23,7 @@ const Banner = ({ user, onIntegration, onInbox, onProfile, onAi, onOrder }) => {
                 Welcome back, {user?.name?.split(" ")[0] || "there"}.
               </h1>
 
-              <p className="text-sm leading-6 text-sky-950  bg-indigo-500/20 px-4 py-2 bg-blur-sm rounded-xl">
+              <p className="text-sm leading-6 text-sky-950  bg-sky-500/20 px-4 py-2 bg-blur-sm rounded-xl">
                 Your AI-powered notification assistant is ready. Stay focused
                 and take control of your social channels.
               </p>

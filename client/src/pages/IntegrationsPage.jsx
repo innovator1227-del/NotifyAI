@@ -20,7 +20,7 @@ const metaProviders = [
     path: "facebook",
     Icon: Facebook,
     iconColor: "text-blue-600",
-    iconBg: "bg-blue-50",
+    iconBg: "bg-sky-50",
   },
   {
     name: "Instagram",
@@ -145,7 +145,7 @@ const IntegrationsPage = ({ onNotice, onSynced }) => {
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
                     to={`/app/integrations/${path}`}
-                    className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-semibold bg-sky-600 text-white"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg px-3 text-xs font-semibold bg-sky-800 text-white"
                   >
                     Manage {name}
                     <ArrowUpRight size={14} />

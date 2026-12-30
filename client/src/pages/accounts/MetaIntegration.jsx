@@ -114,7 +114,7 @@ const MetaIntegrationPage = ({
               <div className="mt-4 space-y-4">
                 {setupSteps.map((step, index) => (
                   <div key={step} className="flex gap-3">
-                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-600">
+                    <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sky-50 text-xs font-bold text-blue-600">
                       {index + 1}
                     </div>
 
@@ -172,7 +172,7 @@ const MetaIntegrationPage = ({
                   <button
                     onClick={onConnect}
                     disabled={!onConnect || connecting}
-                    className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-blue-600 text-xs font-bold text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="mt-5 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-sky-800 text-xs font-bold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {connecting ? "Connecting..." : `Connect ${name}`}
                   </button>

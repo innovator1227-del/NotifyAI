@@ -240,7 +240,7 @@ const RulesPage = ({ onNotice, onRefresh }) => {
               Preview
             </button>
             <button
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-sky-800 px-4 py-2.5 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
               disabled={busy}
               type="submit"
             >
@@ -249,7 +249,7 @@ const RulesPage = ({ onNotice, onRefresh }) => {
           </div>
         </form>
         {preview && (
-          <div className="mt-5 rounded-lg border border-indigo-100 bg-indigo-50 p-4 text-xs text-indigo-900">
+          <div className="mt-5 rounded-lg border border-indigo-100 bg-sky-50 p-4 text-xs text-sky-900">
             This rule matches <strong>{preview.count}</strong> notification(s).
             {preview.sample.length > 0 && (
               <ul className="mt-2 list-inside list-disc space-y-1">
@@ -289,7 +289,7 @@ const RulesPage = ({ onNotice, onRefresh }) => {
                         )
                         .join(` ${entry.matchMode} `)}
                     </p>
-                    <p className="mt-1 text-xs text-indigo-600">
+                    <p className="mt-1 text-xs text-sky-600">
                       {entry.actions
                         .map(
                           (action) =>

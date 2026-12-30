@@ -28,7 +28,7 @@ const DiestResult = ({ digests, loading }) => {
                   <span
                     className={`rounded px-2 py-1 font-bold ${
                       digest.source === "ai"
-                        ? "bg-indigo-50 text-sky-700"
+                        ? "bg-sky-50 text-sky-800"
                         : "bg-slate-100 text-slate-600"
                     }`}
                   >

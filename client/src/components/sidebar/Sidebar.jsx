@@ -41,7 +41,7 @@ const Sidebar = ({
 
             {sidebarOpen && (
               <span>
-                Notify<span className="text-sky-700">AI</span>
+                Notify<span className="text-sky-800">AI</span>
               </span>
             )}
           </div>
@@ -79,7 +79,7 @@ const Sidebar = ({
                 ${sidebarOpen ? "gap-3 px-3" : "justify-center"}
                 ${
                   activePage === key
-                    ? "bg-indigo-50 font-bold text-sky-600"
+                    ? "bg-sky-50 font-bold text-sky-600"
                     : "font-medium text-slate-600 hover:bg-slate-50"
                 }`}
             >
@@ -92,7 +92,7 @@ const Sidebar = ({
                   className={
                     sidebarOpen
                       ? "ml-auto rounded-md border border-slate-200 px-1.5 py-0.5 text-[10px] text-slate-500"
-                      : "absolute -right-1 -top-1 min-w-4 rounded-full bg-sky-600 px-1 text-center text-[9px] font-bold leading-4 text-white"
+                      : "absolute -right-1 -top-1 min-w-4 rounded-full bg-sky-800 px-1 text-center text-[9px] font-bold leading-4 text-white"
                   }
                 >
                   {notificationCount > 99 ? "99+" : notificationCount}
@@ -110,7 +110,7 @@ const Sidebar = ({
         >
           <div
             title={!sidebarOpen ? user?.name : undefined}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-sky-700"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-sky-100 text-sm font-bold text-sky-800"
           >
             {user?.name?.slice(0, 1).toUpperCase() || "U"}
           </div>

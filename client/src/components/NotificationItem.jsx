@@ -1,10 +1,10 @@
 import { Archive, Check, Star } from "lucide-react";
 const platformColors = {
   instagram: "bg-pink-50 text-pink-700",
-  facebook: "bg-blue-50 text-blue-700",
+  facebook: "bg-sky-50 text-blue-700",
   youtube: "bg-red-50 text-red-700",
   x: "bg-slate-200 text-slate-900",
-  telegram: "bg-sky-50 text-sky-700",
+  telegram: "bg-sky-50 text-sky-800",
 };
 
 const NotificationItem = ({
@@ -15,15 +15,14 @@ const NotificationItem = ({
   selected = false,
 }) => {
   const platformClass =
-    platformColors[item.platform?.toLowerCase()] ||
-    "bg-indigo-50 text-indigo-700";
+    platformColors[item.platform?.toLowerCase()] || "bg-sky-50 text-sky-800";
   const priorityClass =
     {
       critical: "bg-rose-50 text-rose-700",
       high: "bg-amber-50 text-amber-700",
-      medium: "bg-blue-50 text-blue-700",
+      medium: "bg-sky-50 text-blue-700",
       low: "bg-slate-100 text-slate-600",
-    }[item.priority] || "bg-blue-50 text-blue-700";
+    }[item.priority] || "bg-sky-50 text-blue-700";
   const date = new Date(item.receivedAt || item.createdAt);
 
   return (
@@ -36,7 +35,7 @@ const NotificationItem = ({
         <input
           aria-label={`Select notification from ${item.senderName}`}
           checked={selected}
-          className="mt-2 h-4 w-4 shrink-0 accent-indigo-600"
+          className="mt-2 h-4 w-4 shrink-0 accent-sky-800"
           onChange={(event) => onSelect(event.target.checked)}
           type="checkbox"
         />
@@ -50,7 +49,7 @@ const NotificationItem = ({
       <div className="min-w-0 flex-1 basis-[calc(100%-4.25rem)] sm:basis-auto">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <button
-            className="text-left text-xs font-bold text-slate-800 hover:text-indigo-700"
+            className="text-left text-xs font-bold text-slate-800 hover:text-sky-800"
             onClick={() => onOpen?.(item)}
             type="button"
           >
@@ -78,7 +77,7 @@ const NotificationItem = ({
           </span>
 
           {typeof item.importanceScore === "number" && (
-            <span className="rounded bg-indigo-50 px-2 py-1 text-[10px] text-indigo-700">
+            <span className="rounded bg-sky-50 px-2 py-1 text-[10px] text-sky-800">
               AI score: {item.importanceScore}/100
             </span>
           )}
@@ -87,7 +86,7 @@ const NotificationItem = ({
       <div className="ml-auto flex shrink-0 gap-0.5 sm:ml-0">
         <button
           aria-label={item.readStatus ? "Mark unread" : "Mark read"}
-          className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:bg-indigo-50 hover:text-indigo-600"
+          className="grid h-8 w-8 place-items-center rounded-md text-slate-400 hover:bg-sky-50 hover:text-sky-600"
           onClick={() => onUpdate(item._id, { readStatus: !item.readStatus })}
           title={item.readStatus ? "Mark unread" : "Mark read"}
         >

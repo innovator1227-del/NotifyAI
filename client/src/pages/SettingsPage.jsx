@@ -116,7 +116,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
             />
           </label>
           <button
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-indigo-600 px-3 text-xs font-bold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-800 px-3 text-xs font-bold text-white hover:bg-sky-700 disabled:opacity-50"
             disabled={saving || name === user.name}
             type="submit"
           >
@@ -144,7 +144,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
             </span>
             <input
               checked={preferences.aiEnabled}
-              className="h-4 w-4 accent-indigo-600"
+              className="h-4 w-4 accent-sky-800"
               disabled={saving}
               onChange={(event) =>
                 void updatePreference("aiEnabled", event.target.checked)
@@ -161,7 +161,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
             </span>
             <input
               checked={preferences.autoAnalyze}
-              className="h-4 w-4 accent-indigo-600"
+              className="h-4 w-4 accent-sky-800"
               disabled={saving}
               onChange={(event) =>
                 void updatePreference("autoAnalyze", event.target.checked)
@@ -172,7 +172,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
           <label className="block text-xs font-semibold text-slate-700">
             High-priority threshold: {preferences.priorityThreshold}
             <input
-              className="mt-2 block w-full accent-indigo-600"
+              className="mt-2 block w-full accent-sky-800"
               max="100"
               min="0"
               onChange={(event) =>
@@ -195,7 +195,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
                   preferences.importantCategories.includes(category);
                 return (
                   <label
-                    className={`cursor-pointer rounded-lg border px-3 py-2 text-xs ${checked ? "border-indigo-200 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-500"}`}
+                    className={`cursor-pointer rounded-lg border px-3 py-2 text-xs ${checked ? "border-indigo-200 bg-sky-50 text-sky-800" : "border-slate-200 text-slate-500"}`}
                     key={category}
                   >
                     <input
@@ -250,7 +250,7 @@ const SettingsPage = ({ user, onUserUpdated, onNotice }) => {
             </span>
             <input
               checked={preferences.quietHoursEnabled}
-              className="h-4 w-4 accent-indigo-600"
+              className="h-4 w-4 accent-sky-800"
               disabled={saving}
               onChange={(event) =>
                 void updatePreference("quietHoursEnabled", event.target.checked)

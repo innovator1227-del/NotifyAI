@@ -3,7 +3,7 @@ const StatCard = ({ label, value, note, icon: Icon }) => {
     <article className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex items-center justify-between gap-3 text-xs font-semibold text-slate-500">
         <span>{label}</span>
-        <span className="grid h-8 w-8 place-items-center rounded-lg bg-indigo-50 text-indigo-600">
+        <span className="grid h-8 w-8 place-items-center rounded-lg bg-sky-50 text-sky-600">
           <Icon size={17} />
         </span>
       </div>

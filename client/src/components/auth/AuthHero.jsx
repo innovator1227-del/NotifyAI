@@ -16,7 +16,7 @@ const AuthHero = () => (
     >
       {/* Soft blue ambient glow */}
       <div className="pointer-events-none absolute -left-32 top-20 h-80 w-80 rounded-full bg-sky-400/15 blur-[100px]" />
-      <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-blue-500/20 blur-[110px]" />
+      <div className="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-sky-500/20 blur-[110px]" />
       <div className="pointer-events-none absolute left-1/3 top-1/2 h-64 w-64 rounded-full bg-cyan-400/10 blur-[100px]" />
 
       <div className="relative z-10 flex items-center gap-2.5">

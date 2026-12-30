@@ -50,7 +50,7 @@ const Main = ({
       <section className="mx-auto max-w-7xl px-3 py-5 sm:px-5 md:px-6 sm:py-8 lg:px-8">
         <div className="mb-5 flex flex-col items-stretch justify-between gap-4 sm:mb-7 sm:flex-row sm:flex-wrap sm:items-end">
           <div>
-            <p className="mb-2 text-[10px] font-bold tracking-[0.17em] text-indigo-600">
+            <p className="mb-2 text-[10px] font-bold tracking-[0.17em] text-sky-600">
               {activePage === "overview"
                 ? "YOUR ATTENTION, ORGANIZED"
                 : "NOTIFYAI WORKSPACE"}
@@ -70,7 +70,7 @@ const Main = ({
 
         {notice && (
           <div
-            className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-blue-200 bg-blue-50 px-3 py-3 text-sm text-blue-800 sm:items-center sm:px-4"
+            className="mb-5 flex items-start justify-between gap-3 rounded-lg border border-blue-200 bg-sky-50 px-3 py-3 text-sm text-blue-800 sm:items-center sm:px-4"
             role="status"
           >
             <span className="flex min-w-0 items-start gap-2 sm:items-center">
@@ -188,12 +188,12 @@ const Main = ({
           setDetailItem={setDetailItem}
         />
         {activePage === "overview" && (
-          <div className="mt-5 flex items-center gap-2 rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-3 text-xs leading-5 text-indigo-900/75">
+          <div className="mt-5 flex items-center gap-2 rounded-lg border border-indigo-100 bg-sky-50 px-4 py-3 text-xs leading-5 text-sky-900/75">
             <Focus className="shrink-0 text-sky-800" size={16} />
             <span>
-              <strong className="text-indigo-900">Stay focused.</strong>{" "}
-              NotifyAI helps you spend less time managing notifications and more
-              time on what matters.
+              <strong className="text-sky-900">Stay focused.</strong> NotifyAI
+              helps you spend less time managing notifications and more time on
+              what matters.
             </span>
           </div>
         )}

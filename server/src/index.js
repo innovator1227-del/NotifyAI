@@ -13,6 +13,8 @@ import metaRoutes from "./routes/metaRoutes.js";
 import swaggerSpec from "./config/swagger.js";
 import swaggerUi from "swagger-ui-express";
 import publicRoutes from "./routes/publicRoute.js";
+import { initializeSocket } from "./socket/socket.js";
+import { createServer } from "http";
 
 const app = express();
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
@@ -65,16 +67,24 @@ app.use((error, _req, res, _next) => {
 });
 
 const port = process.env.PORT || 5000;
+
 try {
   if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
     throw new Error(
       "JWT_SECRET must be set to a secret of at least 32 characters",
     );
   }
+
   await connectDB();
-  app.listen(port, () =>
-    console.log(`NotifyAI API listening on http://localhost:${port}`),
-  );
+
+  const httpServer = createServer(app);
+
+  initializeSocket(httpServer);
+
+  httpServer.listen(port, () => {
+    console.log(`NotifyAI API listening on http://localhost:${port}`);
+    console.log("Socket.IO server initialized successfully");
+  });
 } catch (error) {
   console.error("Could not start server:", error.message);
   process.exit(1);

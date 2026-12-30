@@ -27,7 +27,7 @@ const HelpPage = () => {
   return (
     <section className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="flex items-center gap-3">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-50 text-indigo-600">
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-sky-50 text-sky-600">
           <BookOpenCheck size={19} />
         </span>
         <div>
@@ -42,7 +42,7 @@ const HelpPage = () => {
       <div className="mt-5 divide-y divide-slate-100">
         {topics.map(({ title, detail }) => (
           <article className="flex gap-3 py-4 first:pt-1" key={title}>
-            <CircleHelp className="mt-0.5 shrink-0 text-indigo-500" size={16} />
+            <CircleHelp className="mt-0.5 shrink-0 text-sky-500" size={16} />
             <div>
               <h3 className="text-xs font-bold text-slate-800">{title}</h3>
               <p className="mt-1 text-xs leading-5 text-slate-500">{detail}</p>

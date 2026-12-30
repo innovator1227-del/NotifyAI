@@ -4,6 +4,7 @@ import NotificationDetail from "../components/NotificationDetail.jsx";
 import Main from "./Main.jsx";
 import { getAi } from "../api/generated/endpoints/ai/ai.js";
 import { getNotifications } from "../api/generated/endpoints/notifications/notifications.js";
+import { createNotificationSocket } from "../services/cSocket.js";
 
 const aiApi = getAi();
 const notificationsApi = getNotifications();
@@ -64,7 +65,30 @@ const Dashboard = ({ user, onUserUpdated }) => {
   }, []);
 
   useEffect(() => {
-    void loadNotifications();
+    const token = localStorage.getItem("notifyai_token");
+
+    if (!token) return;
+
+    const socket = createNotificationSocket(token);
+
+    socket.on("connect", () => {
+      console.log("NotifyAI real-time connection established");
+    });
+
+    socket.on("notification:new", (notification) => {
+      console.log("New notification received:", notification);
+
+      // Refresh the existing notification list.
+      loadNotifications();
+    });
+
+    socket.on("connect_error", (error) => {
+      console.error("Socket connection failed:", error.message);
+    });
+
+    return () => {
+      socket.disconnect();
+    };
   }, [loadNotifications]);
 
   // Filter notifications
@@ -281,9 +305,7 @@ const Dashboard = ({ user, onUserUpdated }) => {
             key={key}
             onClick={() => selectPage(key)}
             className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-semibold ${
-              activePage === key
-                ? "bg-indigo-50 text-indigo-700"
-                : "text-slate-500"
+              activePage === key ? "bg-sky-50 text-sky-800" : "text-slate-500"
             }`}
           >
             {label}

@@ -16,7 +16,7 @@ const Bars = ({ title, rows }) => {
               </span>
               <div className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                 <div
-                  className="h-full rounded-full bg-indigo-500"
+                  className="h-full rounded-full bg-sky-500"
                   style={{ width: `${(count / maximum) * 100}%` }}
                 />
               </div>

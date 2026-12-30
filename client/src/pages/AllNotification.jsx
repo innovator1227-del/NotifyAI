@@ -56,7 +56,7 @@ const AllNotification = ({
             </label>
             <div className="flex w-full items-center gap-1 overflow-x-auto pb-1 sm:w-auto sm:flex-wrap sm:overflow-visible sm:pb-0">
               <button
-                className="inline-flex items-center gap-1 rounded-md border border-indigo-100 bg-indigo-50 px-2.5 py-2 text-[11px] font-semibold text-indigo-700 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-md border border-indigo-100 bg-sky-50 px-2.5 py-2 text-[11px] font-semibold text-sky-800 disabled:opacity-50"
                 disabled={smartBusy || !query.trim()}
                 onClick={() => void runSmartSearch()}
               >
@@ -71,7 +71,7 @@ const AllNotification = ({
                 <button
                   className={`rounded-md border px-3 py-2 text-[11px] font-semibold transition ${
                     status === filter.key
-                      ? "border-indigo-100 bg-indigo-50 text-sky-700"
+                      ? "border-indigo-100 bg-sky-50 text-sky-800"
                       : "border-transparent text-slate-500 hover:bg-slate-50"
                   }`}
                   key={filter.key}
@@ -84,7 +84,7 @@ const AllNotification = ({
           </div>
 
           {smartExplanation && (
-            <p className="border-b border-indigo-100 bg-indigo-50/60 px-5 py-2 text-[11px] text-sky-800">
+            <p className="border-b border-indigo-100 bg-sky-50/60 px-5 py-2 text-[11px] text-sky-800">
               {smartExplanation}
             </p>
           )}

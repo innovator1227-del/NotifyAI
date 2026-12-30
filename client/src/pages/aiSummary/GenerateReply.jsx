@@ -31,7 +31,7 @@ const GenerateReply = ({
     <div>
       <section className="space-y-4">
         <div className="flex items-center gap-3">
-          <div className="rounded-xl bg-indigo-100 p-2 text-sky-600">
+          <div className="rounded-xl bg-sky-100 p-2 text-sky-600">
             <Cpu size={20} />
           </div>
 
@@ -93,7 +93,7 @@ const GenerateReply = ({
                 </button>
 
                 {replyDrafts[notification._id] !== undefined && (
-                  <div className="mt-4 rounded-lg border border-indigo-100 bg-indigo-50/50 p-4">
+                  <div className="mt-4 rounded-lg border border-indigo-100 bg-sky-50/50 p-4">
                     <div className="mb-3 flex items-center gap-2">
                       <MessageSquare className="text-sky-600" size={15} />
 

@@ -240,7 +240,7 @@ const UrgencyPage = ({
                           </div>
 
                           {reason && (
-                            <div className="border-b border-indigo-100 bg-indigo-50/50 px-4 py-2 text-xs leading-5 text-sky-800 sm:px-5">
+                            <div className="border-b border-indigo-100 bg-sky-50/50 px-4 py-2 text-xs leading-5 text-sky-800 sm:px-5">
                               <span className="font-bold">AI reasoning: </span>
                               {reason}
                             </div>

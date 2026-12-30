@@ -154,7 +154,7 @@ const TelegramIntegration = ({ onNotice, onSynced }) => {
             <button
               onClick={connectTelegram}
               disabled={connecting}
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-600 px-3 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-sky-800 px-3 text-xs font-semibold text-white hover:bg-sky-700 disabled:opacity-50"
             >
               {connecting ? (
                 <LoaderCircle size={14} className="animate-spin" />
@@ -180,7 +180,7 @@ const TelegramIntegration = ({ onNotice, onSynced }) => {
           <p className="text-xs font-semibold text-sky-800">
             Your connection link is ready
           </p>
-          <p className="mt-1 text-xs leading-5 text-sky-700">
+          <p className="mt-1 text-xs leading-5 text-sky-800">
             Open Telegram and press Start to connect your account. This link
             expires after 10 minutes.
           </p>
@@ -188,7 +188,7 @@ const TelegramIntegration = ({ onNotice, onSynced }) => {
             href={deepLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-sky-700 hover:text-sky-900"
+            className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-sky-800 hover:text-sky-900"
           >
             Open Telegram <ExternalLink size={13} />
           </a>

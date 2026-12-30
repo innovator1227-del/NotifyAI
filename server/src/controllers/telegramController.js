@@ -2,6 +2,7 @@ import crypto from "crypto";
 import TelegramConnection from "../models/Telegram.js";
 import Notification from "../models/Notification.js";
 import { sendTelegramMessage } from "../services/telegramService.js";
+import { emitNewNotification } from "../socket/socket.js";
 
 const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
@@ -243,7 +244,7 @@ const handleTelegramWebhook = async (req, res) => {
     const senderName = getSenderName(message);
 
     try {
-      await Notification.create({
+      const notification = await Notification.create({
         user: connection.user,
         platform: "Telegram",
         chatId: String(message.chat.id),
@@ -262,6 +263,11 @@ const handleTelegramWebhook = async (req, res) => {
         isImportant: false,
         receivedAt: message.date ? new Date(message.date * 1000) : new Date(),
       });
+
+      // Notify the connected user's dashboard immediately.
+      emitNewNotification(connection.user, notification.toObject());
+
+      console.log("Telegram notification emitted through Socket.IO");
     } catch (error) {
       // Telegram may resend an update. Ignore duplicate events.
       if (error.code === 11000) {

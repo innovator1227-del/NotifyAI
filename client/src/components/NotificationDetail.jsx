@@ -79,7 +79,7 @@ const NotificationDetail = ({
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold text-indigo-600">
+            <p className="text-xs font-semibold text-sky-600">
               {item.platform}
             </p>
             <h2
@@ -128,7 +128,7 @@ const NotificationDetail = ({
               </p>
             )}
             {item.aiSource && (
-              <span className="mt-3 inline-flex rounded bg-indigo-50 px-2 py-1 text-[10px] font-semibold text-indigo-700">
+              <span className="mt-3 inline-flex rounded bg-sky-50 px-2 py-1 text-[10px] font-semibold text-sky-800">
                 {item.aiSource === "ai"
                   ? "AI analyzed"
                   : "Local rules analyzed"}
@@ -187,7 +187,7 @@ const NotificationDetail = ({
         <label className="mt-3 flex items-center gap-2 text-xs text-slate-600">
           <input
             checked={learnAsRule}
-            className="h-4 w-4 accent-indigo-600"
+            className="h-4 w-4 accent-sky-800"
             onChange={(event) => setLearnAsRule(event.target.checked)}
             type="checkbox"
           />
