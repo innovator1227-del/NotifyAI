@@ -263,9 +263,11 @@ const sendReply = async (req, res) => {
   }
 
   try {
-    // 1. send to Telegram
-    await sendTelegramMessage(notification.chatId, text.trim());
-    // 2. save it for the chat history
+    await sendTelegramMessage(
+      notification.chatId,
+      text.trim(),
+      notification.businessConnectionId,
+    );
     notification.replies.push({ text: text.trim() });
     notification.aiDraft = "";
     await notification.save();
@@ -275,6 +277,7 @@ const sendReply = async (req, res) => {
     res.status(502).json({ message: error.message });
   }
 };
+
 export {
   classify,
   status,

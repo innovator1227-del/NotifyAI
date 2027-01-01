@@ -42,7 +42,7 @@ const SummariesPage = ({ onNotice }) => {
 
     try {
       const response = await api.get("/notifications", {
-        params: { limit: 20 },
+        params: { limit: 100 },
       });
 
       const data = getResponseData(response);
@@ -117,8 +117,8 @@ const SummariesPage = ({ onNotice }) => {
   const sendReply = async (notificationId, text) => {
     try {
       await api.post("/ai/send-reply", { notificationId, text });
-      updateReply(notificationId, ""); // clears the input
-      await loadNotifications(); // shows the reply in the chat
+      updateReply(notificationId, "");
+      await loadNotifications();
       onNotice?.("Reply sent.");
     } catch (error) {
       onNotice?.(error.response?.data?.message || "Sending failed.");

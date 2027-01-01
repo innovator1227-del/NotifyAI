@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+const rank = { critical: 4, high: 3, medium: 2, low: 1 };
+
 const ChatInbox = ({
   notifications,
   generateReply,
@@ -11,15 +13,16 @@ const ChatInbox = ({
   const [selected, setSelected] = useState(null);
   const [sending, setSending] = useState(false);
 
+  // One chat per person.
   const chats = {};
   [...notifications]
     .sort((a, b) => new Date(a.receivedAt) - new Date(b.receivedAt))
     .forEach((n) => {
-      const key = `${n.platform}:${n.chatId || ""}:${n.senderName}`;
+      const key = `${n.platform}:${n.chatId || n.senderName}`;
       (chats[key] ||= []).push(n);
     });
 
-  const rank = { critical: 4, high: 3, medium: 2, low: 1 };
+  // Most urgent chat first.
   const keys = Object.keys(chats).sort((a, b) => {
     const x = chats[a].at(-1);
     const y = chats[b].at(-1);
@@ -29,6 +32,7 @@ const ChatInbox = ({
       new Date(y.receivedAt) - new Date(x.receivedAt)
     );
   });
+
   const activeKey = chats[selected] ? selected : keys[0];
   if (!activeKey) return <p>No messages yet.</p>;
 
@@ -97,6 +101,7 @@ const ChatInbox = ({
           className="mt-2 rounded-lg border p-2 text-sm"
           value={draft}
           placeholder="Type a reply..."
+          onFocus={() => setSelected(activeKey)}
           onChange={(e) => updateReply(last._id, e.target.value)}
         />
         <div className="mt-2 flex justify-end gap-2 text-sm">
@@ -105,7 +110,7 @@ const ChatInbox = ({
             disabled={replyLoading === last._id}
             onClick={() => generateReply(last)}
           >
-            {replyLoading === last._id ? "Generating..." : "AI draft"}
+            {replyLoading === last._id ? "Generating..." : "New AI draft"}
           </button>
           <button
             className="rounded-lg bg-sky-800 px-4 py-2 text-white disabled:opacity-50"

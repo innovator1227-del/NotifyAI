@@ -1,9 +1,11 @@
 import crypto from "crypto";
 import TelegramConnection from "../models/Telegram.js";
 import Notification from "../models/Notification.js";
-import { sendTelegramMessage } from "../services/telegramService.js";
-import { emitNewNotification } from "../socket/socket.js";
 import User from "../models/User.js";
+import {
+  sendTelegramMessage,
+  telegramRequest,
+} from "../services/telegramService.js";
 import {
   applyUserPreferences,
   draftReply,
@@ -187,6 +189,88 @@ const handleStartCommand = async (message) => {
   );
 };
 
+// Analyze, rank and draft without making Telegram wait.
+const analyzeInBackground = async (notification) => {
+  try {
+    const user = await User.findById(notification.user).select("preferences");
+    if (!user || user.preferences?.aiEnabled === false) return;
+
+    const result = await triageNotification(
+      notification,
+      user.preferences || {},
+    );
+    const final = applyUserPreferences(
+      notification,
+      result,
+      user.preferences || {},
+    );
+    await Notification.updateOne(
+      { _id: notification._id },
+      { $set: { ...final, analyzedAt: new Date() } },
+    );
+
+    // No drafts for spam or ads (saves credits).
+    if (final.isSpam || final.category === "Promotion") return;
+
+    const aiDraft = await draftReply({
+      senderName: notification.senderName,
+      message: notification.message,
+      platform: notification.platform,
+    });
+    await Notification.updateOne(
+      { _id: notification._id },
+      { $set: { aiDraft } },
+    );
+  } catch (error) {
+    console.error("Auto analysis failed:", error.message);
+  }
+};
+
+const saveMessage = async (userId, update, message, businessConnectionId) => {
+  const content = getMessageContent(message);
+  if (!content) return;
+
+  try {
+    const notification = await Notification.create({
+      user: userId,
+      platform: "Telegram",
+      chatId: String(message.chat.id),
+      businessConnectionId,
+      senderName: getSenderName(message),
+      senderUsername: message.from.username ? `@${message.from.username}` : "",
+      message: content.slice(0, 5000),
+      externalNotificationId: String(update.update_id),
+      receivedAt: message.date ? new Date(message.date * 1000) : new Date(),
+    });
+    void analyzeInBackground(notification);
+  } catch (error) {
+    // Telegram may resend an update. Ignore duplicate events.
+    if (error.code !== 11000) throw error;
+  }
+};
+
+// A message someone sent to your own Telegram account.
+const handleBusinessMessage = async (update) => {
+  const message = update.business_message;
+  const info = await telegramRequest("getBusinessConnection", {
+    business_connection_id: message.business_connection_id,
+  });
+  const owner = await TelegramConnection.findOne({
+    telegramUserId: String(info.user.id),
+  });
+
+  // Skip unknown accounts, your own messages and bots.
+  if (!owner || !message.from) return;
+  if (message.from.id === info.user.id || message.from.is_bot) return;
+
+  await saveMessage(
+    owner.user,
+    update,
+    message,
+    message.business_connection_id,
+  );
+};
+
 // Public endpoint called by Telegram.
 const handleTelegramWebhook = async (req, res) => {
   const expectedSecret = process.env.TELEGRAM_WEBHOOK_SECRET || "";
@@ -209,10 +293,17 @@ const handleTelegramWebhook = async (req, res) => {
   try {
     const update = req.body;
 
+    console.log("Telegram update:", Object.keys(update || {}));
+
     if (!Number.isInteger(update?.update_id)) {
       return res.status(400).json({
         message: "Invalid Telegram update",
       });
+    }
+
+    if (update.business_message) {
+      await handleBusinessMessage(update);
+      return res.sendStatus(200);
     }
 
     const message = update.message || update.edited_message;
@@ -241,49 +332,7 @@ const handleTelegramWebhook = async (req, res) => {
       return res.sendStatus(200);
     }
 
-    const content = getMessageContent(message);
-
-    if (!content) {
-      return res.sendStatus(200);
-    }
-
-    const senderName = getSenderName(message);
-
-    try {
-      const notification = await Notification.create({
-        user: connection.user,
-        platform: "Telegram",
-        chatId: String(message.chat.id),
-        senderName,
-        senderUsername: message.from.username
-          ? `@${message.from.username}`
-          : "",
-        message: content.slice(0, 5000),
-        externalNotificationId: String(update.update_id),
-        category: "Other",
-        priority: "medium",
-        importanceScore: 50,
-        aiSource: "",
-        readStatus: false,
-        archivedStatus: false,
-        isImportant: false,
-        receivedAt: message.date ? new Date(message.date * 1000) : new Date(),
-      });
-
-      void analyzeInBackground(notification); // don't make Telegram wait
-
-      // Notify the connected user's dashboard immediately.
-      emitNewNotification(connection.user, notification.toObject());
-
-      console.log("Telegram notification emitted through Socket.IO");
-    } catch (error) {
-      // Telegram may resend an update. Ignore duplicate events.
-      if (error.code === 11000) {
-        return res.sendStatus(200);
-      }
-
-      throw error;
-    }
+    await saveMessage(connection.user, update, message);
 
     return res.sendStatus(200);
   } catch (error) {
@@ -296,42 +345,9 @@ const handleTelegramWebhook = async (req, res) => {
   }
 };
 
-const analyzeInBackground = async (notification) => {
-  try {
-    const user = await User.findById(notification.user).select("preferences");
-    if (!user || user.preferences?.aiEnabled === false) return;
-
-    const result = await triageNotification(
-      notification,
-      user.preferences || {},
-    );
-    const final = applyUserPreferences(
-      notification,
-      result,
-      user.preferences || {},
-    );
-
-    // no drafts for spam or ads (saves credits)
-    if (!final.isSpam && final.category !== "Promotion") {
-      const draft = await draftReply({
-        senderName: notification.senderName,
-        message: notification.message,
-        platform: notification.platform,
-      });
-      await Notification.updateOne(
-        { _id: notification._id },
-        { $set: { aiDraft: draft } },
-      );
-    }
-  } catch (error) {
-    console.error("Auto analysis failed:", error.message);
-  }
-};
-
 export {
   createTelegramLink,
   getTelegramStatus,
   disconnectTelegram,
   handleTelegramWebhook,
-  analyzeInBackground,
 };

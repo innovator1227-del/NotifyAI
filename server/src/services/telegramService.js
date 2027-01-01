@@ -24,10 +24,12 @@ const telegramRequest = async (method, payload = {}) => {
   return data.result;
 };
 
-const sendTelegramMessage = async (chatId, text) => {
+// businessConnectionId is set only for messages sent to your own account.
+const sendTelegramMessage = async (chatId, text, businessConnectionId) => {
   return telegramRequest("sendMessage", {
     chat_id: chatId,
     text,
+    business_connection_id: businessConnectionId,
   });
 };
 
@@ -46,7 +48,7 @@ const setTelegramWebhook = async () => {
   return telegramRequest("setWebhook", {
     url: `${publicUrl}/api/telegram/webhook`,
     secret_token: secret,
-    allowed_updates: ["message", "edited_message"],
+    allowed_updates: ["message", "edited_message", "business_message"],
     drop_pending_updates: false,
   });
 };
