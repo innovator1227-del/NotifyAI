@@ -51,7 +51,7 @@ const Hero = () => {
           src={slide.image}
           alt=""
           aria-hidden="true"
-          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-1000 ${
+          className={`absolute inset-0 -z-20 h-full w-full object-cover object-[center_42%] transition-opacity duration-1000 sm:object-center ${
             index === active ? "opacity-100" : "opacity-0"
           }`}
         />

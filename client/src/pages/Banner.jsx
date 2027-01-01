@@ -4,11 +4,11 @@ import overviewBg from "../assets/hero/Image4.jpeg";
 const Banner = ({ user, onIntegration, onInbox, onProfile, onAi, onOrder }) => {
   return (
     <div className="mb-6">
-      <section className="relative overflow-hidden rounded-2xl shadow-lg">
+      <section className="relative min-h-[320px] overflow-hidden rounded-2xl shadow-lg sm:min-h-[340px] lg:min-h-[360px]">
         <img
           src={overviewBg}
           alt="NotifyAI dashboard background"
-          className="block h-auto w-full"
+          className="absolute inset-0 h-full w-full object-cover object-[center_45%] sm:object-center"
         />
 
         {/* Image overlay */}
@@ -18,7 +18,7 @@ const Banner = ({ user, onIntegration, onInbox, onProfile, onAi, onOrder }) => {
         <div className="absolute inset-0 flex flex-col justify-between px-4 py-4 sm:px-10 sm:py-8">
           {/* Text on the left, vertically centered */}
           <div className="flex flex-1 items-center">
-            <div className="flex max-w-xl flex-col gap-3 text-left sm:gap-4">
+            <div className="max-w-xl flex-col gap-3 text-left hidden lg:visible">
               <h1 className="text-2xl font-extrabold text-sky-950 sm:text-4xl">
                 Welcome back, {user?.name?.split(" ")[0] || "there"}.
               </h1>

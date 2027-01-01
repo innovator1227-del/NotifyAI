@@ -20,7 +20,6 @@ const Dashboard = ({ user, onUserUpdated }) => {
   const {
     pages,
     activePage,
-    selectPage,
     query,
     setQuery,
     smartResults,
@@ -310,24 +309,6 @@ const Dashboard = ({ user, onUserUpdated }) => {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 font-serif">
-      {/* Mobile navigation */}
-      <nav
-        aria-label="Workspace pages"
-        className="flex gap-1 overflow-x-auto border-b border-slate-200 bg-white px-2 py-2 lg:hidden"
-      >
-        {pages.map(({ key, label }) => (
-          <button
-            key={key}
-            onClick={() => selectPage(key)}
-            className={`shrink-0 rounded-lg px-3 py-2 text-[11px] font-semibold ${
-              activePage === key ? "bg-sky-50 text-sky-800" : "text-slate-500"
-            }`}
-          >
-            {label}
-          </button>
-        ))}
-      </nav>
-
       <Main
         activePage={activePage}
         user={user}

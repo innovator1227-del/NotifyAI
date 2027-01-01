@@ -75,7 +75,7 @@ const Sidebar = ({
                   : undefined
               }
               onClick={() => selectPage(key)}
-              className={`relative flex h-10 w-full items-center rounded-lg text-sm transition-colors
+              className={`relative flex h-10 w-full items-center rounded-lg text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-sm
                 ${sidebarOpen ? "gap-3 px-3" : "justify-center"}
                 ${
                   activePage === key
