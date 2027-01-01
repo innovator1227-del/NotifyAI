@@ -48,7 +48,13 @@ const setTelegramWebhook = async () => {
   return telegramRequest("setWebhook", {
     url: `${publicUrl}/api/telegram/webhook`,
     secret_token: secret,
-    allowed_updates: ["message", "edited_message", "business_message"],
+    allowed_updates: [
+      "message",
+      "edited_message",
+      "business_message",
+      "edited_business_message",
+      "deleted_business_messages",
+    ],
     drop_pending_updates: false,
   });
 };

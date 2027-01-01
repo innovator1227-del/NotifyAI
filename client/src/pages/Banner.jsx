@@ -31,7 +31,7 @@ const Banner = ({ user, onIntegration, onInbox, onProfile, onAi, onOrder }) => {
           </div>
 
           {/* Buttons stay at the bottom */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div className="grid grid-cols-3 lg:grid-cols-5 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onIntegration}

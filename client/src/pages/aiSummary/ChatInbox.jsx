@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import MediaMessage from "./MediaMessage";
 
 const rank = { critical: 4, high: 3, medium: 2, low: 1 };
 
@@ -42,7 +43,13 @@ const ChatInbox = ({
 
   const history = thread
     .flatMap((n) => [
-      { id: n._id, text: n.message, time: n.receivedAt, mine: false },
+      {
+        id: n._id,
+        text: n.message,
+        media: n.media,
+        time: n.receivedAt,
+        mine: false,
+      },
       ...(n.replies || []).map((r) => ({
         id: r._id,
         text: r.text,
@@ -88,6 +95,7 @@ const ChatInbox = ({
               <div
                 className={`max-w-[75%] whitespace-pre-wrap rounded-xl px-3 py-2 text-sm ${m.mine ? "bg-sky-800 text-white" : "bg-slate-100"}`}
               >
+                {m.media?.fileId && <MediaMessage id={m.id} media={m.media} />}
                 {m.text}
                 <div className="text-[10px] opacity-60">
                   {new Date(m.time).toLocaleTimeString()}

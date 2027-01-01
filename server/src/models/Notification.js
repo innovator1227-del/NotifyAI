@@ -24,6 +24,8 @@ const notificationSchema = new mongoose.Schema(
       ],
       default: "Other",
     },
+    telegramMessageId: Number,
+    media: { kind: String, fileId: String, fileName: String, mimeType: String },
     aiDraft: { type: String, default: "" },
     replies: [{ text: String, sentAt: { type: Date, default: Date.now } }],
     chatId: { type: String },

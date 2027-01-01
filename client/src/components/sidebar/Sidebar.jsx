@@ -34,7 +34,7 @@ const Sidebar = ({
             sidebarOpen ? "justify-between px-2" : "justify-center"
           }`}
         >
-          <div className="flex items-center gap-2 font-display text-xl font-extrabold text-slate-900">
+          <div className="flex items-center gap-4 font-display text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-5">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-sky-800 text-white">
               <Bell size={19} />
             </span>

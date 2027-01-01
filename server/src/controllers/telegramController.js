@@ -11,6 +11,8 @@ import {
   draftReply,
   triageNotification,
 } from "../services/aiService.js";
+import mongoose from "mongoose";
+import { emitNewNotification } from "../socket/socket.js";
 
 const hashToken = (token) =>
   crypto.createHash("sha256").update(token).digest("hex");
@@ -226,6 +228,31 @@ const analyzeInBackground = async (notification) => {
   }
 };
 
+const getMedia = (m) => {
+  const kind = [
+    "animation",
+    "photo",
+    "video",
+    "video_note",
+    "voice",
+    "audio",
+    "sticker",
+    "document",
+  ].find((k) => m[k]);
+  if (!kind) return undefined;
+
+  let file = kind === "photo" ? m.photo.at(-1) : m[kind];
+  let mimeType = file.mime_type;
+  if (kind === "photo") mimeType = "image/jpeg";
+  if (kind === "video_note") mimeType = "video/mp4";
+  if (kind === "sticker") {
+    const moving = file.is_animated || file.is_video;
+    if (moving && file.thumbnail) file = file.thumbnail;
+    mimeType = "image/webp";
+  }
+  return { kind, fileId: file.file_id, fileName: file.file_name, mimeType };
+};
+
 const saveMessage = async (userId, update, message, businessConnectionId) => {
   const content = getMessageContent(message);
   if (!content) return;
@@ -236,19 +263,24 @@ const saveMessage = async (userId, update, message, businessConnectionId) => {
       platform: "Telegram",
       chatId: String(message.chat.id),
       businessConnectionId,
+      telegramMessageId: message.message_id,
+      media: getMedia(message),
       senderName: getSenderName(message),
       senderUsername: message.from.username ? `@${message.from.username}` : "",
       message: content.slice(0, 5000),
       externalNotificationId: String(update.update_id),
       receivedAt: message.date ? new Date(message.date * 1000) : new Date(),
     });
+
+    emitNewNotification(userId, notification.toObject());
+    console.log("Telegram notification emitted through Socket.IO");
+
     void analyzeInBackground(notification);
   } catch (error) {
     // Telegram may resend an update. Ignore duplicate events.
     if (error.code !== 11000) throw error;
   }
 };
-
 // A message someone sent to your own Telegram account.
 const handleBusinessMessage = async (update) => {
   const message = update.business_message;
@@ -301,6 +333,43 @@ const handleTelegramWebhook = async (req, res) => {
       });
     }
 
+    const edited = update.edited_business_message;
+    if (edited) {
+      const content = getMessageContent(edited);
+      if (content) {
+        await Notification.updateOne(
+          {
+            businessConnectionId: edited.business_connection_id,
+            chatId: String(edited.chat.id),
+            telegramMessageId: edited.message_id,
+          },
+          {
+            $set: {
+              message: `${content.slice(0, 4900)} (edited)`,
+              aiDraft: "",
+            },
+          },
+        );
+      }
+      return res.sendStatus(200);
+    }
+
+    const deleted = update.deleted_business_messages;
+    if (deleted) {
+      await Notification.updateMany(
+        {
+          businessConnectionId: deleted.business_connection_id,
+          chatId: String(deleted.chat.id),
+          telegramMessageId: { $in: deleted.message_ids },
+        },
+        {
+          $set: { message: "[Message deleted]", aiDraft: "", summary: "" },
+          $unset: { media: 1 },
+        },
+      );
+      return res.sendStatus(200);
+    }
+
     if (update.business_message) {
       await handleBusinessMessage(update);
       return res.sendStatus(200);
@@ -345,9 +414,37 @@ const handleTelegramWebhook = async (req, res) => {
   }
 };
 
+const getTelegramMedia = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const n =
+      mongoose.isValidObjectId(id) &&
+      (await Notification.findOne({ _id: id, user: req.userId }));
+    if (!n?.media?.fileId) return res.sendStatus(404);
+
+    const file = await telegramRequest("getFile", { file_id: n.media.fileId });
+    const response = await fetch(
+      `https://api.telegram.org/file/bot${process.env.TELEGRAM_BOT_TOKEN}/${file.file_path}`,
+    );
+    if (!response.ok) return res.sendStatus(502);
+
+    // never serve a sender's HTML or SVG as a page
+    const type = n.media.mimeType || "";
+    const safe = /^(image\/(jpeg|png|webp|gif)|video\/|audio\/)/.test(type);
+    res.set("Content-Type", safe ? type : "application/octet-stream");
+    res.set("X-Content-Type-Options", "nosniff");
+    res.send(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    console.error("Media failed:", error.message);
+    res.sendStatus(502);
+  }
+};
+
 export {
   createTelegramLink,
   getTelegramStatus,
   disconnectTelegram,
   handleTelegramWebhook,
+  getMedia,
+  getTelegramMedia,
 };

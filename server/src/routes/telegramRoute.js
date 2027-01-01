@@ -6,6 +6,7 @@ import {
   getTelegramStatus,
   disconnectTelegram,
   handleTelegramWebhook,
+  getTelegramMedia,
 } from "../controllers/telegramController.js";
 
 const router = Router();
@@ -167,4 +168,5 @@ router.get("/status", authMiddleware, getTelegramStatus);
  */
 router.delete("/disconnect", authMiddleware, disconnectTelegram);
 
+router.get("/media/:id", authMiddleware, getTelegramMedia);
 export default router;

@@ -176,7 +176,7 @@ const AiLayout = ({ user, onLogout }) => {
               type="button"
               onClick={() => selectPage(key)}
               aria-current={activePage === key ? "page" : undefined}
-              className={`flex min-w-[4.5rem] shrink-0 flex-col items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-50 hover:text-sky-800 ${
+              className={`flex min-w-[4.5rem] shrink-0 flex-col items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:bg-sky-50 hover:text-sky-800 shadow-sm ${
                 activePage === key ? "bg-sky-50 text-sky-800" : "text-slate-500"
               }`}
             >
